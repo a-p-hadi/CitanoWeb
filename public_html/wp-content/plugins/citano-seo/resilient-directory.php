@@ -1,0 +1,43 @@
+<?php
+defined('ABSPATH')||exit;
+function ctseo_resilient_directory(){
+ $GLOBALS["ctseo_directory_partial"]=false;
+ $kind=citano_sd_request('salon_kind')==='artist'?'artist':'salon';$country=get_option('citano_directory_country','ایران');$city=citano_sd_request('salon_city')?:get_option('citano_directory_city','اصفهان');$rows=[];$services=[];$selection=['country'=>$country,'city'=>$city];$selected_city=citano_sd_request('location_city');$selected_province=citano_sd_request('location_province');$selected_country=citano_sd_request('location_country')?:'IR';if(citano_sd_request('location_filters')==='1'&&(!$selected_city||!preg_match('/^[a-f0-9-]{36}$/',$selected_city)||!preg_match('/^[a-f0-9-]{36}$/',$selected_province)||!preg_match('/^[A-Z]{2}$/',$selected_country)))return new WP_Error('city_required','برای نمایش نتایج، کشور، استان و شهر موردنظر را انتخاب کنید.');if($selected_city&&preg_match('/^[a-f0-9-]{36}$/',$selected_city)&&preg_match('/^[a-f0-9-]{36}$/',$selected_province)&&preg_match('/^[A-Z]{2}$/',$selected_country))$selection=['country_id'=>$selected_country,'province_id'=>$selected_province,'city_id'=>$selected_city];
+ for($offset=0;$offset<2000;$offset+=100){$data=citano_api_json('/'.($kind==='artist'?'stylists':'salons').'/', array_merge($selection,['limit'=>100,'offset'=>$offset]));if(is_wp_error($data))return $data;
+  if(!isset($data['results'],$data['count'])||!is_array($data['results']))return new WP_Error('invalid_list','پاسخ فهرست سرور معتبر نیست.');
+  $rows=array_merge($rows,$data['results']);if(count($rows)>=$data['count'])break;if(!$data['results'])return new WP_Error('incomplete_list','دریافت فهرست کامل نشد.');
+ }if(isset($data['count'])&&count($rows)<$data['count'])return new WP_Error('too_many_records','این محدوده بسیار بزرگ است؛ شهر دقیق‌تری انتخاب کنید.');
+ $items=[];foreach($rows as $row){$id=$row['id']??'';if(!is_string($id)||!preg_match('/^[a-f0-9-]{36}$/',$id))continue;
+  $names=[];$rating='';$reviews=0;
+  if($kind==='salon'){
+   $detail=citano_api_json('/salons/'.$id.'/');$catalog=citano_api_json('/salons/'.$id.'/services/',['limit'=>100,'offset'=>0]);
+   if(is_wp_error($detail)){$detail=[];$GLOBALS["ctseo_directory_partial"]=true;}if(is_wp_error($catalog)){$catalog=[];$GLOBALS["ctseo_directory_partial"]=true;}
+   $summary=$detail['review_summary']??[];$rating=$summary['average_rating']??'';$reviews=(int)($summary['count']??0);
+   foreach(($catalog['results']??[]) as $entry)if(!empty($entry['name']))$names[]=sanitize_text_field($entry['name']);
+  }else foreach(($row['skills']??[]) as $skill)if(!empty($skill['name']))$names[]=sanitize_text_field($skill['name']);
+  $services=array_merge($services,$names);
+  $items[]=['id'=>$id,'title'=>sanitize_text_field($row['name']??$row['display_name']??''),'city'=>sanitize_text_field($row['city']??$city),'area'=>sanitize_text_field($row['district']??''),'address'=>sanitize_text_field($row['address']??''),'description'=>sanitize_textarea_field($row['description']??$row['bio']??''),'services'=>$names,'rating'=>$rating,'reviews'=>$reviews,'slot'=>'','kind'=>$kind,'is_demo'=>!empty($row['is_demo']),'image'=>citano_api_image($row['card_image_url']??$row['photo_url']??$row['cover_url']??''),'latitude'=>$row['latitude']??null,'longitude'=>$row['longitude']??null];
+ }
+ $q=citano_sd_request('salon_q');$name=citano_sd_request('salon_name');$service=citano_sd_request('salon_service');
+ $items=array_values(array_filter($items,function($i)use($q,$name,$service){return ($q===''||stripos($i['title'].' '.implode(' ',$i['services']),$q)!==false)&&($name===''||stripos($i['title'],$name)!==false)&&($service===''||in_array($service,$i['services'],true));}));
+ $sort=citano_sd_sort();if(in_array($sort,['rating','reviews'],true))usort($items,fn($a,$b)=>(float)($b[$sort]?:-1)<=>(float)($a[$sort]?:-1));else usort($items,fn($a,$b)=>strcmp($a['title'],$b['title']));
+ return ['all'=>$items,'services'=>array_values(array_unique($services)),'city'=>$city,'kind'=>$kind,'location'=>['country_id'=>$rows[0]['country_id']??'IR','country_name'=>$rows[0]['country']??$country,'province_id'=>$rows[0]['province_id']??'','province_name'=>$rows[0]['province']??'','city_id'=>$rows[0]['city_id']??'']];
+}
+
+// Use the current theme markup verbatim; change only its directory data loader.
+// The original template remains untouched, including later theme customisations.
+add_filter('template_include',function($file){
+ if(!ctseo_directory())return $file;
+ $source=get_template_directory().'/archive-citano_salon.php';
+ if(!is_readable($source))return $file;
+ $text=file_get_contents($source);
+ if(substr_count($text,'citano_server_directory()')!==1)return $file;
+ $text=str_replace('citano_server_directory()','ctseo_resilient_directory()',$text);
+ $target=__DIR__.'/directory-runtime.php';
+ if(!is_file($target)||hash_file('sha256',$target)!==hash('sha256',$text)){
+  $tmp=__DIR__.'/directory-runtime-'.wp_generate_password(12,false).'.tmp';
+  if(file_put_contents($tmp,$text,LOCK_EX)===false)return $file;
+  if(!rename($tmp,$target)){wp_delete_file($tmp);return $file;}
+ }
+ return $target;
+},1050);

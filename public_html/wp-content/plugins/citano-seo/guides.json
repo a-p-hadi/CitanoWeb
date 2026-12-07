@@ -1,0 +1,56 @@
+[
+  {
+    "key": "all",
+    "slug": "citano-guide-all",
+    "path": "/barber/guide/all/",
+    "title": "راهنماهای کاربردی دریافت نوبت آرایشگاه",
+    "description": "راهنمای رزرو آرایشگاه، انتخاب مدل، کوتاهی کودک، هماهنگی رنگ مو و پیگیری ساعت‌های آزاد؛ همراه لینک شهر، خدمات و پروفایل‌های سیتانو.",
+    "topic": "hub",
+    "id": 154
+  },
+  {
+    "key": "how-to-book",
+    "slug": "citano-guide-how-to-book",
+    "path": "/barber/guide/how-to-book/",
+    "title": "چطور در سیتانو نوبت آرایشگاه بگیریم؟",
+    "description": "از پیدا کردن سالن و بررسی خدمات تا انتخاب مدل، روز و ساعت در اپلیکیشن؛ راهنمای دریافت نوبت آرایشگاه و بررسی ثبت نهایی آن.",
+    "topic": "all",
+    "id": 155
+  },
+  {
+    "key": "kids-haircut",
+    "slug": "citano-guide-kids-haircut",
+    "path": "/barber/guide/kids-haircut/",
+    "title": "رزرو کوتاهی موی کودک؛ پیش از انتخاب نوبت چه بپرسیم؟",
+    "description": "چک‌لیست انتخاب سالن، هماهنگی سن کودک و همراه، انتخاب خدمت و بررسی روز و ساعت؛ همراه لینک خدمات کوتاهی کودک و پروفایل سالن‌ها.",
+    "topic": "kids-haircut",
+    "id": 156
+  },
+  {
+    "key": "hair-color",
+    "slug": "citano-guide-hair-color",
+    "path": "/barber/guide/hair-color/",
+    "title": "قبل از رزرو رنگ مو چه اطلاعاتی به سالن بدهیم؟",
+    "description": "تفاوت عنوان خدمات رنگ، اطلاعات لازم برای هماهنگی، بررسی مدت و تعرفه و انتخاب ارائه‌دهنده؛ راهنمای کاربردی رزرو رنگ مو.",
+    "topic": "hair-color",
+    "id": 157
+  },
+  {
+    "key": "haircut-model",
+    "slug": "citano-guide-haircut-model",
+    "path": "/barber/guide/haircut-model/",
+    "title": "چطور مدل کوتاهی را پیش از رزرو به آرایشگر توضیح دهیم؟",
+    "description": "انتخاب نمونه‌کار مرتبط، آماده‌کردن عکس مدل و توضیح بلندی و جزئیات؛ راهنمای انتخاب خدمت و مدل کوتاهی پیش از نهایی‌کردن نوبت.",
+    "topic": "mens-haircut",
+    "id": 158
+  },
+  {
+    "key": "no-available-times",
+    "slug": "citano-guide-no-available-times",
+    "path": "/barber/guide/no-available-times/",
+    "title": "چرا ساعت آزاد نمی‌بینم و چطور نوبتم را پیگیری کنم؟",
+    "description": "تفاوت خطای دریافت و نبود زمان آزاد، بررسی سالن و خدمت، ظرفیت منتشرشده و پیگیری ثبت، تغییر یا لغو نوبت آرایشگاه.",
+    "topic": "all",
+    "id": 159
+  }
+]

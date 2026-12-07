@@ -1,0 +1,20 @@
+.sp-tabs a[aria-current="page"],.ap-tabs a[aria-current="page"]{color:#006879!important}
+.sp-categories button small,.sd-rating small,.ap-muted,.ap-fine,.ap-gallery-title>span{color:#425b6b!important}
+.sd-rating small{font-size:12px!important}
+.ctseo-partial{padding:12px 16px;line-height:1.9;background:#e4fafb;color:#082d49;border:1px solid #8acfd2;border-radius:10px}
+.sp-main-photo:focus-visible,.ap-photo-open:focus-visible,.menu-toggle:focus-visible{outline:3px solid #006879;outline-offset:3px}
+@media(max-width:780px){
+ .sp-shell,.ap-shell{width:calc(100% - 28px)!important;max-width:calc(100% - 28px)!important;min-width:0!important;margin-inline:auto!important;box-sizing:border-box}
+ .sp-overview,.sp-hero,.sp-intro,.sp-gallery,.sp-details-card,.ap-hero,.ap-person,.ap-overview,.ap-columns,.ap-gallery,.ap-sidebar{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+ .sp-hero,.sp-details-card,.ap-hero,.ap-gallery{width:100%!important}
+ .sp-main-photo{width:100%!important;max-width:100%;min-width:0;aspect-ratio:7/4}
+ .sp-main-photo img{width:100%;height:100%;object-fit:cover}
+ .sp-thumbnails{min-width:0;max-width:100%}.sp-thumbnails>div{min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
+ .sp-actions,.ap-actions{flex-wrap:wrap}.sp-salon-heading{min-width:0}.sp-salon-heading h1,.ap-person h1{overflow-wrap:anywhere;min-width:0}
+ .sp-tabs,.ap-tabs{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}.sp-tabs a,.ap-tabs a{flex:0 0 auto;min-height:44px;box-sizing:border-box}
+ .sp-thumbnails>button,.sp-tools button,.ap-tools button{min-width:44px;min-height:44px}
+ .sp-service-layout,.sp-services-list,.sp-service-row{min-width:0;max-width:100%;box-sizing:border-box}
+ .cv3-owners-art{width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:0!important;transform:none!important}.cv3-owners-art img{max-width:100%!important;height:auto!important}
+ .sd-search input,.sd-search select,.cv2-search-band input,.cv2-search-band select{font-size:16px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

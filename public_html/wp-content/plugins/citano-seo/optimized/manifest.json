@@ -1,0 +1,51 @@
+[
+  {
+    "source": "citano-brand-logo.png",
+    "file": "logo-360.webp",
+    "width": 360,
+    "height": 173,
+    "bytes": 8982
+  },
+  {
+    "source": "mobile-salon.webp",
+    "file": "mobile-480.webp",
+    "width": 480,
+    "height": 160,
+    "bytes": 15804
+  },
+  {
+    "source": "mobile-salon.webp",
+    "file": "mobile-960.webp",
+    "width": 960,
+    "height": 320,
+    "bytes": 38766
+  },
+  {
+    "source": "hero-reference-hq.webp",
+    "file": "hero-1280.webp",
+    "width": 1280,
+    "height": 853,
+    "bytes": 64508
+  },
+  {
+    "source": "owners-wide.webp",
+    "file": "owners-960.webp",
+    "width": 960,
+    "height": 320,
+    "bytes": 23900
+  },
+  {
+    "source": "owners-wide.webp",
+    "file": "owners-1600.webp",
+    "width": 1600,
+    "height": 533,
+    "bytes": 48124
+  },
+  {
+    "source": "features-reference-hq.webp",
+    "file": "features-1200.webp",
+    "width": 1200,
+    "height": 751,
+    "bytes": 67772
+  }
+]

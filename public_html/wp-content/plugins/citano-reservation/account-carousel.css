@@ -1,0 +1,16 @@
+.citano-account-carousel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;direction:rtl}
+.cthome-choice-group .citano-account-carousel ul.ctseo-landing-links{display:flex;flex-wrap:nowrap;justify-content:initial;align-items:center;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;direction:rtl;min-width:0;margin:0;padding:3px;gap:8px}
+.cthome-choice-group .citano-account-carousel li{flex:0 0 auto;scroll-snap-align:start}
+.cthome-choice-group .citano-account-carousel li a{white-space:nowrap;padding-inline:14px}
+.citano-account-carousel button{border:1px solid #9cd5e2;border-radius:10px;background:white;color:#07677a;width:32px;height:40px;cursor:pointer;font-size:24px;line-height:1}
+.citano-account-carousel button:disabled{opacity:.35;cursor:default}
+.citano-account-carousel{max-width:550px;margin-inline:auto}.cthome-choice-group .citano-account-carousel ul.ctseo-landing-links{flex-wrap:nowrap!important;width:100%;max-width:100%;box-sizing:border-box}.cthome-choice-group .citano-account-carousel li a{min-width:max-content}
+
+.cthome-choice-group .citano-account-carousel ul.ctseo-landing-links>li{width:max-content!important;max-width:none!important;flex:0 0 auto!important}
+.cthome-choice-group .citano-account-carousel ul.ctseo-landing-links>li>a{display:inline-flex;box-sizing:border-box;width:max-content!important;min-width:max-content;max-width:none!important;padding-inline:14px}
+.cthome-choice-group h3>button{margin-inline-start:auto;flex:none;border:1px solid #9cd5e2;border-radius:8px;background:white;color:#07677a;width:32px;height:32px;cursor:pointer;font-size:15px}
+.cthome-choice-group .citano-account-carousel ul.ctseo-landing-links{scroll-snap-type:none;scroll-behavior:auto}
+body.home .cthome-guides .cthome-guide-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 18px;text-align:center}
+body.home .cthome-guides .cthome-guide-card .cthome-icon{position:static;flex:none}
+body.home .cthome-guides .cthome-guide-card p{margin:0 0 6px}
+body.home .cthome-guides .cthome-guide-card a{justify-content:center;margin-top:auto}

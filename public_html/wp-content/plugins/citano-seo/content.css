@@ -1,0 +1,9 @@
+.ctseo-directory-intro{max-width:860px;margin:0 0 24px;color:var(--wp--preset--color--navy,#082d49)}
+.ctseo-directory-intro h1{font-size:clamp(1.5rem,3.6vw,2.25rem);line-height:1.6;margin:0 0 12px}
+.ctseo-directory-intro p,.ctseo-directory-guide p{line-height:2;margin:8px 0}
+.ctseo-directory-intro a,.ctseo-directory-guide a{color:var(--wp--preset--color--teal,#008c94);text-decoration:underline;text-underline-offset:4px}
+.ctseo-directory-guide{clear:both;margin-top:40px;padding-top:24px;border-top:1px solid #dae5f1}
+.ctseo-directory-guide h2{font-size:clamp(1.25rem,3vw,1.75rem);line-height:1.7}
+.ctseo-directory-guide details{margin:12px 0;padding:12px 16px;background:var(--wp--preset--color--aqua,#e4fafb);border-radius:12px}
+.ctseo-directory-guide summary{cursor:pointer;font-weight:600;line-height:1.8}
+.sd-search.is-expanded{margin-top:0}

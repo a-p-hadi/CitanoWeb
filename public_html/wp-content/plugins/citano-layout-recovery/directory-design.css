@@ -1,0 +1,154 @@
+/* Compact public directory: live results, twelve per page. */
+body.citano-directory-design{--dir-navy:#082d49;--dir-line:#cee7f4;--dir-cyan:#00b4c5;background:radial-gradient(ellipse at 50% 25%,#fff,#edfaff 75%);color:var(--dir-navy)}
+body.citano-directory-design .sd-page{padding-bottom:16px;background:transparent}
+body.citano-directory-design .sd-directory-v2 .sd-shell{width:min(1180px,calc(100% - 64px));margin:auto}
+body.citano-directory-design .cv2-header{width:min(1210px,calc(100% - 48px));margin:8px auto 0;padding:5px 0;border:1px solid var(--dir-line);border-radius:15px;background:#ffffffd9!important;box-shadow:0 4px 12px #00577a0a}
+body.citano-directory-design .cv2-header-inner{min-height:48px;padding-inline:24px}
+body.citano-directory-design .cv2-header .cv2-logo{width:160px}
+body.citano-directory-design .cv2-header .cv3-wordmark,body.citano-directory-design .cv2-header .cv6-persian{font-size:26px}
+body.citano-directory-design .cv2-header .cv5-symbol{width:62px;height:36px;flex-basis:62px}
+body.citano-directory-design .cv2-header .cv6-english{font-size:8px}
+body.citano-directory-design .cv2-header .cv2-btn .wp-block-button__link{min-height:34px;padding:5px 16px;font-size:12px}
+body.citano-directory-design .cv2-header .cv2-actions{margin-left:0!important}
+body.citano-directory-design .cv2-header .cv2-nav{font-size:12px;gap:24px}
+body.citano-directory-design .ctseo-directory-intro{max-width:900px;text-align:center;margin:14px auto 12px}
+body.citano-directory-design .sd-page .ctseo-directory-intro h1{font-size:clamp(25px,3vw,36px);font-weight:850;line-height:1.5;margin:0 0 7px}
+body.citano-directory-design .sd-page .ctseo-directory-intro p{font-size:14px;line-height:1.8;margin:3px 0}
+body.citano-directory-design .ctseo-directory-intro p:last-child{width:fit-content;max-width:100%;margin:10px auto 0;padding:5px 26px;border-radius:11px;background:#d4f7fa;color:#006d83;font-weight:650}
+body.citano-directory-design .ctseo-directory-intro p:last-child a{color:inherit}
+body.citano-directory-design .sd-results-heading.sd-results-v2{display:flex!important;flex-direction:row;justify-content:space-between;gap:18px;align-items:center;text-align:right;margin:12px 0 14px}
+body.citano-directory-design .sd-results-heading.sd-results-v2 h2{font-size:22px;line-height:1.6;margin:0;font-weight:800}
+body.citano-directory-design .sd-results-heading.sd-results-v2 p{font-size:12px;padding:4px 16px;background:#d9f7fa;color:#17445b;border-radius:16px;margin:0!important}
+body.citano-directory-design .sd-directory-v2 .sd-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+body.citano-directory-design .sd-directory-v2 .sd-card{border:1px solid var(--dir-line);border-radius:11px;overflow:hidden;box-shadow:0 4px 9px #00537912;background:#fff}
+body.citano-directory-design .sd-directory-v2 .sd-card-media{aspect-ratio:3.2}
+body.citano-directory-design .sd-card-media img{width:100%;height:100%;object-fit:cover}
+body.citano-directory-design .sd-no-photo{font-size:25px}
+body.citano-directory-design .sd-favorite{top:8px;left:9px;width:29px;height:29px}
+body.citano-directory-design .sd-directory-v2 .sd-card-content{padding:6px 11px 8px}
+body.citano-directory-design .sd-directory-v2 .sd-card h2{font-size:18px;line-height:1.5;font-weight:800;margin:0 0 3px!important}
+body.citano-directory-design .sd-directory-v2 .sd-card-details{min-height:24px;margin:0 0 5px;align-items:center}
+body.citano-directory-design .sd-directory-v2 .sd-location{font-size:12px;line-height:1.6;color:#25415c}
+body.citano-directory-design .sd-directory-v2 .sd-location>.sd-icon{width:15px;height:16px;flex-basis:15px}
+body.citano-directory-design .sd-directory-v2 .sd-rating{font-size:12px;grid-template-columns:14px auto}
+body.citano-directory-design .sd-directory-v2 .sd-rating .sd-icon{width:14px;height:14px}
+body.citano-directory-design .sd-directory-v2 .sd-rating small{display:none}
+body.citano-directory-design .sd-directory-v2 .sd-card-action{font-size:13px;line-height:1.6;min-height:29px;padding:4px;border-radius:7px}
+body.citano-directory-design .sd-pagination{display:flex;justify-content:center;gap:10px;margin:18px 0 24px;flex-wrap:wrap}
+body.citano-directory-design .sd-pagination a{min-width:36px;min-height:34px;border:1px solid var(--dir-line);background:#fff;border-radius:8px;display:grid;place-items:center;font-size:14px}
+body.citano-directory-design .sd-pagination a[aria-current]{background:#052c48;color:#fff}
+body.citano-directory-design .sd-pagination .ctdir-disabled{display:grid;place-items:center;padding:4px 14px;min-height:34px;border-radius:8px;background:#e4eef5;color:#7790a8;font-size:13px}
+body.citano-directory-design .sd-pagination a.ctdir-page-arrow{padding:4px 16px;background:#052c48;color:white}
+body.citano-directory-design .sd-pagination{position:relative;padding-inline:145px}
+body.citano-directory-design .ctdir-pagination-meta{position:absolute;right:0;top:6px;font-size:12px}
+body.citano-directory-design .ctseo-directory-guide{width:min(1210px,calc(100% - 48px));max-width:none;margin:28px auto 8px;padding:20px 20px 10px;border:1px solid var(--dir-line);border-radius:18px;background:#ffffffb8;box-shadow:0 4px 12px #007eaa09}
+body.citano-directory-design .ctseo-directory-guide>h2{text-align:center;font-size:26px;font-weight:850;margin:0 0 8px;line-height:1.5}
+body.citano-directory-design .ctseo-directory-guide>p:first-of-type{max-width:850px;text-align:center;margin:0 auto 14px;font-size:13px;line-height:1.85}
+body.citano-directory-design .ctdir-guide-visual{position:absolute;left:25px;top:20px;width:210px;height:240px;background:url('home-icons/booking-phone.svg') center/contain no-repeat;pointer-events:none}
+@media(min-width:901px){
+ body.citano-directory-design .ctseo-directory-guide{position:relative;padding-left:255px}
+ body.citano-directory-design .ctseo-directory-guide>details,body.citano-directory-design .ctseo-directory-guide>p:last-child{margin-left:-235px}
+ body.citano-directory-design .ctdir-steps article{padding:10px}
+ body.citano-directory-design .ctdir-steps{gap:14px}
+}
+body.citano-directory-design .ctdir-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:18px}
+body.citano-directory-design .ctdir-steps article{position:relative;border:1px solid #dfedf6;border-radius:14px;background:linear-gradient(120deg,#fff,#f5fcff);padding:12px 18px;text-align:center;box-shadow:0 4px 10px #007eaa08}
+body.citano-directory-design .ctdir-steps article:not(:last-child):after{content:'';position:absolute;left:-18px;top:40%;width:18px;height:24px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2346b9cd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m14 5-7 7 7 7'/%3E%3C/svg%3E")}
+body.citano-directory-design .ctdir-step-icon{display:block;width:32px;height:32px;margin:0 auto 5px;background-size:contain;background-repeat:no-repeat;background-position:center}
+body.citano-directory-design .ctdir-steps h3{font-size:15px;font-weight:800;margin:0 0 4px}
+body.citano-directory-design .ctdir-steps p{font-size:12px;line-height:1.7;margin:0}
+body.citano-directory-design .ctseo-directory-guide details{border:1px solid var(--dir-line);background:#ffffffd0;border-radius:10px;margin:7px 0;padding:0}
+body.citano-directory-design .ctseo-directory-guide details summary{position:relative;list-style:none;cursor:pointer;font-size:14px;font-weight:700;padding:6px 14px 6px 40px}
+body.citano-directory-design .ctseo-directory-guide details summary:after{content:'⌄';position:absolute;left:20px;top:2px;font-size:20px}
+body.citano-directory-design .ctseo-directory-guide details[open] summary:after{content:'⌃'}
+body.citano-directory-design .ctseo-directory-guide details p{font-size:14px;padding:0 14px 12px}
+body.citano-directory-design .ctseo-directory-guide>p:last-child{background:#d6f7f8;border-radius:12px;margin:15px -5px 0;padding:14px 22px;font-size:15px;font-weight:650}
+body.citano-directory-design .ctseo-directory-guide>p:last-child a{display:inline-block;padding:5px 16px;margin-inline:8px;background:#052c48;color:#fff;border-radius:8px;text-decoration:none}
+body.citano-directory-design .cthome-guides{width:min(1210px,calc(100% - 48px));margin:10px auto 12px;border:0;padding:0;max-width:none}
+body.citano-directory-design .cthome-guides>h2{text-align:center;font-size:24px;line-height:1.6;margin:0 0 8px;font-weight:850}
+body.citano-directory-design .cthome-guides>.cthome-subtitle{display:none}
+body.citano-directory-design .cthome-guides>ul{display:grid;grid-template-columns:1fr 1fr;gap:18px;list-style:none;padding:0;margin:0}
+body.citano-directory-design .cthome-guide-card{position:relative;min-width:0;padding:12px 85px 12px 22px;border:1px solid var(--dir-line);border-radius:13px;background:#ffffffbc;box-shadow:0 4px 10px #007eaa09}
+body.citano-directory-design .cthome-guide-card .cthome-icon{position:absolute;right:20px;top:15px;width:42px;height:42px;background-size:contain;background-repeat:no-repeat}
+body.citano-directory-design .cthome-guide-card h3{font-size:16px;line-height:1.6;margin:0 0 4px}
+body.citano-directory-design .cthome-guide-card p{font-size:12px;line-height:1.7;margin:0 0 7px}
+body.citano-directory-design .cthome-guide-card a{display:block;font-size:13px;font-weight:750;color:#007f91;text-align:left;text-decoration:none;padding:0}
+.cthome-icon-book{background-image:url('home-icons/book.svg')}.cthome-icon-calendar{background-image:url('home-icons/calendar.svg')}.cthome-icon-pin{background-image:url('home-icons/pin.svg')}
+body.citano-directory-design .ctseo-local-nav{width:min(1210px,calc(100% - 48px));max-width:none;margin:12px auto 0;padding:10px 18px 14px;background:#d8f7fa;border:0;border-radius:15px}
+body.citano-directory-design .ctseo-local-nav h2{font-size:17px;margin:0 0 6px;font-weight:800}
+body.citano-directory-design .ctseo-local-nav h2:not(:first-child){margin-top:10px}
+body.citano-directory-design .ctseo-landing-links{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0}
+body.citano-directory-design .ctseo-landing-links li{display:flex;flex:1 1 auto}
+body.citano-directory-design .ctseo-landing-links a{display:block;text-align:center;width:100%;padding:4px 12px;border-radius:8px;background:#ffffffce;color:#006779;text-decoration:none;font-size:13px;font-weight:650;box-shadow:0 3px 5px #007a9510}
+body.citano-directory-design .cv2-footer{margin-top:0;min-height:100px}
+body.citano-directory-design .cv2-footer-inner{column-gap:50px!important}
+@media(max-width:900px){
+ body.citano-directory-design .sd-directory-v2 .sd-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ body.citano-directory-design .sd-directory-v2 .sd-card h2{font-size:16px}
+}
+@media(max-width:640px){
+ body.citano-directory-design .sd-directory-v2 .sd-shell,body.citano-directory-design .ctseo-directory-guide,body.citano-directory-design .cthome-guides,body.citano-directory-design .ctseo-local-nav{width:calc(100% - 28px)}
+ body.citano-directory-design .cv2-header{width:calc(100% - 28px);padding:5px 0}
+ body.citano-directory-design .cv2-header-inner{padding-inline:10px}
+ body.citano-directory-design .sd-page .ctseo-directory-intro h1{font-size:25px;line-height:1.65}
+ body.citano-directory-design .sd-page .ctseo-directory-intro p{font-size:13px}
+ body.citano-directory-design .ctseo-directory-intro p:last-child{padding:6px 12px}
+ body.citano-directory-design .sd-directory-v2 .sd-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ body.citano-directory-design .sd-directory-v2 .sd-card-media{aspect-ratio:2.1}
+ body.citano-directory-design .sd-directory-v2 .sd-card-content{padding:7px}
+ body.citano-directory-design .sd-directory-v2 .sd-card h2{font-size:16px}
+ body.citano-directory-design .sd-directory-v2 .sd-location{font-size:11px}
+ body.citano-directory-design .sd-directory-v2 .sd-card-action{font-size:12px;min-height:36px}
+ body.citano-directory-design .sd-results-heading.sd-results-v2{align-items:flex-start;flex-direction:column;gap:6px}
+ body.citano-directory-design .sd-results-heading.sd-results-v2 h2{font-size:20px}
+ body.citano-directory-design .sd-results-heading.sd-results-v2 p{font-size:11px}
+ body.citano-directory-design .sd-pagination{padding-inline:0}
+ body.citano-directory-design .ctdir-pagination-meta{position:static;flex-basis:100%;text-align:center}
+ body.citano-directory-design .ctseo-directory-guide{padding:16px 12px}
+ body.citano-directory-design .ctseo-directory-guide>h2{font-size:23px}
+ body.citano-directory-design .ctdir-guide-visual{display:none}
+ body.citano-directory-design .ctdir-steps{grid-template-columns:1fr;gap:10px}
+ body.citano-directory-design .ctdir-steps article:not(:last-child):after{display:none}
+ body.citano-directory-design .ctseo-directory-guide>p:last-child{font-size:14px;text-align:center;padding:12px}
+ body.citano-directory-design .ctseo-directory-guide>p:last-child a{margin-block:6px}
+ body.citano-directory-design .cthome-guides>ul{grid-template-columns:1fr;gap:12px}
+ body.citano-directory-design .cthome-guide-card{padding-right:76px}
+ body.citano-directory-design .ctseo-local-nav{padding:12px}
+ body.citano-directory-design .ctseo-landing-links li{flex:1 0 calc(33.33% - 10px)}
+ body.citano-directory-design .ctseo-landing-links:last-child li{flex-basis:calc(50% - 10px)}
+}
+
+/* Restore the original expandable search form and its complete location controls. */
+body.citano-directory-design .sd-search-toggle{display:flex;align-items:center;justify-content:space-between}
+body.citano-directory-design .sd-search-panel[hidden]{display:none!important}
+body.citano-directory-design .sd-search-panel:not([hidden]){display:block;padding:22px 26px}
+body.citano-directory-design .sd-search-panel .sd-v2-fields{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin-bottom:22px}
+body.citano-directory-design .sd-search-panel .sd-location-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+body.citano-directory-design .sd-search-panel .sd-location-area{border-top:1px solid #dae8f1;padding-top:14px}
+body.citano-directory-design .sd-search-panel .sd-panel-footer{display:flex;border-top:1px solid #dae8f1;margin-top:18px;padding-top:14px;justify-content:space-between;align-items:center}
+@media(max-width:640px){body.citano-directory-design .sd-search-panel:not([hidden]){padding:14px}body.citano-directory-design .sd-search-panel .sd-v2-fields,body.citano-directory-design .sd-search-panel .sd-location-grid{grid-template-columns:1fr;gap:14px}body.citano-directory-design .sd-search-panel .sd-panel-footer{flex-direction:column;align-items:stretch;gap:12px}}
+
+/* Small search opener plus a separate accessible disclosure control. */
+body.citano-directory-design .ctdir-search-controls{grid-column:3;display:flex;align-items:center;gap:7px;width:195px;max-width:100%;justify-self:end}
+body.citano-directory-design .ctdir-search-controls .sd-search-toggle{display:flex;flex:1;min-width:0;min-height:38px;width:auto;padding:7px 14px;font-size:14px;gap:10px;justify-content:center;border-radius:9px}
+body.citano-directory-design .ctdir-search-controls .sd-search-toggle>.sd-icon{width:20px;height:20px;flex-basis:20px}
+body.citano-directory-design .ctdir-search-controls .sd-toggle-chevron{display:none}
+body.citano-directory-design .ctdir-search-disclosure{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;padding:7px;border:1px solid #bdddeb;border-radius:9px;background:#fff;color:#082d49;cursor:pointer}
+body.citano-directory-design .ctdir-search-disclosure svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.citano-directory-design .ctdir-search-disclosure[aria-expanded=true] svg{transform:rotate(180deg)}
+body.citano-directory-design .ctdir-search-disclosure:focus-visible{outline:3px solid #008ca5;outline-offset:3px}
+@media(max-width:768px){body.citano-directory-design .ctdir-search-controls{grid-column:2;align-self:end;width:100%}body.citano-directory-design .ctdir-search-controls .sd-search-toggle{grid-column:auto;min-height:40px;font-size:13px;padding:7px 10px}body.citano-directory-design .ctdir-search-disclosure{height:40px}}
+
+/* Explicit SVG direction prevents RTL text shaping from mirroring the arrows. */
+body.citano-directory-design .sd-pagination :is(.ctdir-page-arrow,.ctdir-disabled){display:inline-flex;direction:rtl;align-items:center;justify-content:center;gap:7px}
+body.citano-directory-design .sd-pagination :is(.ctdir-page-arrow,.ctdir-disabled) svg{display:block;width:14px;height:14px;flex:0 0 14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Stylist portrait stays square in the source and is presented as a round avatar. */
+body.citano-directory-design .sd-directory-v2 .ctdir-artist-card .sd-card-media{aspect-ratio:2.5;min-height:108px;position:relative;overflow:hidden;background:#ddf5f7}
+body.citano-directory-design .ctdir-artist-card .ctdir-workplace-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+body.citano-directory-design .ctdir-workplace-placeholder{position:absolute;inset:0;background:radial-gradient(ellipse at 15% 95%,#75d8df77,transparent 65%),linear-gradient(140deg,#eafafc,#c9eef2)}
+body.citano-directory-design .ctdir-artist-avatar{position:absolute;right:12px;bottom:10px;width:76px;height:76px;aspect-ratio:1;border:3px solid #fff;border-radius:50%;overflow:hidden;background:#e9f9fa;box-shadow:0 3px 12px #002c4960;z-index:1}
+body.citano-directory-design .ctdir-artist-avatar img.ctdir-artist-portrait{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;border-radius:50%}
+body.citano-directory-design .ctdir-artist-avatar svg{display:block;width:100%;height:100%;fill:#69b9c5}
+body.citano-directory-design .sd-directory-v2 .ctdir-artist-card .ctdir-artist-workplace{font-size:11px;color:#47667a;line-height:1.7;margin:0 0 7px!important;overflow-wrap:anywhere}
+@media(max-width:640px){body.citano-directory-design .sd-directory-v2 .ctdir-artist-card .sd-card-media{aspect-ratio:1.7;min-height:94px}body.citano-directory-design .ctdir-artist-avatar{width:60px;height:60px;right:9px;bottom:9px}body.citano-directory-design .sd-directory-v2 .ctdir-artist-card .ctdir-artist-workplace{font-size:10px}}

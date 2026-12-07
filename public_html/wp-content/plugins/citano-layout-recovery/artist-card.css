@@ -1,0 +1,36 @@
+.sd-card .sd-card-media.ctdir-artist-banner {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 110px;
+    background: #e2f5f7 url("https://api.citano.ir/static/citano-defaults/salon-v2.webp") center / cover no-repeat !important;
+}
+.sd-card .ctdir-artist-banner > .ctdir-workplace-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.sd-card .ctdir-artist-banner > .ctdir-workplace-placeholder { display: none; }
+.sd-card .ctdir-artist-banner > .ctdir-artist-avatar {
+    position: absolute;
+    inset: auto 12px 10px auto;
+    transform: none;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 64px;
+    height: 64px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #e2f5f7;
+    overflow: hidden;
+    box-shadow: 0 2px 8px #092b4950;
+}
+.sd-card .ctdir-artist-banner > .ctdir-artist-avatar-placeholder {
+    display: grid;
+    place-items: center;
+    background: #d7eff3;
+    color: #155063;
+    font-size: 11px;
+}

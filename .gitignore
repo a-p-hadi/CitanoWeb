@@ -5,44 +5,75 @@
 #
 # Note: if you want to stage/commit WP core files
 # you can delete this whole section/until Configuration.
-/wp-admin/
-/wp-content/index.php
-/wp-content/languages
-/wp-content/plugins/index.php
-/wp-content/themes/index.php
-/wp-includes/
-/index.php
-/license.txt
-/readme.html
-/wp-*.php
-/xmlrpc.php
+/public_html/wp-admin/
+/public_html/wp-content/index.php
+/public_html/wp-content/languages
+/public_html/wp-content/plugins/index.php
+/public_html/wp-content/themes/index.php
+/public_html/wp-includes/
+/public_html/index.php
+/public_html/license.txt
+/public_html/readme.html
+/public_html/wp-*.php
+/public_html/xmlrpc.php
 
 # Configuration
 wp-config.php
 
 # Example themes
-/wp-content/themes/twenty*/
+/public_html/wp-content/themes/twenty*/
 
 # Example plugin
-/wp-content/plugins/hello.php
+/public_html/wp-content/plugins/hello.php
 
 # Uploads
-/wp-content/uploads/
+/public_html/wp-content/uploads/
 
 # Log files
 *.log
 
 # htaccess
-/.htaccess
+/public_html/.htaccess
 
 # All plugins
 #
 # Note: If you wish to whitelist plugins,
 # uncomment the next line
-#/wp-content/plugins
+#/public_html/wp-content/plugins
 
 # All themes
 #
 # Note: If you wish to whitelist themes,
 # uncomment the next line
-#/wp-content/themes
+#/public_html/wp-content/themes
+
+# Local WordPress installation and database dump.
+/database/
+/public_html/*
+!/public_html/wp-content/
+/public_html/wp-content/*
+!/public_html/wp-content/themes/
+!/public_html/wp-content/plugins/
+/public_html/wp-content/themes/*
+!/public_html/wp-content/themes/citano/
+/public_html/wp-content/plugins/*
+!/public_html/wp-content/plugins/citano-*/
+
+# Local configuration and exports inside custom code.
+.env
+.env.*
+*.sql
+*.sql.gz
+*.pem
+*.key
+*.pfx
+error_log
+
+# Local backups and image assets.
+/BackUp/
+/Image/
+
+# Downloads and separately maintained web apps.
+/public_html/downloads/
+/public_html/citano-app/
+/public_html/CitanoBarber-wpa/

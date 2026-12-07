@@ -1,0 +1,1 @@
+<?php defined('ABSPATH') || exit; get_header(); ?><main id="main" class="container section narrow"><span class="pill">۴۰۴</span><h1>این صفحه پیدا نشد</h1><p>ممکن است نشانی تغییر کرده باشد.</p><a class="button" href="<?php echo esc_url(home_url('/')); ?>">بازگشت به خانه</a></main><?php get_footer(); ?>

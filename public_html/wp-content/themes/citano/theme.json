@@ -1,0 +1,96 @@
+{
+  "version": 3,
+  "settings": {
+    "layout": {
+      "contentSize": "860px",
+      "wideSize": "1180px"
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "navy",
+          "color": "#082d49",
+          "name": "سرمه‌ای"
+        },
+        {
+          "slug": "teal",
+          "color": "#008c94",
+          "name": "فیروزه‌ای تیره"
+        },
+        {
+          "slug": "bright",
+          "color": "#00b9be",
+          "name": "فیروزه‌ای"
+        },
+        {
+          "slug": "aqua",
+          "color": "#e4fafb",
+          "name": "آبی روشن"
+        },
+        {
+          "slug": "white",
+          "color": "#ffffff",
+          "name": "سفید"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "slug": "vazirmatn",
+          "name": "وزیرمتن",
+          "fontFamily": "Vazirmatn, Tahoma, sans-serif"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "typography": {
+      "fontFamily": "var:preset|font-family|vazirmatn"
+    },
+    "color": {
+      "text": "#082d49",
+      "background": "#ffffff"
+    }
+  },
+  "templateParts": [
+    {
+      "name": "header",
+      "title": "سربرگ سیتانو",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "پابرگ سیتانو",
+      "area": "footer"
+    },
+    {
+      "name": "footer-about",
+      "title": "پابرگ درباره ما",
+      "area": "footer"
+    }
+  ],
+  "customTemplates": [
+    {
+      "name": "page-about",
+      "title": "درباره ما سیتانو",
+      "postTypes": [
+        "page"
+      ]
+    },
+    {
+      "name": "page-contact",
+      "title": "تماس با ما سیتانو",
+      "postTypes": [
+        "page"
+      ]
+    },
+    {
+      "name": "page-download",
+      "title": "دانلود اپلیکیشن سیتانو",
+      "postTypes": [
+        "page"
+      ]
+    }
+  ]
+}

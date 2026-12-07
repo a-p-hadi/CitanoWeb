@@ -1,0 +1,119 @@
+.citano-barber-lower{--lower-border:#c9e2f5;--lower-navy:#052749;--lower-accent:#00899d;width:var(--citano-interior-width,min(1210px,calc(100% - 32px)));margin:16px auto 10px;color:var(--lower-navy)}
+.citano-barber-lower h2,.citano-barber-lower h3,.citano-barber-lower p{margin:0}
+.citano-barber-lower h2{font-size:clamp(17px,2vw,24px);line-height:1.55;font-weight:850}
+.citano-barber-lower h3{font-size:14px;line-height:1.5;font-weight:800}
+.citano-barber-lower p{font-size:13px;line-height:1.65}
+.citano-barber-lower .dashicons{color:var(--lower-accent);font-size:28px;width:28px;height:28px}
+.citano-booking-guide{display:grid;grid-template-columns:minmax(0,1fr) clamp(155px,24%,275px);gap:18px;align-items:center;padding:12px 16px;text-align:center;border:1px solid var(--lower-border);background:#f7fbff;border-radius:15px;box-shadow:0 3px 8px #0635570e}
+.citano-booking-guide img{width:100%;height:auto;max-height:210px;object-fit:contain;mix-blend-mode:multiply}
+.citano-booking-guide-content>p{max-width:65ch;margin:3px auto 8px}
+.citano-booking-guide ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;list-style:none;padding:0;margin:0}
+.citano-booking-guide li{position:relative;padding:7px 8px;border:1px solid #e0edf7;background:#f5fafe;border-radius:13px;box-shadow:0 2px 6px #0635570a}
+.citano-booking-guide li:not(:last-child)::after{content:"";position:absolute;inset-inline-end:-11px;top:50%;width:7px;height:7px;border:solid #49a8bd;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.citano-booking-guide li p{font-size:12px}
+.citano-booking-faq{display:grid;gap:5px;margin:7px 0 12px}
+.citano-booking-faq details{border:1px solid var(--lower-border);border-radius:8px;background:#f7fbff;box-shadow:0 2px 5px #0635570c}
+.citano-booking-faq summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 13px;cursor:pointer;font-size:14px;font-weight:800;list-style:none}
+.citano-booking-faq summary::-webkit-details-marker{display:none}
+.citano-booking-faq summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.citano-booking-faq details[open] summary::after{transform:rotate(135deg)}
+.citano-booking-faq details p{padding:3px 13px 10px}
+.citano-booking-app{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;background:#d7f4f6;padding:8px 20px;border-radius:12px}
+.citano-booking-app h2{font-size:17px}
+.citano-booking-app a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:5px 16px;border-radius:8px;background:var(--lower-navy);color:#fff;font-size:13px;font-weight:800;text-decoration:none}
+.citano-booking-next>h2{display:flex;align-items:center;justify-content:center;gap:16px;margin:5px 0;font-size:17px;text-align:center}
+.citano-booking-next>h2::before,.citano-booking-next>h2::after{content:"";width:60px;height:1px;background:#b9d8ee}
+.citano-booking-next>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.citano-booking-next article{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:9px;padding:8px 14px;border:1px solid var(--lower-border);background:#f7fbff;border-radius:12px;box-shadow:0 2px 6px #0635570d}
+.citano-booking-next article>.dashicons{grid-row:span 2}
+.citano-booking-next article>a{grid-column:2;justify-self:end;color:#007a8d;font-size:12px;font-weight:750}
+@media(max-width:680px){
+  .citano-booking-guide{grid-template-columns:minmax(0,1fr)}
+  .citano-booking-guide img{grid-row:1;max-width:130px;justify-self:center}
+  .citano-booking-guide ol,.citano-booking-next>div{grid-template-columns:minmax(0,1fr)}
+  .citano-booking-guide li::after{display:none}
+  .citano-booking-app{grid-template-columns:auto minmax(0,1fr)}
+  .citano-booking-app a{grid-column:2;justify-self:start}
+}
+body:has(.citano-barber-lower) .ctseo-guide-related{display:none}
+
+.citano-barber-search-width :is(.citano-barber-lower,.sd-shell,.ctseo-local-nav) {
+    box-sizing:border-box;
+    width:min(100%,var(--barber-header-width,var(--citano-interior-width,1210px)));
+    max-width:none;
+    margin-inline:auto;
+}
+.citano-barber-lower { margin-block:14px 10px; }
+.citano-barber-lower .hc-city-slider {
+    box-sizing:border-box;
+    width:100%;
+    max-width:none;
+    margin:10px auto;
+}
+.citano-booking-guide { gap:16px; padding:10px 14px; }
+.citano-booking-guide li>.dashicons {
+    display:inline-grid;
+    place-items:center;
+    width:33px;
+    height:33px;
+    border-radius:50%;
+    background:#e1f7f8;
+}
+.citano-booking-faq { gap:6px; margin-block:8px 11px; }
+.citano-booking-app { background:linear-gradient(100deg,#def7f8,#d1f2f6); }
+.citano-booking-app>.dashicons { width:34px; height:34px; font-size:34px; }
+.citano-booking-next article { padding-block:9px; }
+
+body.citano-directory-design .citano-barber-search-width.sd-directory-v2 > .sd-shell {
+    box-sizing:border-box;
+    width:min(100%,var(--barber-header-width,var(--citano-interior-width,1210px)));
+    max-width:none;
+    margin-inline:auto;
+}
+
+
+.citano-barber-lower .citano-booking-faq { gap:5px; margin:7px 0 12px; }
+.citano-barber-lower .citano-booking-faq details {
+    margin:0;
+    padding:0;
+    border:1px solid #c9e2f5;
+    border-radius:8px;
+    background:#f7fbff;
+    box-shadow:0 2px 4px #0635570c;
+}
+.citano-barber-lower .citano-booking-faq summary {
+    min-height:32px;
+    padding:3px 14px;
+    line-height:1.55;
+}
+.citano-booking-faq summary::marker { content:""; }
+.citano-booking-faq summary::before,.citano-booking-faq summary>span { display:none; }
+.citano-barber-lower .citano-booking-faq summary::after {
+    position:static;
+    flex:0 0 7px;
+    margin-inline-start:auto;
+    transform:rotate(-45deg);
+}
+.citano-barber-lower .citano-booking-faq details[open] summary::after { transform:rotate(135deg); }
+.citano-barber-lower .citano-lower-icon {
+    width:34px;
+    height:34px;
+    fill:none;
+    stroke:#00899d;
+    stroke-width:1.6;
+    stroke-linejoin:round;
+    stroke-linecap:round;
+}
+.citano-booking-app { padding:7px clamp(14px,5vw,70px); }
+.citano-booking-app p { line-height:1.5; }
+.citano-booking-app>.citano-lower-icon { width:43px; height:43px; }
+.citano-booking-next article { grid-template-columns:46px minmax(0,1fr); padding:7px 15px; }
+.citano-booking-next article>.citano-lower-icon { grid-row:span 2; justify-self:center; }
+.citano-booking-next article>a {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-block-start:2px;
+    text-decoration:underline;
+    text-underline-offset:2px;
+}

@@ -1,0 +1,117 @@
+[data-citano-account] .citano-phone-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    min-height: 56px;
+    border: 1px solid #c6d6e6;
+    border-radius: 12px;
+    background: #fff;
+    padding: 0 12px;
+}
+[data-citano-account] .citano-phone-prefix {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    padding: 4px 15px 4px 0;
+    border-right: 1px solid #dbe5ef;
+    color: #073447;
+    font-size: 13px;
+    margin: 0;
+    background: transparent;
+}
+[data-citano-account] .citano-phone-prefix .citano-phone-flag {
+    padding: 0;
+    background: transparent;
+    font-size: 18px;
+}
+.citano-phone-prefix i {
+    width: 5px;
+    height: 5px;
+    border: solid #536d88;
+    border-width: 0 1px 1px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+[data-citano-account] .citano-phone-row input {
+    min-width: 0;
+    flex: 1;
+    margin: 0;
+    border: 0;
+    outline: none;
+    box-shadow: none;
+    padding: 10px 14px;
+    background: transparent;
+    text-align: left;
+}
+.citano-phone-row:focus-within { outline: 2px solid #008991; }
+[data-citano-account] .citano-code-field {
+    display: block;
+    position: relative;
+    margin-top: 8px;
+}
+.citano-code-cells {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(4px, 1.5vw, 12px);
+}
+.citano-code-cells > span {
+    display: grid;
+    place-items: center;
+    min-height: 50px;
+    border: 1px solid #c6d6e6;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 22px;
+}
+.citano-code-field:focus-within .is-active { outline: 2px solid #008991; outline-offset: -2px; }
+[data-citano-account] .citano-code-field input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+}
+[data-citano-account] label.citano-phone-row {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #c6d6e6;
+    border-radius: 12px;
+    min-height: 56px;
+}
+[data-citano-account] .citano-phone-row .citano-phone-prefix {
+    position: relative;
+    padding: 4px 15px 4px 0;
+    border-right: 1px solid #dbe5ef;
+}
+[data-citano-account] .citano-phone-prefix .citano-phone-flag {
+    border: 0;
+    font-family: "Segoe UI Emoji", sans-serif;
+    line-height: 1;
+}
+.citano-phone-prefix select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+.citano-phone-prefix:focus-within { outline: 2px solid #008991; }
+[data-citano-account] .citano-phone-row input:focus { outline: none; box-shadow: none; }
+[data-citano-account] .citano-phone-prefix img.citano-phone-flag {
+    display: block;
+    width: 21px;
+    height: 15px;
+    object-fit: contain;
+    border-radius: 2px;
+}
+
+[data-citano-account] button.citano-otp-resend:disabled {
+    color: #62798a;
+    background: transparent;
+    border: 0;
+    text-decoration: none;
+    cursor: not-allowed;
+    opacity: 1;
+}

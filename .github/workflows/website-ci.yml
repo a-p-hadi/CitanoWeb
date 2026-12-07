@@ -1,0 +1,79 @@
+name: Website CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      build_release:
+        description: Build a release package after checks pass
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Check custom WordPress PHP
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: Check PHP syntax
+        shell: bash
+        run: |
+          shopt -s nullglob
+          theme=public_html/wp-content/themes/citano
+          plugins=(public_html/wp-content/plugins/citano-*/)
+          test -f "$theme/style.css"
+          test "${#plugins[@]}" -gt 0
+          find "$theme" "${plugins[@]}" -type f \( -name '*.php' -o -name '*.phtml' \) -print0 |
+            xargs -0 -r -n 1 php -l
+
+  package:
+    name: Package the tested revision
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master' && inputs.build_release
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Archive custom WordPress files
+        shell: bash
+        run: |
+          shopt -s nullglob
+          theme=public_html/wp-content/themes/citano
+          plugins=(public_html/wp-content/plugins/citano-*/)
+          test -f "$theme/style.css"
+          test "${#plugins[@]}" -gt 0
+          paths=("$theme" "${plugins[@]%/}")
+          git ls-tree -r --name-only "$GITHUB_SHA" -- "${paths[@]}" > release-files.txt
+          if grep -Ei '(^|/)(\.env([.]|$)|wp-config\.php$)|[.](sql([.]gz)?|key|pem|pfx)$' release-files.txt; then
+            echo 'Unexpected configuration or sensitive file in release paths.'
+            exit 1
+          fi
+          mkdir release
+          package="citano-web-${GITHUB_SHA}.zip"
+          git archive --format=zip -o "release/$package" "$GITHUB_SHA" -- "${paths[@]}"
+          (
+            cd release
+            sha256sum "$package" > SHA256SUMS
+            printf '%s\n' "$GITHUB_SHA" > COMMIT_SHA
+          )
+      - uses: actions/upload-artifact@v4
+        with:
+          name: citano-web-${{ github.sha }}
+          path: release/
+          if-no-files-found: error
+          retention-days: 1

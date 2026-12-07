@@ -1,0 +1,40 @@
+/* Reference typography: local font, responsive scale, no negative Arabic tracking. */
+@font-face{font-family:CitanoEstedad;src:url('fonts/estedad-variable.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+body{--citano-font:CitanoEstedad,Vazirmatn,Tahoma,sans-serif;font-family:var(--citano-font);font-size:16px;line-height:1.85}
+body :is(.cv2-page,.cv2-header,.cv2-footer,.sd-page,.sp-page,.ap-page,.ca-page,.ct-page,.dl-page,.cm-menu,.cv8-info-dialog,.sd-sample-dialog){font-family:var(--citano-font)}
+body :is(h1,h2,h3,h4,button,input,select,textarea,summary,.wp-block-button__link){font-family:inherit;letter-spacing:normal}
+body :is(h1,h2,h3,h4){line-height:1.55;font-weight:800}
+body .cv2-page .cv2-hero-title{font-size:clamp(32px,3.9vw,52px);font-weight:850;line-height:1.55;letter-spacing:normal;margin-bottom:20px}
+body .cv2-page .cv2-lead{font-size:clamp(15px,1.3vw,18px);font-weight:400;line-height:1.95;margin-bottom:26px}
+body .cv2-page .cv2-pill{font-size:12px;font-weight:500;line-height:1.8}
+body .cv2-page .cv2-title,body .cv2-feature-copy h2,body .cv2-owners h2{font-size:clamp(24px,2.6vw,34px)!important;font-weight:800;line-height:1.6;letter-spacing:normal}
+body .cv2-page .cv2-step h3,body .cv2-page .cv2-feature-text h3{font-size:18px;font-weight:750;line-height:1.65}
+body .cv2-step p:not(.cv2-step-number),body .cv2-feature-text p{font-size:15px;line-height:1.9}
+body .cv2-owners p{font-size:17px;line-height:1.95}
+body .cv2-header .cv2-nav{font-size:13px;font-weight:650;line-height:1.8}
+body .cv2-page .cv2-btn .wp-block-button__link{font-size:14px;font-weight:650;line-height:1.8}
+body .cv2-header .cv2-btn .wp-block-button__link{font-size:12px}
+body .cv2-page .wp-block-details summary{font-size:15px;font-weight:650;line-height:1.8}
+body .cv2-page .wp-block-details p{font-size:15px;line-height:1.95}
+body .sd-page .ctseo-directory-intro h1,body .sd-directory-v2 .sd-heading-v2 h1{font-size:clamp(26px,3vw,38px);font-weight:850;line-height:1.6;letter-spacing:normal}
+body .sd-page .ctseo-directory-intro p{font-size:17px;line-height:1.95}
+body .sd-directory-v2 .sd-card h2{font-size:21px;font-weight:750;line-height:1.65}
+body :is(.ctseo-directory-guide,.ctseo-landing-page,.ctseo-local-nav){line-height:1.9}
+@media(max-width:900px) and (min-width:641px){
+ body .cv2-page .cv2-hero-title{font-size:clamp(30px,4.2vw,38px)}
+ body .cv2-header .cv2-nav{font-size:11px}
+ body .cv2-page .cv2-btn .wp-block-button__link{font-size:12px}
+}
+@media(max-width:640px){
+ body{font-size:15px}
+ body .cv2-page .cv2-hero-title{font-size:clamp(27px,7.3vw,34px);line-height:1.55;margin-bottom:14px}
+ body .cv2-page .cv2-hero-copy .cv2-lead{font-size:14px;line-height:1.9;margin-bottom:18px}
+ body .cv2-page .cv2-title,body .cv2-feature-copy h2,body .cv2-owners h2{font-size:23px!important;line-height:1.65}
+ body .cv2-page .cv2-step h3,body .cv2-page .cv2-feature-text h3{font-size:16px;line-height:1.7}
+ body .cv2-step p:not(.cv2-step-number),body .cv2-feature-text p,body .cv2-owners p{font-size:14px;line-height:1.9}
+ body .cv2-page .cv2-hero-copy .cv2-btn .wp-block-button__link{font-size:13px;line-height:1.8}
+ body .cv2-page .wp-block-details summary,body .cv2-page .wp-block-details p{font-size:14px;line-height:1.9}
+ body .sd-page .ctseo-directory-intro h1,body .sd-directory-v2 .sd-heading-v2 h1{font-size:26px;line-height:1.65}
+ body .sd-page .ctseo-directory-intro p{font-size:15px;line-height:1.95}
+ body .sd-directory-v2 .sd-card h2{font-size:17px;line-height:1.7}
+}

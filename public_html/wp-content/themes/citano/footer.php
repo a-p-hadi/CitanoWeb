@@ -1,0 +1,3 @@
+<?php defined('ABSPATH') || exit; ?>
+<footer class="site-footer"><div class="container footer-grid"><div><a class="footer-brand" href="<?php echo esc_url(home_url('/')); ?>">سیتانو</a><p><?php echo esc_html(citano_text('footer_text')); ?></p></div><nav aria-label="پیوندهای پابرگ"><?php if(has_nav_menu('footer')) { wp_nav_menu(array('theme_location'=>'footer','container'=>false,'menu_class'=>'footer-links')); } else { ?><a href="<?php echo esc_url(home_url('/#contact')); ?>">تماس با ما</a><?php $privacy=get_privacy_policy_url(); if($privacy) { ?><a href="<?php echo esc_url($privacy); ?>">حریم خصوصی</a><?php } } ?></nav><small>انتخاب راحت‌تر، زمان برای خودت</small></div></footer>
+<?php wp_footer(); ?></body></html>

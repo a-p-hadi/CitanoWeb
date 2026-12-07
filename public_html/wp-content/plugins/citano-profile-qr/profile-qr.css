@@ -1,0 +1,12 @@
+.citano-qr-trigger{font:inherit;cursor:pointer}
+.citano-qr-dialog{width:min(360px,90vw);border:0;border-radius:18px;padding:20px;text-align:center;color:#092b49}
+.citano-qr-dialog::backdrop{background:#092b4977}
+.citano-qr-dialog h2{font-size:21px;margin:0}
+.citano-qr-dialog img{display:block;margin:12px auto;max-width:100%;height:auto}
+.citano-qr-dialog a,.citano-qr-dialog button{margin:4px;padding:6px 10px;font:inherit}
+.citano-qr-salon-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,120px);align-items:center;gap:16px;padding:12px 16px;border:1px solid #d2edf0;border-radius:14px;background:#e0f7f9}
+.citano-qr-salon-card>div{border-inline-end:1px solid #b7dbe2;padding-inline-end:12px}
+.citano-qr-salon-card h2{font-size:1.05rem;margin:0 0 5px}
+.citano-qr-salon-card p{font-size:.86rem;line-height:1.6;margin:0 0 8px}
+.citano-qr-salon-card img{display:block;width:100%;height:auto;background:#fff;border-radius:8px}
+.citano-qr-salon-card .citano-qr-trigger{border:0;border-radius:20px;padding:4px 10px;background:#bdebf0;color:#073747;font-size:.78rem}

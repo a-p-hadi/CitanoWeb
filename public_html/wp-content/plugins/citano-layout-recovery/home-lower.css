@@ -1,0 +1,111 @@
+/* Homepage lower sections, matched to the owner's 2026-11-17 reference. */
+body.home{--cthome-navy:#082d49;--cthome-line:#cce6f2;--cthome-cyan:#00b8c8}
+body.home .cv2-page .cv2-owners-shell{padding:20px 0 0}
+body.home .cv2-owners-shell>.cv2-shell{width:min(1180px,calc(100% - 48px))}
+body.home .cv2-page .cv2-owners{aspect-ratio:3.35;min-height:300px;border-radius:30px;background:#032b46}
+body.home .cv2-page .cv3-owners-art{position:absolute;inset:0;width:100%;height:100%;margin:0}
+body.home .cv2-page .cv3-owners-art img{position:static;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:left center}
+body.home .cv2-page .cv2-owners-copy{position:absolute;inset:0 0 0 auto;width:57%;padding:30px 36px;align-items:flex-start;text-align:right;justify-content:center}
+body.home .cv2-page .cv2-owners h2{font-size:clamp(23px,2.7vw,34px)!important;line-height:1.65;margin:0 0 12px;white-space:normal}
+body.home .cv2-page .cv2-owners p{font-size:clamp(16px,1.8vw,21px);line-height:1.85;margin:0 0 22px;color:#eef9ff}
+body.home .cv2-page .cv2-owners .cv2-btn .wp-block-button__link{font-size:17px;line-height:1.7;padding:10px 24px;min-height:48px;border:2px solid #ecf8ff;border-radius:28px}
+body.home .cv2-page .cv2-owners .cv2-actions{width:auto;justify-content:flex-start}
+body.home .cv2-page .cv2-faq{width:min(1120px,calc(100% - 72px));padding:30px 0 12px;margin-block:0}
+body.home .cv2-page .cv2-faq .cv2-title{font-size:clamp(25px,3vw,36px)!important;margin:0 0 24px;line-height:1.6}
+body.home .cv2-page .cv2-faq .cv2-title:before,body.home .cv2-page .cv2-faq .cv2-title:after{display:inline-block;width:45px;height:2px;margin-inline:20px}
+body.home .cv2-page .cv2-faq .wp-block-details{border:1px solid var(--cthome-line);border-radius:19px;background:linear-gradient(110deg,#f7fcff,#fff);box-shadow:0 7px 20px #00a6c00a;margin:12px 0}
+body.home .cv2-page .cv2-faq .wp-block-details summary{font-size:18px;font-weight:700;line-height:1.8;padding:11px 24px 11px 54px;min-height:50px;color:var(--cthome-navy)}
+body.home .cv2-page .cv2-faq .wp-block-details summary:after{content:'';width:10px;height:10px;border:solid #183e5c;border-width:0 2px 2px 0;left:27px;top:50%;transform:translateY(-70%) rotate(45deg)}
+body.home .cv2-page .cv2-faq .wp-block-details[open] summary:after{transform:translateY(-20%) rotate(225deg)}
+body.home .cv2-page .cv2-faq .wp-block-details p{font-size:16px;line-height:1.95;padding:0 24px 18px;margin:0;color:#36526a}
+body.home .cthome-title{font-family:var(--citano-font,inherit);font-size:clamp(26px,3.1vw,38px);font-weight:850;line-height:1.65;text-align:center;letter-spacing:normal;color:var(--cthome-navy);margin:0}
+body.home .cthome-title:before,body.home .cthome-title:after{content:'';display:inline-block;width:45px;height:2px;vertical-align:middle;background:var(--cthome-cyan);margin-inline:20px}
+body.home .cthome-subtitle{font-size:19px;line-height:1.9;text-align:center;color:#36516c;margin:6px 0 28px}
+body.home .cthome-guides{width:min(1180px,calc(100% - 48px));max-width:1180px;margin:30px auto 44px;padding:0;border:0}
+body.home .cthome-guides>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
+body.home .cthome-guide-card{position:relative;min-width:0;min-height:180px;padding:26px 120px 22px 28px;border:1px solid #d8edf6;border-radius:21px;background:linear-gradient(120deg,#fafdff,#fff);box-shadow:0 9px 18px #00a6c014}
+body.home .cthome-guide-card h3{font-size:23px;font-weight:800;line-height:1.7;margin:0 0 7px;color:var(--cthome-navy)}
+body.home .cthome-guide-card p{font-size:17px;line-height:1.85;margin:0 0 18px;color:#3b526d}
+body.home .cthome-guide-card a{display:flex;gap:12px;align-items:center;justify-content:flex-end;font-size:17px;font-weight:700;line-height:1.8;padding:0;color:#006c91;text-decoration:none}
+body.home .cthome-guide-card a:hover{text-decoration:underline;text-underline-offset:4px}
+body.home .cthome-guide-card .cthome-icon{position:absolute;right:26px;top:30px;width:80px;height:80px;border-radius:22px}
+body.home .cthome-icon{display:inline-block;flex:none;width:56px;height:56px;border-radius:17px;background-color:#dffbfc;background-position:center;background-size:62%;background-repeat:no-repeat;vertical-align:middle}
+.cthome-icon-book{background-image:url('/wp-content/plugins/citano-seo/home-icons/book.svg')}.cthome-icon-calendar{background-image:url('/wp-content/plugins/citano-seo/home-icons/calendar.svg')}.cthome-icon-pin{background-image:url('/wp-content/plugins/citano-seo/home-icons/pin.svg')}.cthome-icon-scissors{background-image:url('/wp-content/plugins/citano-seo/home-icons/scissors.svg')}
+body.home .cthome-explore{position:relative;isolation:isolate;overflow:hidden;max-width:none;width:100%;margin:0;padding:32px 24px 48px;border:0;background:linear-gradient(115deg,#e9fcff,#dcfaff 70%,#e7fcff)}
+body.home .cthome-explore:before{content:'';position:absolute;z-index:-1;inset:0 -8% -25%;border-radius:50% 50% 0 0/30% 30% 0 0;background:radial-gradient(ellipse at top,#c9f7fa88,#effdff55 74%)}
+body.home .cthome-explore-inner{max-width:1180px;margin:auto}
+body.home .cthome-explore .cthome-title{font-size:clamp(25px,3.2vw,39px)}
+body.home .cthome-explore .cthome-subtitle{margin-bottom:28px}
+body.home .cthome-choice-group{background:linear-gradient(110deg,#f7fdff,#fff);border:1px solid var(--cthome-line);border-radius:21px;padding:18px 20px 22px;margin-top:22px;box-shadow:0 8px 20px #0084a006}
+body.home .cthome-choice-group h3{display:flex;gap:15px;align-items:center;font-size:27px;font-weight:800;line-height:1.65;margin:0 0 18px;color:var(--cthome-navy)}
+body.home .cthome-choice-group .ctseo-landing-links{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0}
+body.home .cthome-choice-group .ctseo-landing-links li{display:flex;flex:1 0 auto;min-width:0;max-width:100%}
+body.home .cthome-choice-group .ctseo-landing-links a{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:7px 16px;border:1px solid #65d2e1;border-bottom-color:#00afc5;border-radius:13px;background:linear-gradient(#fff,#f5fcff);font-size:16px;font-weight:650;line-height:1.8;text-decoration:none;color:#153551;transition:background .15s}
+body.home .cthome-choice-group .ctseo-landing-links a:hover{background:#d9f9fb}
+body.home :is(.cthome-guides,.cthome-explore) a:focus-visible,body.home .cv2-faq summary:focus-visible{outline:3px solid #007f98;outline-offset:4px}
+body.home .cv2-page .cv2-footer{min-height:145px;padding:26px 0 0;background:#002942}
+body.home .cv2-page .cv2-footer-inner{width:min(1180px,calc(100% - 64px));min-height:106px;column-gap:60px;justify-content:flex-start;padding-bottom:16px}
+body.home .cv2-footer nav{font-size:15px;gap:26px;margin:0 auto 0 0;flex-wrap:wrap}
+body.home .cv2-footer nav>*+*:before{margin-left:26px;color:#d2eaf0}
+body.home .cv2-page .cv2-footer-brand{width:240px}
+body.home .cv2-footer .cv2-crop-footer-ribbon{display:block!important;width:36%;height:auto;aspect-ratio:270/82;bottom:0;opacity:1}
+body.home .cv2-page .cv2-footer-brand .cv4-company-name{font-size:13px;word-spacing:normal;text-align:right;text-align-last:right;white-space:nowrap}
+body.home .cv2-footer .cv3-copyright{font-size:10px;padding-block:4px}
+@media(min-width:901px){
+ body.home .cthome-choice-group:last-child .ctseo-landing-links{flex-wrap:nowrap;gap:10px}
+ body.home .cthome-choice-group:last-child .ctseo-landing-links li{flex:1 1 auto}
+ body.home .cthome-choice-group:last-child .ctseo-landing-links a{font-size:14px;padding-inline:10px;white-space:nowrap}
+}
+@media(max-width:900px){
+ body.home .cv2-page .cv2-owners{min-height:260px}
+ body.home .cv2-page .cv2-owners-copy{width:59%;padding:22px}
+ body.home .cv2-page .cv2-owners h2{font-size:25px!important}
+ body.home .cv2-page .cv2-owners p{font-size:16px}
+ body.home .cv2-page .cv2-owners .cv2-btn .wp-block-button__link{font-size:14px}
+ body.home .cthome-guide-card{padding:22px 90px 20px 20px}
+ body.home .cthome-guide-card .cthome-icon{width:58px;height:58px;right:18px;top:24px;border-radius:17px}
+ body.home .cthome-guide-card h3{font-size:19px}
+ body.home .cthome-guide-card p,body.home .cthome-guide-card a{font-size:15px}
+ body.home .cthome-choice-group h3{font-size:24px}
+}
+@media(max-width:640px){
+ body.home .cv2-owners-shell>.cv2-shell{width:calc(100% - 28px)}
+ body.home .cv2-page .cv2-owners{display:flex;flex-direction:column;aspect-ratio:auto;min-height:0;border-radius:22px}
+ body.home .cv2-page .cv3-owners-art{position:relative;inset:auto;aspect-ratio:2.4;order:0;height:auto}
+ body.home .cv2-page .cv3-owners-art img{position:absolute;top:-25%;left:0;width:205%;max-width:none;height:auto;object-fit:initial}
+ body.home .cv2-page .cv2-owners-copy{position:relative;inset:auto;order:1;width:100%;padding:22px 18px 26px;align-items:center;text-align:center}
+ body.home .cv2-page .cv2-owners h2{font-size:23px!important}
+ body.home .cv2-page .cv2-owners p{font-size:15px;margin-bottom:18px}
+ body.home .cv2-page .cv2-owners .cv2-actions{justify-content:center}
+ body.home .cv2-page .cv2-faq{width:calc(100% - 32px);padding-top:28px}
+ body.home .cv2-page .cv2-faq .cv2-title{font-size:26px!important;margin-bottom:20px}
+ body.home .cv2-page .cv2-faq .cv2-title:before,body.home .cv2-page .cv2-faq .cv2-title:after{width:22px;margin-inline:9px}
+ body.home .cv2-page .cv2-faq .wp-block-details summary{font-size:14px;padding:11px 14px 11px 38px}
+ body.home .cv2-page .cv2-faq .wp-block-details summary:after{left:18px;width:8px;height:8px}
+ body.home .cv2-page .cv2-faq .wp-block-details p{font-size:14px;padding:0 14px 16px}
+ body.home .cthome-title,body.home .cthome-explore .cthome-title{font-size:25px}
+ body.home .cthome-title:before,body.home .cthome-title:after{width:22px;margin-inline:8px}
+ body.home .cthome-subtitle{font-size:15px;line-height:1.9;margin-top:8px;margin-bottom:22px}
+ body.home .cthome-guides{width:calc(100% - 28px);margin:28px auto 32px}
+ body.home .cthome-guides>ul{grid-template-columns:1fr;gap:16px}
+ body.home .cthome-guide-card{min-height:170px;padding:22px 90px 20px 18px}
+ body.home .cthome-guide-card h3{font-size:18px}
+ body.home .cthome-guide-card p{font-size:14px}
+ body.home .cthome-explore{padding:26px 14px 32px}
+ body.home .cthome-explore .cthome-title:before,body.home .cthome-explore .cthome-title:after{display:none}
+ body.home .cthome-choice-group{padding:16px 14px 18px;margin-top:16px}
+ body.home .cthome-choice-group h3{font-size:20px;gap:10px;margin-bottom:16px}
+ body.home .cthome-choice-group .cthome-icon{width:46px;height:46px;border-radius:14px}
+ body.home .cthome-choice-group .ctseo-landing-links{gap:9px}
+ body.home .cthome-choice-group .ctseo-landing-links li{flex:1 0 calc(33.333% - 9px)}
+ body.home .cthome-choice-group .ctseo-landing-links a{font-size:13px;padding:7px 10px}
+ body.home .cthome-choice-group:last-child .ctseo-landing-links li{flex-basis:calc(50% - 9px)}
+ body.home .cv2-page .cv2-footer-inner{width:calc(100% - 32px);gap:16px;padding-bottom:20px}
+ body.home .cv2-page .cv2-footer-brand{display:contents}
+ body.home .cv2-footer nav{font-size:12px;gap:15px;margin:0!important}
+ body.home .cv2-footer nav>*+*:before{margin-left:15px}
+ body.home .cv2-footer .cv2-crop-footer-ribbon{display:none!important}
+ body.home .cv2-page .cv2-footer{background:#002942 url('/wp-content/themes/citano/assets/mobile-footer-ribbons.svg') center/cover no-repeat}
+}
+@media(prefers-reduced-motion:reduce){body.home .cthome-choice-group a{transition:none}}
+
