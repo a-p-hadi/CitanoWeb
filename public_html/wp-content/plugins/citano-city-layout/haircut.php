@@ -6,7 +6,7 @@ foreach (ctseo_landing_rows($page) as $row) $groups[$row['city']][] = $row;
 ?>
 <!doctype html><html <?php language_attributes(); ?>><head><meta charset="<?php bloginfo('charset'); ?>"><meta name="viewport" content="width=device-width,initial-scale=1"><?php wp_head(); ?></head><body <?php body_class(); ?> dir="rtl"><?php wp_body_open(); block_template_part('header'); ?>
 <main id="main" class="hc-page">
-<nav aria-label="مسیر صفحه"><a href="/">خانه</a>　/　<a href="/barber/">آرایشگاه‌ها</a>　/　کوتاهی موی مردانه</nav>
+<nav aria-label="مسیر صفحه"><a href="<?php echo esc_url(home_url('/barber/')); ?>">آرایشگاه‌ها</a> / خدمات / <span aria-current="page">کوتاهی موی مردانه</span></nav>
 <?php require __DIR__ . '/haircut-intro.php'; ?>
 <header class="hc-hero hc-booking-panel">
     <div class="hc-booking-copy">

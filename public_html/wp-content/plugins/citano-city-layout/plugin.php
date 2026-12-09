@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano City Layout
  * Description: City and service directories.
- * Version: 1.2.19
+ * Version: 1.2.21
  */
 defined('ABSPATH') || exit;
 function citcity_page() {
@@ -11,16 +11,24 @@ function citcity_page() {
 function citcity_is_directory() {
     return function_exists('ctseo_directory') && ctseo_directory();
 }
-add_action('template_redirect', function () {
-    if (is_admin() || is_feed() || !citcity_is_directory()) return;
+function citcity_city_slider($slider_title) {
     $groups = [];
     foreach (ctseo_feed() as $row) {
         if (!empty($row['city'])) $groups[$row['city']] = true;
     }
-    $slider_title = 'آرایشگاه‌ها و آرایشگرها به تفکیک شهر';
     ob_start();
     require __DIR__.'/haircut-cities.php';
-    $slider = ob_get_clean();
+    return ob_get_clean();
+}
+add_action('template_redirect', function () {
+    if (is_admin() || is_feed()) return;
+    if (function_exists('ctseo_home') && ctseo_home()) {
+        $slider = citcity_city_slider('نوبت آرایشگاه بر اساس شهر');
+        add_filter('ctseo_home_city_section', static fn($fallback) => $slider ?: $fallback);
+        return;
+    }
+    if (!citcity_is_directory()) return;
+    $slider = citcity_city_slider('آرایشگاه‌ها و آرایشگرها به تفکیک شهر');
     if (!$slider) return;
     // Run after the SEO plugin has assembled the directory's city and service links.
     ob_start(static function ($html) use ($slider) {
@@ -46,7 +54,7 @@ add_filter('template_include', function ($template) {
 }, 9000);
 add_action('wp_enqueue_scripts', function () {
     $page = citcity_page();
-    if (($page['key'] ?? '') === 'service-mens-haircut' || citcity_is_directory()) {
+    if (in_array($page['key'] ?? '', ['service-mens-haircut', 'service-hair-color', 'service-facial', 'service-beard-trim', 'service-keratin', 'service-kids-haircut'], true) || citcity_is_directory() || (function_exists('ctseo_home') && ctseo_home())) {
         wp_enqueue_style('citano-haircut', plugins_url('haircut.css', __FILE__), [], '1.2.19');
         wp_enqueue_script('citano-haircut', plugins_url('haircut.js', __FILE__), [], '1.2.14',true);
     } elseif (($page['type'] ?? '') === 'city') {

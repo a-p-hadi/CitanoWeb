@@ -15,6 +15,7 @@ function ctseo_resilient_directory(){
    $summary=$detail['review_summary']??[];$rating=$summary['average_rating']??'';$reviews=(int)($summary['count']??0);
    foreach(($catalog['results']??[]) as $entry)if(!empty($entry['name']))$names[]=sanitize_text_field($entry['name']);
   }else foreach(($row['skills']??[]) as $skill)if(!empty($skill['name']))$names[]=sanitize_text_field($skill['name']);
+  if($kind==='artist')$GLOBALS['ctseo_artist_card_rows'][$id]=$row;
   $services=array_merge($services,$names);
   $items[]=['id'=>$id,'title'=>sanitize_text_field($row['name']??$row['display_name']??''),'city'=>sanitize_text_field($row['city']??$city),'area'=>sanitize_text_field($row['district']??''),'address'=>sanitize_text_field($row['address']??''),'description'=>sanitize_textarea_field($row['description']??$row['bio']??''),'services'=>$names,'rating'=>$rating,'reviews'=>$reviews,'slot'=>'','kind'=>$kind,'is_demo'=>!empty($row['is_demo']),'image'=>citano_api_image($row['card_image_url']??$row['photo_url']??$row['cover_url']??''),'latitude'=>$row['latitude']??null,'longitude'=>$row['longitude']??null];
  }
@@ -33,6 +34,14 @@ add_filter('template_include',function($file){
  $text=file_get_contents($source);
  if(substr_count($text,'citano_server_directory()')!==1)return $file;
  $text=str_replace('citano_server_directory()','ctseo_resilient_directory()',$text);
+ // Preserve the installed template; compact directory uses twelve real results per page.
+ if(str_contains($text,'$pages=(int)ceil($total/8);$items=array_slice($all,($page-1)*8,8);')){
+  $text=str_replace('$pages=(int)ceil($total/8);$items=array_slice($all,($page-1)*8,8);', '$pages=(int)ceil($total/12);$page=min($page,max(1,$pages));$items=array_slice($all,($page-1)*12,12);', $text);
+ }
+ $text=preg_replace('~\$search_open=citano_sd_request\([^;]+;~', '$search_open=false;', $text, 1);
+ $text=str_replace('if($pages>1){?><nav class="sd-pagination"','if($pages>=1){?><nav class="sd-pagination"',$text);
+ $text=preg_replace('~<\?php if\(\$pages>=1\).*?</nav><\?php \}\?>~s','<?php echo ctseo_directory_pagination($pages,$page); ?>',$text,1);
+ $text=str_replace('citano_sd_card($item,$demo)','ctseo_directory_card($item,$demo)',$text);
  $target=__DIR__.'/directory-runtime.php';
  if(!is_file($target)||hash_file('sha256',$target)!==hash('sha256',$text)){
   $tmp=__DIR__.'/directory-runtime-'.wp_generate_password(12,false).'.tmp';

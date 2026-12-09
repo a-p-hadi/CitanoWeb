@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano SEO Routes
  * Description: Canonical public routes and server-owned professional sitemap.
- * Version: 1.8.0
+ * Version: 1.11.19
  */
 defined('ABSPATH') || exit;
 function ctseo_feed() {
@@ -121,7 +121,7 @@ add_action('template_redirect',function(){
  });
 },0);
 
-function ctseo_home(){return is_front_page()&&!ctseo_directory()&&empty($_GET['citano_salon'])&&empty($_GET['citano_artist'])&&!get_query_var('citano_handle')&&!get_query_var('citano_doctor');}
+function ctseo_home(){return get_query_var('citano_account')!=='1'&&is_front_page()&&!ctseo_directory()&&empty($_GET['citano_salon'])&&empty($_GET['citano_artist'])&&!get_query_var('citano_handle')&&!get_query_var('citano_doctor');}
 function ctseo_meta(){
  if(ctseo_directory())return ['title'=>($_GET['salon_kind']??'')==='artist'?'آرایشگران و دریافت نوبت آرایشگاه | سیتانو':'نوبت آرایشگاه؛ فهرست سالن‌ها و آرایشگران | سیتانو','description'=>'برای نوبت آرایشگاه، سالن‌ها و آرایشگران سیتانو را بر اساس شهر و خدمت پیدا کنید؛ اطلاعات پروفایل را ببینید و نوبت خود را در اپلیکیشن ثبت کنید.'];
  if(ctseo_home())return ['title'=>'نوبت آنلاین آرایشگاه و سالن زیبایی | سیتانو','description'=>'با سیتانو برای نوبت آرایشگاه، سالن و آرایشگر شهرتان را پیدا کنید؛ خدمات و اطلاعات سالن را ببینید و زمان نوبت را در اپلیکیشن سیتانو انتخاب کنید.'];
@@ -162,3 +162,14 @@ require_once __DIR__.'/rum.php';
 require_once __DIR__.'/landings.php';
 require_once __DIR__.'/guides.php';
 require_once __DIR__.'/badges.php';
+
+add_action('wp_enqueue_scripts',function(){
+ $profile=ctseo_profile_data();
+ if(ctseo_home()||ctseo_directory()||($profile&&in_array($profile['kind'],['salon','stylist'],true)))wp_enqueue_style('ctseo-shared-guides',plugins_url('shared-guides.css',__FILE__),['citano'],'1.11.19');
+},2100);
+
+require_once __DIR__.'/directory-design.php';
+
+require_once __DIR__.'/artist-cards.php';
+
+require_once __DIR__.'/artist-profile-bottom.php';

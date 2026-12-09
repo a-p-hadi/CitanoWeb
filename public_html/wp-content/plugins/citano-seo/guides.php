@@ -30,7 +30,21 @@ add_shortcode('citano_guide_options',function($atts){
   $html.='<li><h3><a href="'.esc_url($r['url']).'">'.esc_html($r['name']).'</a></h3><p>'.esc_html(($r['kind']==='salon'?'سالن در ':'آرایشگر در ').$r['city']).'</p><p><a href="'.esc_url($r['url']).'">بررسی پروفایل و دریافت نوبت</a></p>'.$city_link.'</li>';
  }return $html.'</ul>';
 });
-function ctseo_guide_links($keys){
+function ctseo_guide_links($keys,$as_cards=false,$directory_style=false){
+ $profile=ctseo_profile_data();$public_profile=$profile&&in_array($profile['kind'],['salon','stylist'],true);
+ if($as_cards||ctseo_home()||ctseo_directory()||$public_profile){
+  $cards='';$copy=[
+   'all'=>['راهنماهای دریافت نوبت آرایشگاه','پاسخ پرسش‌ها و نکته‌های کاربردی رزرو نوبت','مشاهده راهنماها','book'],
+   'how-to-book'=>['چطور در سیتانو نوبت آرایشگاه بگیریم؟','مراحل انتخاب آرایشگاه، خدمت و زمان نوبت','مطالعه راهنما','calendar'],
+   'no-available-times'=>['چرا ساعت آزاد نمی‌بینم و چطور نوبتم را پیگیری کنم؟','پاسخ پرسش‌های مربوط به زمان‌های آزاد و پیگیری نوبت','مشاهده راهنما','followup']
+  ];
+  foreach(array_unique($keys) as $key){
+   if(!isset($copy[$key])||!ctseo_guide_live($g=ctseo_guide($key)))continue;
+   [$title,$text,$cta,$icon]=$copy[$key];
+   $cards.='<li class="cthome-guide-card"><span class="cthome-icon cthome-icon-'.esc_attr($icon).'" aria-hidden="true"></span><h3>'.esc_html($title).'</h3><p>'.esc_html($text).'</p><a class="cthome-guide-link" href="'.esc_url(home_url($g['path'])).'">'.esc_html($cta).'<span aria-hidden="true"> ←</span></a></li>';
+  }
+  return $cards?'<nav class="'.($directory_style?'cthome-directory-guide':'ctseo-guide-related').' cthome-guides'.(($directory_style||$public_profile||ctseo_directory())?' cthome-profile-guides':'').'" aria-labelledby="cthome-guides-title"><h2 id="cthome-guides-title" class="cthome-title">راهنمای قدم بعدی</h2><p class="cthome-subtitle">برای انتخاب و رزرو نوبت، از این راهنماها شروع کنید.</p><ul>'.$cards.'</ul></nav>':'';
+ }
  $out='';foreach(array_unique($keys) as $key)if(ctseo_guide_live($g=ctseo_guide($key)))$out.='<li><a href="'.esc_url(home_url($g['path'])).'">'.esc_html($g['title']).'</a></li>';
  return $out?'<nav class="ctseo-guide-related" aria-label="راهنماهای مرتبط"><h2>راهنمای قدم بعدی</h2><ul>'.$out.'</ul></nav>':'';
 }
@@ -54,11 +68,30 @@ add_action('template_redirect',function(){if(is_admin()||is_feed())return;
   }
   $keys=[];
   if(ctseo_home()||ctseo_directory())$keys=['all','how-to-book'];
-  elseif($p=ctseo_landing_current()){$keys=['how-to-book'];if($p['type']==='service')$keys[]= ['mens-haircut'=>'haircut-model','kids-haircut'=>'kids-haircut','hair-color'=>'hair-color'][substr($p['key'],8)]??'no-available-times';else $keys[]='all';}
+  elseif($p=ctseo_landing_current()){if(in_array($p['key'],['service-hair-color','service-facial','service-beard-trim','service-keratin','service-kids-haircut'],true))return $html;$keys=['how-to-book'];if($p['type']==='service')$keys[]= ['mens-haircut'=>'haircut-model','kids-haircut'=>'kids-haircut','hair-color'=>'hair-color'][substr($p['key'],8)]??'no-available-times';else $keys[]='all';}
   elseif(ctseo_profile_data())$keys=['how-to-book','no-available-times'];
-  if($keys)$html=str_replace('</main>',ctseo_guide_links($keys).'</main>',$html);return $html;
+  $services = (ctseo_landing_current()['key'] ?? '') === 'service-mens-haircut' ? ctseo_service_links_panel() : '';
+  if($keys || $services)$html=str_replace('</main>',ctseo_guide_links($keys).$services.'</main>',$html);return $html;
  });
 },-3);
 add_action('wp_enqueue_scripts',function(){if(!ctseo_guide_current()&&!ctseo_home()&&!ctseo_directory()&&!ctseo_landing_current()&&!get_query_var('citano_handle')&&!get_query_var('citano_artist'))return;
  wp_enqueue_style('ctseo-landings',plugins_url('landings.css',__FILE__),[],'1.6.1');wp_enqueue_style('ctseo-guides',plugins_url('guides.css',__FILE__),['ctseo-landings'],'1.7.0');
 },2003);
+
+// The layout recovery plugin adds an older guide at the bottom of the directory.
+add_action('template_redirect',static function(){
+ if(is_admin()||is_feed()||!ctseo_directory())return;
+ ob_start(static function($html){
+  $shared='~<nav\b[^>]*\bcthome-profile-guides\b[^>]*>.*?</nav>~s';
+  $legacy='~<section\b[^>]*class="[^"]*\bcitano-booking-next\b[^"]*"[^>]*>.*?</section>~s';
+  $booking_notice='~<p\b[^>]*>\s*انتخاب زمان و ثبت نوبت در\s*<a\b[^>]*href="(?:https://citano\.ir)?/download/citano/?"[^>]*>اپلیکیشن سیتانو</a>\s*انجام می‌شود\.\s*</p>~u';
+  $html=preg_replace($booking_notice,'',$html,1)??$html;
+  if(!preg_match($shared,$html,$guide)||!preg_match($legacy,$html))return $html;
+  $without_shared=preg_replace($shared,'',$html,1);
+  $directory_guide=str_replace('class="ctseo-guide-related ', 'class="cthome-directory-guide ', $guide[0]);
+  $updated=preg_replace_callback($legacy,static fn()=>$directory_guide,$without_shared,1)??$html;
+  $faq='<div class="citano-booking-faq">';
+  $heading='<h2 class="cthome-title citano-directory-faq-title">پرسش‌های متداول</h2>';
+  return str_replace($faq,$heading.$faq,$updated);
+ });
+},-1000);

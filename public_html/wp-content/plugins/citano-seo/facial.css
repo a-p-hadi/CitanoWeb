@@ -1,0 +1,26 @@
+.citano-facial .chc-hero { background: #e5f6f5; color: var(--chc-navy); min-height: 455px; }
+.citano-facial .chc-hero h1 { color: var(--chc-navy); font-size: clamp(36px, 4.1vw, 58px); line-height: 1.3; }
+.citano-facial .chc-hero h1 span { display: block; color: #007b85; }
+.citano-facial .chc-hero p { color: var(--chc-ink); font-weight: 400; }
+.citano-facial a.chc-button { background: var(--chc-navy); color: #fff; white-space: normal; text-align: center; }
+.citano-facial a.chc-button:hover { background: #154e69; }
+.citano-facial .chc-booking a.chc-button { background: var(--chc-aqua); color: var(--chc-navy); }
+.citano-facial .chc-booking a.chc-button:hover { background: #8cf0f1; }
+.citano-facial .facial-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin: 0; padding: 0; list-style: none; }
+.citano-facial .facial-step-number { display: grid; place-items: center; inline-size: 39px; block-size: 39px; margin-block-end: 10px; border-radius: 12px; color: #007b85; background: #d3f0f0; font-weight: 850; }
+.citano-facial #facial-faq > .cv2-title { display: flex; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+.citano-facial #facial-faq > .cv2-title::before,
+.citano-facial #facial-faq > .cv2-title::after { flex: 0 0 35px; width: 35px; height: 3px; margin: 0; background: #00b7c8; }
+.citano-facial .facial-booking-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-block: 14px 18px; }
+.citano-facial .facial-booking-links a { color: #006780; text-decoration: underline; }
+
+@media (max-width: 1000px) {
+    .citano-facial .facial-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 550px) {
+    .citano-facial .facial-steps { grid-template-columns: 1fr; }
+    .citano-facial #facial-faq > .cv2-title { gap: 9px; }
+    .citano-facial #facial-faq > .cv2-title::before,
+    .citano-facial #facial-faq > .cv2-title::after { flex-basis: 22px; width: 22px; }
+}

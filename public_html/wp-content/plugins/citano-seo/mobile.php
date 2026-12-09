@@ -55,8 +55,8 @@ function ctseo_mobile_html($html){
   elseif(str_contains($src,'/assets/owners-wide.webp')){$tags->set_attribute('src',$base.'owners-1600.webp');$tags->set_attribute('srcset',$base.'owners-960.webp 960w, '.$base.'owners-1600.webp 1600w');$tags->set_attribute('sizes','(max-width: 780px) calc(100vw - 28px), 800px');}
   elseif(str_contains($src,'/assets/features-reference-hq.webp'))$tags->set_attribute('src',$base.'features-1200.webp');
   elseif($path=ctseo_public_image_path($src)){
-   $width=480;if(str_contains($path,'/logo/')||str_contains($class,'ap-portrait'))$width=160;
-   if(str_contains($path,'/cover-images/'))$width=$tags->get_attribute('id')==='sp-main-image'?960:160;
+   $width=480;if(str_contains($path,'/logo/')||str_contains($class,'ap-portrait')||str_contains($class,'ctdir-artist-portrait'))$width=160;
+   if(str_contains($path,'/cover-images/'))$width=$tags->get_attribute('id')==='sp-main-image'?960:(str_contains($class,'ctdir-workplace-photo')?480:160);
    $tags->set_attribute('src',ctseo_image_url($src,$width));
    if(str_contains($class,'ap-portrait')){$tags->set_attribute('loading','eager');$tags->set_attribute('fetchpriority','high');}
    if(str_contains($path,'/portfolio/')&&$portfolio++<2){$tags->set_attribute('loading','eager');$tags->set_attribute('fetchpriority','high');}
@@ -66,10 +66,10 @@ function ctseo_mobile_html($html){
  if(!empty($GLOBALS['ctseo_directory_partial']))$html=preg_replace('~(<form\b[^>]*\bid="sd-search"[^>]*>)~','<p class="ctseo-partial" role="status">بخشی از جزئیات سالن‌ها موقتاً دریافت نشد؛ نتایج خدمات ممکن است کامل نباشد. برای بررسی اطلاعات، صفحه سالن را باز کنید یا دوباره تلاش کنید.</p>$1',$html,1);
  return $html;
 }
-add_action('template_redirect',function(){if(!is_admin()&&!is_feed()&&(ctseo_home()||ctseo_directory()||get_query_var('citano_handle')||get_query_var('citano_artist')||get_query_var('citano_salon_profile')||!empty($_GET['citano_artist'])||!empty($_GET['citano_salon'])))ob_start('ctseo_mobile_html');},-5);
-add_action('wp_enqueue_scripts',function(){if(ctseo_home()||ctseo_directory()||ctseo_profile_data())wp_enqueue_style('ctseo-mobile',plugins_url('mobile.css',__FILE__),[],'1.4.0');},2000);
+add_action('template_redirect',function(){if(!is_admin()&&!is_feed()&&(ctseo_home()||ctseo_directory()||in_array(ctseo_landing_current()['key']??'',['service-hair-color','service-facial','service-beard-trim','service-keratin','service-kids-haircut'],true)||get_query_var('citano_handle')||get_query_var('citano_artist')||get_query_var('citano_salon_profile')||!empty($_GET['citano_artist'])||!empty($_GET['citano_salon'])))ob_start('ctseo_mobile_html');},-5);
+add_action('wp_enqueue_scripts',function(){if(ctseo_home()||ctseo_directory()||ctseo_profile_data()||in_array(ctseo_landing_current()['key']??'',['service-hair-color','service-facial','service-beard-trim','service-keratin','service-kids-haircut'],true))wp_enqueue_style('ctseo-mobile',plugins_url('mobile.css',__FILE__),[],'1.4.0');},2000);
 add_action('wp_head',function(){
- if(ctseo_home()||ctseo_directory()||ctseo_profile_data())echo '<link rel="preload" href="'.esc_url(get_template_directory_uri().'/assets/vazirmatn.woff2').'" as="font" type="font/woff2" crossorigin>';
+ if(ctseo_home()||ctseo_directory()||ctseo_profile_data()||in_array(ctseo_landing_current()['key']??'',['service-hair-color','service-facial','service-beard-trim','service-keratin','service-kids-haircut'],true))echo '<link rel="preload" href="'.esc_url(get_template_directory_uri().'/assets/vazirmatn.woff2').'" as="font" type="font/woff2" crossorigin>';
 },1);
 add_action('wp_enqueue_scripts',function(){
  if(!ctseo_home()&&!ctseo_directory()&&!ctseo_profile_data())return;

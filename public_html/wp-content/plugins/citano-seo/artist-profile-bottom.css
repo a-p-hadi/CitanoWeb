@@ -1,0 +1,45 @@
+/* These classes exist only in the appended stylist-profile navigation. */
+.ctseo-guide-related.ctartist-next{width:min(1180px,calc(100% - 48px));max-width:1180px;padding:0;margin:28px auto 24px;border:0;color:#082d49;font-family:var(--citano-font,Vazirmatn,Tahoma,sans-serif)}
+.ctartist-next>h2{display:flex;align-items:center;justify-content:center;gap:32px;font-size:34px;font-weight:850;line-height:1.65;text-align:center;letter-spacing:normal;margin:0 0 4px}
+.ctartist-next>h2:before,.ctartist-next>h2:after{content:'';display:block;width:120px;height:3px;flex:0 1 120px;border-radius:3px;background:#00b9c6}
+.ctartist-next .ctartist-next-intro{text-align:center;font-size:18px;line-height:1.9;color:#4b6172;margin:0 0 26px}
+.ctartist-next>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0}
+.ctartist-next-card{position:relative;min-width:0;display:flex;flex-direction:column;padding:22px 140px 20px 30px;min-height:200px;border:1px solid #8ed7e7;border-radius:17px;background:linear-gradient(120deg,#fafdff,#fff);box-shadow:0 4px 14px #0095ad05}
+.ctartist-next-card h3{font-size:23px;font-weight:800;line-height:1.55;letter-spacing:normal;color:#082d49;margin:0 0 12px}
+.ctartist-next-card p{font-size:17px;line-height:1.8;color:#4b6172;margin:0 0 20px}
+.ctartist-next-card a{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:auto;padding:0;font-size:18px;line-height:1.8;font-weight:750;text-decoration:none;color:#0093a8}
+.ctartist-next-card a:hover{text-decoration:underline;text-underline-offset:4px}
+.ctartist-next-icon{position:absolute;right:22px;top:26px;display:block;width:94px;height:94px;border-radius:18px;background-color:#e4fafc;background-position:center;background-size:65%;background-repeat:no-repeat}
+.ctartist-icon-calendar{background-image:url('home-icons/calendar.svg')}
+.ctartist-icon-followup{background-image:url('home-icons/followup.svg')}
+.ctseo-local-nav.ctartist-city{box-sizing:border-box;display:flex;align-items:center;gap:26px;width:min(1180px,calc(100% - 48px));max-width:1180px;margin:0 auto 34px;padding:20px 30px;border:1px solid #96d9e9;border-radius:17px;background:linear-gradient(110deg,#e5faff,#dff8fa);color:#082d49;font-family:var(--citano-font,Vazirmatn,Tahoma,sans-serif)}
+.ctartist-city-icon{width:66px;height:66px;flex:0 0 66px;display:block;background:url('home-icons/storefront.svg') center/contain no-repeat}
+.ctartist-city>div{flex:1;min-width:0}
+.ctartist-city h2{font-size:26px;font-weight:800;line-height:1.6;letter-spacing:normal;margin:0 0 3px}
+.ctartist-city p{font-size:17px;line-height:1.8;color:#4b6172;margin:0}
+.ctseo-local-nav.ctartist-city>a{display:flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0;border:2px solid #123b54;border-radius:11px;padding:10px 23px;font-size:18px;font-weight:750;line-height:1.7;color:#082d49;text-decoration:none;background:#ffffff33}
+.ctseo-local-nav.ctartist-city>a:hover{background:#fff}
+.ctartist-next a:focus-visible,.ctartist-city a:focus-visible{outline:3px solid #007f98;outline-offset:4px}
+@media(max-width:950px){.ctartist-next>h2{font-size:30px;gap:24px}.ctartist-next-card{padding:20px 105px 20px 22px}.ctartist-next-icon{width:66px;height:76px;right:20px}.ctartist-next-card h3{font-size:20px}.ctartist-next-card p{font-size:15px}.ctartist-city h2{font-size:23px}.ctartist-city p,.ctseo-local-nav.ctartist-city>a{font-size:15px}.ctseo-local-nav.ctartist-city{gap:18px;padding:20px}}
+@media(max-width:640px){
+ .ctseo-guide-related.ctartist-next,.ctseo-local-nav.ctartist-city{width:calc(100% - 28px)}
+ .ctseo-guide-related.ctartist-next{margin:24px auto 18px}
+ .ctartist-next>h2{font-size:26px;gap:13px}
+ .ctartist-next>h2:before,.ctartist-next>h2:after{width:35px;flex-basis:35px;height:2px}
+ .ctartist-next .ctartist-next-intro{font-size:14px;margin-bottom:20px}
+ .ctartist-next>ul{grid-template-columns:1fr;gap:15px}
+ .ctartist-next-card{min-height:180px;padding:20px 99px 20px 20px}
+ .ctartist-next-icon{width:62px;height:70px;right:18px;top:22px;border-radius:15px}
+ .ctartist-next-card h3{font-size:19px;line-height:1.65;margin-bottom:9px}
+ .ctartist-next-card p{font-size:14px;line-height:1.9;margin-bottom:16px}
+ .ctartist-next-card a{font-size:16px}
+ .ctseo-local-nav.ctartist-city{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:18px;margin-bottom:26px}
+ .ctartist-city-icon{width:48px;height:48px}
+ .ctartist-city h2{font-size:20px}
+ .ctartist-city p{font-size:14px}
+ .ctseo-local-nav.ctartist-city>a{grid-column:1/-1;justify-self:stretch;font-size:16px;min-height:44px;padding:8px 14px}
+}
+
+.ctartist-workplace-services{display:block;font-size:13px;color:#007e91!important;text-decoration:underline!important;text-underline-offset:4px;padding:4px 8px 10px;line-height:1.8}
+
+.ctartist-rating-star{color:#a56004;font-size:.9em;margin-inline-start:.25em}

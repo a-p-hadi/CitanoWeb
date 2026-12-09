@@ -1,0 +1,101 @@
+@font-face {
+    font-family: CitanoHairVazir;
+    src: url("../../themes/citano/assets/vazirmatn.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+body.citano-hair-color-page {
+    min-height: 100vh;
+    background: #f3f8fa;
+}
+
+body.citano-hair-color-page > .cv2-page {
+    background: transparent;
+}
+
+.citano-hair-color {
+    --chc-navy: #082d48;
+    --chc-ink: #315774;
+    --chc-aqua: #56e0e5;
+    --chc-border: #d0e6f0;
+    padding-bottom: 42px;
+    color: var(--chc-navy);
+    font: 400 15px/2.08 CitanoHairVazir, Tahoma, sans-serif;
+    direction: rtl;
+}
+
+.citano-hair-color .chc-main * { box-sizing: border-box; }
+.citano-hair-color .chc-breadcrumb a { color: inherit; text-decoration: none; }
+.citano-hair-color .chc-breadcrumb a:hover { text-decoration: underline; }
+.citano-hair-color .chc-main :focus-visible { outline: 2px solid #0094ab; outline-offset: 4px; }
+.citano-hair-color .chc-wrap { box-sizing: border-box; width: var(--citano-interior-width, min(1210px, calc(100% - 48px))); margin-inline: auto; }
+.citano-hair-color .chc-breadcrumb { margin: 16px 0; color: var(--chc-ink); font-size: 13px; }
+.citano-hair-color .chc-hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; border-radius: 24px; background: var(--chc-navy); color: #fff; min-height: 442px; }
+.citano-hair-color .chc-hero-copy { padding: clamp(24px, 3.3vw, 42px); align-self: center; }
+.citano-hair-color .chc-hero h1 { margin: 0 0 18px; color: #fff; font: 900 clamp(48px, 6vw, 81px)/1.15 CitanoHairVazir, Tahoma, sans-serif; }
+.citano-hair-color .chc-hero h1 span { color: var(--chc-aqua); }
+.citano-hair-color .chc-hero p { margin: 0 0 20px; font-weight: 650; color: #fff; }
+.citano-hair-color .chc-hero-image { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center; display: block; }
+.citano-hair-color a.chc-button { display: inline-flex; align-items: center; justify-content: center; min-height: 47px; padding: 8px 19px; border-radius: 11px; background: var(--chc-aqua); color: var(--chc-navy); font-weight: 850; white-space: nowrap; }
+.citano-hair-color a.chc-button:hover { background: #8cf0f1; }
+.citano-hair-color .chc-section { margin-top: 42px; scroll-margin-top: 18px; }
+.citano-hair-color .chc-section:not(.chc-city-slider) h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; color: inherit; font: 850 clamp(22px, 2.45vw, 30px)/1.55 CitanoHairVazir, Tahoma, sans-serif; }
+.citano-hair-color .chc-section:not(.chc-city-slider) h2::before { content: ""; flex: 0 0 35px; height: 3px; border-radius: 2px; background: #00b7c8; }
+.citano-hair-color .chc-services, .citano-hair-color .chc-tips { display: grid; gap: 13px; }
+.citano-hair-color .chc-services { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.citano-hair-color .chc-tips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.citano-hair-color .chc-services > .chc-card { grid-column: span 2; }
+.citano-hair-color .chc-services > .chc-card:nth-last-child(-n+2) { grid-column: span 3; }
+.citano-hair-color .chc-card { padding: 18px; background: #fff; border: 1px solid var(--chc-border); border-radius: 16px; }
+.citano-hair-color .chc-card h3 { margin: 0 0 10px; color: var(--chc-navy); font: 800 18px/1.6 CitanoHairVazir, Tahoma, sans-serif; }
+.citano-hair-color :is(.chc-card, .chc-faq) p { margin: 0; color: var(--chc-ink); }
+.citano-hair-color .chc-services > .chc-card::before { content: ""; display: block; width: 60px; height: 9px; border-radius: 10px; margin-bottom: 13px; background: var(--chc-swatch, #5e382d); }
+.citano-hair-color .chc-card:nth-child(2) { --chc-swatch: #432e2c; }
+.citano-hair-color .chc-card:nth-child(3) { --chc-swatch: linear-gradient(90deg, #55382f, #d6ad78, #77503c); }
+.citano-hair-color .chc-card:nth-child(4) { --chc-swatch: linear-gradient(90deg, #523328, #d3a674); }
+.citano-hair-color .chc-card:nth-child(5) { --chc-swatch: #a68e7a; }
+.citano-hair-color .chc-selection { padding: 24px 26px 26px; background: #e5f6f8; border: 1px solid #c0e8ee; border-radius: 22px; }
+.citano-hair-color .chc-tips .chc-card { padding: 20px 18px; }
+.citano-hair-color .chc-faq { --cv2-teal: #00b8c0; }
+.citano-hair-color #hair-color-faq > .cv2-title { display: flex; justify-content: center; align-items: center; gap: 20px; text-align: center !important; flex-wrap: nowrap; inline-size: 100%; font-size: clamp(25px, 3vw, 36px) !important; line-height: 1.6; margin-bottom: 24px; }
+.citano-hair-color #hair-color-faq > .cv2-title::before,
+.citano-hair-color #hair-color-faq > .cv2-title::after { display: block; flex: 0 0 45px; width: 45px; height: 2px; margin: 0; }
+.citano-hair-color .chc-faq details { margin-bottom: 8px; padding: 10px 15px 13px; border: 1px solid var(--chc-border); border-radius: 12px; background: #fff; }
+.citano-hair-color .chc-faq summary { cursor: pointer; font-weight: 850; }
+.citano-hair-color .chc-faq details p { margin-top: 8px; }
+.citano-hair-color .chc-booking { display: flex; align-items: center; gap: 24px; justify-content: space-between; padding: 22px 28px 25px; background: var(--chc-navy); border-radius: 18px; color: #fff; }
+.citano-hair-color .chc-booking h2 { margin-bottom: 7px; }
+.citano-hair-color .chc-booking h2::before { display: none; }
+.citano-hair-color .chc-booking p { margin: 0; color: #fff; font-weight: 600; }
+
+@media (max-width: 760px) {
+    .citano-hair-color .chc-hero { grid-template-columns: 1fr; }
+    .citano-hair-color #hair-color-faq > .cv2-title { gap: 9px; font-size: 26px !important; margin-bottom: 20px; }
+    .citano-hair-color #hair-color-faq > .cv2-title::before,
+    .citano-hair-color #hair-color-faq > .cv2-title::after { flex-basis: 22px; width: 22px; }
+    .citano-hair-color .chc-hero-image { aspect-ratio: 3 / 2; height: auto; }
+    .citano-hair-color .chc-services, .citano-hair-color .chc-tips { grid-template-columns: 1fr; }
+    .citano-hair-color .chc-services > .chc-card:nth-child(n) { grid-column: auto; }
+    .citano-hair-color .chc-section { margin-top: 30px; }
+    .citano-hair-color .chc-selection { padding: 16px; }
+    .citano-hair-color .chc-booking { align-items: flex-start; flex-direction: column; padding: 20px; gap: 16px; }
+}
+
+body .citano-hair-color .ctseo-guide-related.cthome-guides { width: 100%; max-width: none; }
+
+.citano-hair-color .chc-city-slider .hc-city-slider { margin: 0; }
+.citano-hair-color .chc-city-slider .hc-city-slider-head h2 { display: flex; align-items: center; gap: 12px; }
+.citano-hair-color .chc-city-slider .hc-city-slider-head h2::before { flex: 0 0 38px; margin: 0; }
+.citano-hair-color .chc-provider-notes { margin-top: 20px; padding: 14px 11px 18px; border-radius: 16px; background: #eaf6f9; }
+.citano-hair-color .chc-provider-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.citano-hair-color .chc-provider-grid .chc-card { padding: 14px 16px; border-radius: 12px; }
+.citano-hair-color .chc-provider-grid .chc-card h2 { display: block; margin: 0 0 10px; font-size: 18px; }
+.citano-hair-color .chc-provider-grid .chc-card h2::before { content: none; }
+.citano-hair-color .chc-provider-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 13px; }
+.citano-hair-color .chc-provider-actions .chc-button { min-height: 40px; padding: 7px 12px; border-radius: 9px; background: var(--chc-navy); color: #fff; font-size: 14px; white-space: normal; text-align: center; }
+.citano-hair-color .chc-provider-actions .chc-provider-app { background: #d6f1f5; color: var(--chc-navy); }
+
+@media (max-width: 760px) {
+    .citano-hair-color .chc-provider-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,18 @@
+.citano-keratin .chc-hero { min-height: 411px; }
+.citano-keratin .chc-hero h1 { font-size: clamp(40px, 4.1vw, 58px); }
+.citano-keratin .chc-button { white-space: normal; text-align: center; }
+.citano-keratin .keratin-steps { margin: 0; padding: 0; list-style: none; }
+.citano-keratin .keratin-steps .chc-card { border-block-start: 3px solid #42ccd6; }
+.keratin-step-number { display: grid; place-items: center; inline-size: 39px; block-size: 39px; margin-block-end: 10px; border-radius: 12px; color: #007b85; background: #d3f0f0; font-weight: 850; }
+.citano-keratin .keratin-care { display: flex; align-items: center; gap: 22px; padding: 20px 24px; background: #fff; border: 1px solid var(--chc-border); border-inline-start: 4px solid #00b7c8; border-radius: 16px; }
+.citano-keratin .keratin-care h2 { flex: 0 0 auto; margin: 0; }
+.citano-keratin .keratin-care p { margin: 0; color: var(--chc-ink); }
+.citano-keratin #keratin-faq > .cv2-title { display: flex; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+.citano-keratin #keratin-faq > .cv2-title::before, .citano-keratin #keratin-faq > .cv2-title::after { flex: 0 0 35px; width: 35px; height: 3px; margin: 0; background: #00b7c8; }
+.citano-keratin .cthome-directory-guide.cthome-guides, .citano-keratin .chc-main > .beard-service-links { width: 100%; max-width: none; }
+.citano-keratin .beard-service-links > h2 { text-align: start; }
+
+@media (max-width: 760px) {
+    .citano-keratin .keratin-care { flex-direction: column; align-items: start; gap: 10px; }
+    .citano-keratin #keratin-faq > .cv2-title::before, .citano-keratin #keratin-faq > .cv2-title::after { flex-basis: 21px; width: 21px; }
+}

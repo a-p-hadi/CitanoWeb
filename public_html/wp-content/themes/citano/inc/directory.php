@@ -19,7 +19,9 @@ add_filter('pre_handle_404',function($handled,$query){if(get_query_var('citano_d
 add_filter('redirect_canonical',function($redirect){return get_query_var('citano_directory')?false:$redirect;});
 add_filter('render_block',function($html,$block){
  $url=esc_url(citano_directory_url_live());$html=str_replace(['href="/salons/"','href="'.esc_url(home_url('/salons/')).'"'], 'href="'.$url.'"',$html);
- if(citano_directory_is_request()&&str_contains($html,'id="primary-menu"')){$html=str_replace('class="cv2-current" href="/"','href="/"',$html);$html=str_replace('<a href="'.$url.'">','<a class="cv2-current" aria-current="page" href="'.$url.'">',$html);}
+ $directory = citano_directory_is_request();
+ $service = in_array(get_query_var('ctseo_landing'), ['service-hair-color', 'service-facial', 'service-beard-trim', 'service-keratin', 'service-kids-haircut'], true);
+ if(($directory || $service)&&str_contains($html,'id="primary-menu"')){$html=str_replace('class="cv2-current" href="/"','href="/"',$html);$html=str_replace('<a href="'.$url.'">','<a class="cv2-current" aria-current="'.($directory?'page':'location').'" href="'.$url.'">',$html);}
  return $html;
 },90,2);
 add_filter('document_title_parts',function($parts){if(citano_directory_is_request())$parts['title']='آرایشگاه‌های سیتانو';return $parts;});

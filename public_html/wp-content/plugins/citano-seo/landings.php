@@ -25,6 +25,16 @@ function ctseo_landing_matches($page,$row){
 }
 function ctseo_landing_rows($p){return array_values(array_filter(ctseo_feed(),fn($r)=>ctseo_landing_matches($p,$r)));}
 function ctseo_landing_nav($type){$html='<ul class="ctseo-landing-links">';foreach(ctseo_landings() as $p)if($p['type']===$type&&ctseo_landing_rows($p)&&get_post_status($p['id'])==='publish')$html.='<li><a href="'.esc_url(home_url($p['path'])).'">'.esc_html($p['value']).'</a></li>';return $html.'</ul>';}
+function ctseo_service_links_panel() {
+    return '<section class="ctseo-local-nav service-directory-links"><h2>انتخاب خدمت آرایشگاهی</h2>'
+        . ctseo_landing_nav('service') . '</section>';
+}
+add_action('wp_enqueue_scripts', static function () {
+    $key = ctseo_landing_current()['key'] ?? '';
+    if (in_array($key, ['service-hair-color', 'service-facial', 'service-mens-haircut'], true)) {
+        wp_enqueue_style('citano-beard-service-links', plugins_url('directory-design.css', __FILE__), ['ctseo-landings'], (string) filemtime(__DIR__ . '/directory-design.css'));
+    }
+}, 2010);
 add_shortcode('citano_landing',function($atts){
  $p=ctseo_landing((string)($atts['key']??''));if(!$p)return '';
  $rows=ctseo_landing_rows($p);if(!$rows)return '<p role="status">در حال حاضر گزینه قابل‌نمایشی دریافت نشد. <a href="'.esc_url(home_url('/barber/')).'">فهرست و جستجوی سالن‌ها</a> را بررسی کنید.</p>';
@@ -46,7 +56,7 @@ add_shortcode('citano_landing',function($atts){
  return $html;
 });
 add_filter('template_include',function($file){return ctseo_landing_current()?__DIR__.'/landing-template.php':$file;},3000);
-add_filter('pre_get_document_title',function($title){$p=ctseo_landing_current();return $p?$p['title'].' | سیتانو':$title;},2000);
+add_filter('pre_get_document_title',function($title){$p=ctseo_landing_current();return $p ? ($p['seo_title'] ?? ($p['title'] . ' | سیتانو')) : $title;},2000);
 add_action('template_redirect',function(){
  if(is_admin()||is_feed())return;
  ob_start(function($html){
@@ -61,9 +71,13 @@ add_action('template_redirect',function(){
    $html=str_replace('</head>',$head.'</head>',$html);
    return $html;
   }
-  if(ctseo_home()||ctseo_directory())$html=str_replace('</main>','<section class="ctseo-local-nav"><h2>نوبت آرایشگاه بر اساس شهر</h2>'.ctseo_landing_nav('city').'<h2>انتخاب خدمت آرایشگاهی</h2>'.ctseo_landing_nav('service').'</section></main>',$html);
+  if(ctseo_home()){
+   $local='<section class="ctseo-local-nav cthome-explore" aria-labelledby="cthome-explore-title"><div class="cthome-explore-inner"><h2 id="cthome-explore-title" class="cthome-title">آرایشگاه و خدمت دلخواهت را پیدا کن</h2><p class="cthome-subtitle">بر اساس شهر یا نوع خدمت، جستجو را ادامه بده.</p>'.apply_filters('ctseo_home_city_section','<div class="cthome-choice-group"><h3><span class="cthome-icon cthome-icon-pin" aria-hidden="true"></span>نوبت آرایشگاه بر اساس شهر</h3>'.ctseo_landing_nav('city').'</div>').'<div class="cthome-choice-group"><h3><span class="cthome-icon cthome-icon-scissors" aria-hidden="true"></span>انتخاب خدمت آرایشگاهی</h3>'.ctseo_landing_nav('service').'</div></div></section>';
+   $html=str_replace('</main>',$local.'</main>',$html);
+  }
+  elseif(ctseo_directory())$html=str_replace('</main>','<section class="ctseo-local-nav"><h2>نوبت آرایشگاه بر اساس شهر</h2>'.ctseo_landing_nav('city').'<h2>انتخاب خدمت آرایشگاهی</h2>'.ctseo_landing_nav('service').'</section></main>',$html);
   elseif($profile=ctseo_profile_data()){
-   foreach(ctseo_landings() as $other)if($other['type']==='city'&&$other['value']===($profile['row']['city']??'')){$html=str_replace('</main>','<nav class="ctseo-local-nav" aria-label="آرایشگاه‌های شهر"><a href="'.esc_url(home_url($other['path'])).'">سالن‌ها و آرایشگرهای '.esc_html($other['value']).'</a></nav></main>',$html);break;}
+   foreach(ctseo_landings() as $other)if($other['type']==='city'&&$other['value']===($profile['row']['city']??'')){$html=str_replace('</main>',(in_array($profile['kind'],['salon','stylist'],true)?ctseo_artist_profile_city($other,$other['value']):'<nav class="ctseo-local-nav" aria-label="آرایشگاه‌های شهر"><a href="'.esc_url(home_url($other['path'])).'">سالن‌ها و آرایشگرهای '.esc_html($other['value']).'</a></nav>').'</main>',$html);break;}
   }return $html;
  });
 },-4);
