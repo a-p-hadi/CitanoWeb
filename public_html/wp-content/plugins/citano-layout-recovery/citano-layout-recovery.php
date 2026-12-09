@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano Layout Recovery
  * Description: Restores the previously published directory and home stylesheets.
- * Version: 1.0.20
+ * Version: 1.0.22
  */
 defined('ABSPATH') || exit;
 
@@ -119,6 +119,38 @@ add_action('after_setup_theme', static function () {
         }
     }
 
+    if (!function_exists('citano_pp_artist_load') && function_exists('citano_artist_load')) {
+        function citano_pp_artist_load($id) {
+            return citano_artist_load($id);
+        }
+    }
+
+    if (!function_exists('citano_pp_artist_url') && function_exists('citano_artist_url')) {
+        function citano_pp_artist_url($id, $args = []) {
+            return citano_artist_url($id, $args);
+        }
+    }
+
+    if (!function_exists('citano_pp_artist_api') && function_exists('citano_artist_api')) {
+        function citano_pp_artist_api($path, $args = []) {
+            return citano_artist_api($path, $args);
+        }
+    }
+
+    if (!function_exists('citano_pp_artist_icon') && function_exists('citano_artist_icon')) {
+        function citano_pp_artist_icon($name) {
+            return citano_artist_icon($name);
+        }
+    }
+
+    if (!function_exists('citano_pp_artist_prepare_virtual_query')) {
+        function citano_pp_artist_prepare_virtual_query() {
+            if (function_exists('citano_artist_prepare_virtual_query')) {
+                citano_artist_prepare_virtual_query();
+            }
+        }
+    }
+
     if (!function_exists('ctseo_artist_card_workplace')) {
         function ctseo_artist_card_workplace($artist) {
             $name = '';
@@ -199,14 +231,28 @@ add_action('template_redirect', static function () {
                 $tags->add_class('ctdir-artist-avatar-placeholder');
             }
         }
-        return $tags->get_updated_html();
+        return preg_replace_callback('~<article\b[^>]*\bclass="[^"]*\bsd-card\b[^"]*"[^>]*>.*?</article>~s', static function ($card) {
+            $tags = new WP_HTML_Tag_Processor($card[0]);
+            if (!$tags->next_tag(['tag_name' => 'A', 'class_name' => 'sd-card-action'])) {
+                return $card[0];
+            }
+            $href = $tags->get_attribute('href');
+            parse_str(wp_parse_url(is_string($href) ? $href : '', PHP_URL_QUERY) ?? '', $params);
+            $artist = $params['citano_artist'] ?? '';
+            if (!is_string($artist) || !preg_match('/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/D', $artist)) {
+                return $card[0];
+            }
+            $tags->set_attribute('href', add_query_arg('citano_booking', $artist, home_url('/index.php')));
+            $tags->add_class('citano-card-booking');
+            return preg_replace('~(<a\b[^>]*\bclass="[^"]*\bcitano-card-booking\b[^"]*"[^>]*>).*?</a>~s', '$1رزرو نوبت</a>', $tags->get_updated_html(), 1) ?? $card[0];
+        }, $tags->get_updated_html()) ?? $html;
     });
 }, 90);
 
 add_action('wp_enqueue_scripts', static function () {
     if (function_exists('citano_sd_request') && function_exists('citano_directory_is_request')
         && citano_directory_is_request() && citano_sd_request('salon_kind') === 'artist') {
-        wp_enqueue_style('citano-artist-card-recovery', plugins_url('artist-card.css', __FILE__), ['citano'], '1.0.9');
+        wp_enqueue_style('citano-artist-card-recovery', plugins_url('artist-card.css', __FILE__), ['citano'], '1.0.21');
     }
 }, 1010);
 
@@ -220,7 +266,7 @@ function citano_is_barber_search() {
 }
 add_action('wp_enqueue_scripts', static function () {
     if (citano_is_barber_search()) {
-        wp_enqueue_style('citano-barber-lower', plugins_url('barber-lower.css', __FILE__), ['dashicons'], '1.0.20');
+        wp_enqueue_style('citano-barber-lower', plugins_url('barber-lower.css', __FILE__), ['dashicons'], '1.0.21');
     }
 }, 1010);
 add_action('wp_footer', static function () {
@@ -231,9 +277,19 @@ add_action('wp_footer', static function () {
     echo '<template id="citano-barber-lower-template">';
     require __DIR__ . '/barber-lower.php';
     echo '</template>';
-    wp_enqueue_script('citano-barber-lower', plugins_url('barber-lower.js', __FILE__), [], '1.0.20', true);
+    wp_enqueue_script('citano-barber-lower', plugins_url('barber-lower.js', __FILE__), [], '1.0.21', true);
 }, 10);
 
 
 
+
+
+
+function citano_recovery_public_salon_url($salon) {
+    $url = $salon['public_url'] ?? '';
+    if (is_string($url) && preg_match('~^https://citano\.ir/barber/[a-z][a-z0-9_-]{2,31}/?$~D', $url)) {
+        return $url;
+    }
+    return add_query_arg('citano_salon', $salon['id'], home_url('/barber/'));
+}
 

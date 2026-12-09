@@ -77,3 +77,6 @@ error_log
 /public_html/downloads/
 /public_html/citano-app/
 /public_html/CitanoBarber-wpa/
+
+# Local development toolchains.
+/tools/

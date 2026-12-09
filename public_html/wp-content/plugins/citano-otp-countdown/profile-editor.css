@@ -1,0 +1,56 @@
+[data-citano-account].citano-edit-account {
+    width:var(--citano-interior-width,min(1210px,calc(100% - 32px)));
+    display:grid;
+    grid-template-columns:minmax(190px,24%) minmax(0,1fr);
+    gap:16px;
+    align-items:start;
+    margin-inline:auto;
+}
+.citano-edit-account .cauth-art {display:none;}
+.citano-edit-account .citano-edit-nav {
+    padding:14px;
+    border:1px solid #cceaf0;
+    border-radius:20px;
+    background:#f6fcfd;
+}
+.citano-edit-nav h2 {margin:0 6px 12px;color:#0b283d;font-size:1.2rem;}
+.citano-edit-nav :is(button,a) {
+    display:block;
+    width:100%;
+    padding:10px 12px;
+    border:0;
+    border-radius:9px;
+    background:transparent;
+    text-align:right;
+    color:#154451;
+    font:inherit;
+    font-weight:750;
+    text-decoration:none;
+    cursor:pointer;
+}
+.citano-edit-nav button[aria-pressed=true] {background:#caf0f3;color:#006777;}
+.citano-edit-account .cauth-profile {min-width:0;}
+.citano-edit-account .cauth-profile-grid {display:block;}
+.citano-edit-account .cauth-profile form:not([hidden]) {display:block;}
+.citano-edit-account .cauth-profile [hidden] {display:none!important;}
+.citano-edit-account .cauth-profile .cauth-photo {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:12px 0 16px;
+    margin-bottom:14px;
+    border-bottom:1px solid #d5e4eb;
+    text-align:right;
+}
+.citano-edit-account .cauth-photo-preview {width:56px;height:56px;flex:none;border-radius:50%;}
+.citano-edit-identity {display:grid;min-width:0;}
+.citano-edit-identity small {color:#506372;}
+.citano-edit-account .cauth-profile-head {border-bottom:1px solid #d5e4eb;padding-bottom:12px;}
+.citano-edit-account .cauth-fields {margin:0 0 20px;gap:14px 20px;}
+.citano-edit-account .cauth-status {grid-column:1/-1;}
+@media(max-width:700px){
+    [data-citano-account].citano-edit-account {grid-template-columns:minmax(0,1fr);}
+    .citano-edit-account .citano-edit-nav {display:flex;flex-wrap:wrap;gap:4px;}
+    .citano-edit-nav h2 {flex-basis:100%;}
+    .citano-edit-nav :is(button,a) {width:auto;}
+}

@@ -34,3 +34,7 @@
     color: #155063;
     font-size: 11px;
 }
+
+.sd-page .sd-card > .sd-card-content > .sd-card-action.citano-card-booking::after {
+    content:none;
+}

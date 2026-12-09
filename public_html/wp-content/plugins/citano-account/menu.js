@@ -45,6 +45,15 @@
         return location.origin+'/';
     }
     window.CitanoWebSession = {call,changed,returnTo};
+    const mobileRegister = document.querySelector('#citano-mobile-menu .cm-menu-footer .cm-register');
+    if (mobileRegister) {
+        const mobileLogin = document.querySelector('#primary-menu [data-citano-login]') || document.createElement('a');
+        mobileLogin.classList.add('citano-account-mobile','cm-register');
+        mobileLogin.dataset.citanoLogin = '1';
+        mobileLogin.textContent = 'ورود/عضویت';
+        mobileLogin.addEventListener('click', () => document.dispatchEvent(new Event('citano:close-menu')));
+        mobileRegister.replaceWith(mobileLogin);
+    }
     const links = [...document.querySelectorAll('[data-citano-login]')];
     if (!links.length) return;
     for (const link of links) {
@@ -74,12 +83,10 @@
         details.append(summary);
         const panel = document.createElement('div');
         panel.className = 'citano-user-panel';
-        for (const [label,view] of [['ویرایش پروفایل','profile'],['تغییر نام کاربری و رمز عبور','credentials']]) {
-            const link = document.createElement('a');
-            link.append(icon(view), document.createTextNode(label));
-            link.href = destination(view);
-            panel.append(link);
-        }
+        const link = document.createElement('a');
+        link.append(icon('profile'), document.createTextNode('ویرایش پروفایل'));
+        link.href = destination('profile');
+        panel.append(link);
         const logout = document.createElement('button');
         logout.type = 'button';
         logout.append(icon('logout'), document.createTextNode('خروج از حساب'));

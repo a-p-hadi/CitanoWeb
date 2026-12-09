@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano Account
  * Description: Shared Citano app sign-in and personal profile for the public website.
- * Version: 1.1.8
+ * Version: 1.1.50
  */
 defined('ABSPATH') || exit;
 require_once __DIR__.'/session.php';
@@ -48,5 +48,5 @@ add_filter('render_block_core/html', function ($html) {
 }, 90);
 add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('citano-account-menu', citano_account_asset('menu.css'), ['citano'], '1.1.8');
-    wp_enqueue_script('citano-account-menu', citano_account_asset('menu.js'), [], '1.1.8', true);
+    wp_enqueue_script('citano-account-menu', citano_account_asset('menu.js'), ['citano'], '1.1.40', true);
 }, 99);

@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: Citano OTP Countdown
-Version: 1.4.2
+Version: 1.4.3
 */
 defined('ABSPATH') || exit;
 add_action('wp_footer', static function () {
@@ -36,3 +36,11 @@ add_action('wp_enqueue_scripts', static function () {
 
 
 
+
+
+add_action('wp_enqueue_scripts', static function () {
+    if (get_query_var('citano_account') === '1' && ($_GET['account_view'] ?? '') === 'profile') {
+        wp_enqueue_style('citano-profile-editor', plugins_url('profile-editor.css', __FILE__), ['citano-account'], '1.4.3');
+        wp_enqueue_script('citano-profile-editor', plugins_url('profile-editor.js', __FILE__), ['citano-account'], '1.4.3', true);
+    }
+}, 101);
