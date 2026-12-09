@@ -68,7 +68,7 @@ add_action('wp_enqueue_scripts',function(){
     foreach(ctseo_feed() as $row){
         if($row['kind']==='stylist') $profiles[$row['url']]=$row['id'];
     }
-    wp_enqueue_script('citano-card-booking',plugins_url('cards.js',__FILE__),[],'1.2.2',true);
+    wp_enqueue_script('citano-card-booking',plugins_url('cards.js',__FILE__),[],'1.2.3',true);
     wp_add_inline_script('citano-card-booking','window.citanoCardBooking='.wp_json_encode(['profiles'=>$profiles,'entry'=>home_url('/index.php')]).';','before');
 },100);
 add_action('wp_enqueue_scripts',function(){

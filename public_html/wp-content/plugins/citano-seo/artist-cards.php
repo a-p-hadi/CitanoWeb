@@ -34,6 +34,7 @@ function ctseo_directory_card($person,$sample=false){
  $workplace=ctseo_artist_card_workplace($row);
  $portrait=citano_api_image($row['photo_url']??'');
  $url=citano_artist_url($person['id']);
+ $booking_blocked=function_exists('citano_pp_booking_blocked')&&citano_pp_booking_blocked($row,false);
  ?>
  <article class="sd-card ctdir-artist-card"><div class="sd-card-media ctdir-artist-banner">
  <?php if($workplace['image']){?><img class="ctdir-workplace-photo" src="<?php echo esc_url($workplace['image']); ?>" alt="<?php echo esc_attr('فضای '.$workplace['name'].'؛ محل فعالیت '.$person['title']); ?>" loading="lazy"><?php }else{?><div class="ctdir-workplace-placeholder" aria-hidden="true"></div><?php }?>
@@ -43,14 +44,22 @@ function ctseo_directory_card($person,$sample=false){
  <?php if(!empty($person['is_demo'])){?><small class="sd-server-demo">نمونهٔ ثبت‌شده در سرور</small><?php }?>
  <div class="sd-card-details"><p class="sd-location"><?php echo citano_sd_icon('pin');echo esc_html(implode('، ',array_filter([$person['city'],$person['area']]))); ?></p></div>
  <?php if($workplace['name']){?><p class="ctdir-artist-workplace"><?php echo esc_html($workplace['name']); ?></p><?php }?>
- <a class="sd-card-action" href="<?php echo esc_url($url); ?>">مشاهده هنرمند</a></div></article>
+ <?php if($booking_blocked){?><button type="button" class="sd-card-action ctdir-booking-disabled" disabled>رزرو نوبت</button><?php }else{?><a class="sd-card-action" href="<?php echo esc_url($url); ?>">مشاهده هنرمند</a><?php }?>
+ </div></article>
  <?php
 }
+
+add_action('template_redirect',static function(){
+ if(!ctseo_directory()||citano_sd_request('salon_kind')!=='artist')return;
+ nocache_headers();
+ header('Cache-Control: private, no-store',true);
+});
 
 // Keep the cover at panel size when the shared layout adds its avatar class.
 add_action('wp_enqueue_scripts',static function(){
  if(!ctseo_directory()||citano_sd_request('salon_kind')!=='artist')return;
  wp_register_style('ctseo-artist-cover',false,[],null);
  wp_enqueue_style('ctseo-artist-cover');
+ wp_add_inline_style('ctseo-artist-cover','.ctdir-artist-card .ctdir-booking-disabled{width:100%;font:inherit;opacity:.55;cursor:not-allowed}');
  wp_add_inline_style('ctseo-artist-cover','body.citano-directory-design .ctdir-artist-card img.ctdir-workplace-photo.ctdir-artist-avatar{position:static;inset:auto;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;z-index:auto}');
 },2210);

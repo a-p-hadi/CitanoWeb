@@ -50,8 +50,10 @@ function citano_pp_booking_blocked(array $row, bool $salon): bool {
   $gender=match(citano_pp_content_audience($row)){'women'=>'female','public'=>'male',default=>''};
  }
  if(!in_array($gender,['female','male'],true))return false;
- nocache_headers();
- header('Cache-Control: private, no-store',true);
+ if(!headers_sent()){
+  nocache_headers();
+  header('Cache-Control: private, no-store',true);
+ }
  $viewer=function_exists('citano_web_content_viewer')?citano_web_content_viewer():'guest';
  return in_array($viewer,['female','male'],true)&&$viewer!==$gender;
 }

@@ -77,8 +77,9 @@ function citano_pp_artist_load($id){
  // Booking-critical reads precede optional portfolio/model reads.
  $content_access=function_exists('citano_pp_content_access')?citano_pp_content_access($row):'unavailable';
  $content=$content_access!=='allowed'||$tab==='education'?['count'=>0,'results'=>[]]:citano_pp_artist_list('/stylists/'.$id.'/'.$tab.'/', ['limit'=>12,'offset'=>($page-1)*12]);
- $portfolio_count=$tab==='portfolio'&&!is_wp_error($content)?(int)$content['count']:null;
- if($content_access==='allowed'&&$tab!=='portfolio'){$summary=citano_pp_artist_list('/stylists/'.$id.'/portfolio/',['limit'=>1,'offset'=>0]);if(!is_wp_error($summary))$portfolio_count=(int)$summary['count'];}
+ $portfolio_count=$content_access==='allowed'&&$tab==='portfolio'&&!is_wp_error($content)?(int)$content['count']:null;
+ // Read only the aggregate into the profile when gallery entries are withheld.
+ if($content_access!=='allowed'||$tab!=='portfolio'){$summary=citano_pp_artist_list('/stylists/'.$id.'/portfolio/',['limit'=>1,'offset'=>0]);if(!is_wp_error($summary))$portfolio_count=(int)$summary['count'];}
  return compact('row','tab','page','content','salons','selected','offerings','portfolio_count','service_groups','group_error','selection_error','content_access');
 }
 function citano_pp_artist_icon($name){

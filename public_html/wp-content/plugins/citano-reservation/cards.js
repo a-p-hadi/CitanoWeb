@@ -3,7 +3,7 @@
   const cards = '.ctdir-artist-card, .cc-cards article[data-kind="stylist"]';
   function configure(card) {
     const button = card.querySelector('.sd-card-action, :scope > div > a');
-    if (!button || button.dataset.bookingReady) return;
+    if (!(button instanceof HTMLAnchorElement) || button.dataset.bookingReady) return;
     const profile = new URL(button.href);
     const id = profiles[profile.href] || profile.searchParams.get('citano_artist');
     if (!/^[a-f0-9-]{36}$/.test(id || '')) return;

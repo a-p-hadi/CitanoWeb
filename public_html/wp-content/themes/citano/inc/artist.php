@@ -48,8 +48,9 @@ function citano_artist_load($id){
  $page=max(1,min(10000,absint(citano_sd_request('artist_page'))));
  $content_access=function_exists('citano_pp_content_access')?citano_pp_content_access($row):'unavailable';
  $content=$content_access!=='allowed'||$tab==='education'?['count'=>0,'results'=>[]]:citano_artist_list('/stylists/'.$id.'/'.$tab.'/', ['limit'=>12,'offset'=>($page-1)*12]);
- $portfolio_count=$tab==='portfolio'&&!is_wp_error($content)?(int)$content['count']:null;
- if($content_access==='allowed'&&$tab!=='portfolio'){$summary=citano_artist_list('/stylists/'.$id.'/portfolio/',['limit'=>1,'offset'=>0]);if(!is_wp_error($summary))$portfolio_count=(int)$summary['count'];}
+ $portfolio_count=$content_access==='allowed'&&$tab==='portfolio'&&!is_wp_error($content)?(int)$content['count']:null;
+ // Read only the aggregate into the profile when gallery entries are withheld.
+ if($content_access!=='allowed'||$tab!=='portfolio'){$summary=citano_artist_list('/stylists/'.$id.'/portfolio/',['limit'=>1,'offset'=>0]);if(!is_wp_error($summary))$portfolio_count=(int)$summary['count'];}
  // Anonymous workplace discovery is city-scoped by the server. Never label this as all workplaces.
  $salons=empty($row['country'])||empty($row['city'])?new WP_Error('artist_location','محدودهٔ فعالیت ثبت نشده است.'):citano_artist_list('/stylists/'.$id.'/salons/',['country'=>$row['country'],'city'=>$row['city']]);
  $selected=null;$requested=citano_sd_request('artist_salon');
