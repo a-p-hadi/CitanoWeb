@@ -125,7 +125,8 @@ function citano_web_content_viewer(): string {
     if ($status !== 200) return $result = 'unavailable';
     foreach ($accounts['results'] ?? [] as $account) {
         if ((string) ($account['id'] ?? '') === $personal) {
-            return $result = (($account['gender'] ?? '') === 'female' ? 'female' : 'restricted');
+            $gender = $account['gender'] ?? '';
+            return $result = (in_array($gender, ['female', 'male'], true) ? $gender : 'restricted');
         }
     }
     return $result = 'restricted';

@@ -40,3 +40,5 @@
     .ap-gallery-scroll .ap-gallery-notice { flex-wrap: wrap; gap: 8px 12px; padding: 12px; }
     .ap-gallery-notice .ap-gallery-login { margin-inline-start: 60px; }
 }
+
+button.citano-booking-disabled:disabled { opacity: .48; cursor: not-allowed; }

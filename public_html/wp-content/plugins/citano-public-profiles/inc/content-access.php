@@ -20,7 +20,7 @@ function citano_pp_content_access(array $row): string {
  header('Cache-Control: private, no-store',true);
  if($audience!=='women')return 'unavailable';
  $viewer=function_exists('citano_web_content_viewer')?citano_web_content_viewer():'guest';
- return $viewer==='female'?'allowed':$viewer;
+ return match($viewer){'female'=>'allowed','male'=>'restricted',default=>$viewer};
 }
 function citano_pp_gallery_style(): void {
  wp_enqueue_style('citano-profile-gallery', plugins_url('assets/profile-gallery.css', dirname(__DIR__).'/citano-public-profiles.php'), [], (string) filemtime(dirname(__DIR__).'/assets/profile-gallery.css'));
@@ -41,4 +41,17 @@ function citano_pp_content_notice(string $access, string $tab): void {
  }else{
   echo '<div class="ap-empty">امکان بررسی دسترسی به این محتوا موقتاً فراهم نیست.</div>';
  }
+}
+
+/** Booking access is separate from permission to view gallery content. */
+function citano_pp_booking_blocked(array $row, bool $salon): bool {
+ $gender=$salon?($row['service_gender']??''):($row['website_booking_gender']??'');
+ if(!$salon&&$gender===''&&in_array($row['country_id']??$row['country']??'', ['IR','ایران','Iran'],true)){
+  $gender=match(citano_pp_content_audience($row)){'women'=>'female','public'=>'male',default=>''};
+ }
+ if(!in_array($gender,['female','male'],true))return false;
+ nocache_headers();
+ header('Cache-Control: private, no-store',true);
+ $viewer=function_exists('citano_web_content_viewer')?citano_web_content_viewer():'guest';
+ return in_array($viewer,['female','male'],true)&&$viewer!==$gender;
 }
