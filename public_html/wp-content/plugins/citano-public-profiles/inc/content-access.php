@@ -22,12 +22,22 @@ function citano_pp_content_access(array $row): string {
  $viewer=function_exists('citano_web_content_viewer')?citano_web_content_viewer():'guest';
  return $viewer==='female'?'allowed':$viewer;
 }
-function citano_pp_content_notice(string $access): void {
+function citano_pp_gallery_style(): void {
+ wp_enqueue_style('citano-profile-gallery', plugins_url('assets/profile-gallery.css', dirname(__DIR__).'/citano-public-profiles.php'), [], (string) filemtime(dirname(__DIR__).'/assets/profile-gallery.css'));
+}
+function citano_pp_content_notice(string $access, string $tab): void {
  if($access==='guest'){
   $url=function_exists('citano_account_url')?citano_account_url():wp_login_url();
-  echo '<div class="ap-empty">برای دیدن این محتوا باید وارد حساب سیتانو شوید. <a href="'.esc_url($url).'">ورود به حساب</a></div>';
+  $label=['portfolio'=>'نمونه‌کارها','models'=>'مدل‌ها','education'=>'آموزش‌ها'][$tab]??'محتوا';
+  echo '<div class="ap-gallery-notice"><span class="ap-gallery-lock" aria-hidden="true"></span><div class="ap-gallery-notice-copy"><strong>'
+   .esc_html('برای دیدن '.$label.' وارد شوید').'</strong><p>'
+   .esc_html('پس از ورود به سیتانو، '.$label.' در این پروفایل را ببینید.').'</p></div><a class="ap-gallery-login" href="'
+   .esc_url($url).'">ورود یا ثبت‌نام</a></div>';
  }elseif($access==='restricted'){
-  echo '<div class="ap-empty">دیدن این محتوا فقط برای خانم‌ها مجاز است.</div>';
+  $label=['portfolio'=>'نمونه‌کارها','models'=>'مدل‌ها','education'=>'آموزش‌ها'][$tab]??'محتوا';
+  echo '<div class="ap-gallery-notice"><span class="ap-gallery-lock" aria-hidden="true"></span><div class="ap-gallery-notice-copy"><strong>'
+   .esc_html('مشاهدهٔ این '.$label.' ویژهٔ خانم‌هاست').'</strong><p>'
+   .esc_html('برای رزرو نوبت باید پروفایل آرایشگران و سالنهای زیبایی آقایان را جستجو کنید.').'</p></div></div>';
  }else{
   echo '<div class="ap-empty">امکان بررسی دسترسی به این محتوا موقتاً فراهم نیست.</div>';
  }

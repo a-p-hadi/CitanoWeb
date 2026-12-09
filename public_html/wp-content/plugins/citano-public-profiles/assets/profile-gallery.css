@@ -1,0 +1,42 @@
+.ap-columns .ap-gallery { --ap-photo-height: clamp(110px, 15vw, 200px); --ap-caption-height: 48px; }
+.ap-gallery .ap-gallery-scroll {
+    box-sizing: border-box;
+    block-size: calc(2 * (var(--ap-photo-height) + var(--ap-caption-height)) + 7px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+.ap-gallery-scroll .ap-grid { gap: 7px; }
+.ap-gallery-scroll .ap-photo-open > img, .ap-gallery-scroll .ap-missing-photo {
+    width: 100%; height: var(--ap-photo-height); aspect-ratio: auto; object-fit: cover;
+}
+.ap-gallery-scroll .ap-tile figcaption {
+    box-sizing: border-box; height: var(--ap-caption-height); overflow: hidden;
+}
+.ap-gallery-scroll .ap-gallery-notice {
+    display: flex; align-items: center; gap: 16px; padding: 18px 20px;
+    background: linear-gradient(110deg, #f3f9fc, #e8f9fa);
+    border: 1px solid #c8e8f0; border-radius: 17px;
+}
+.ap-gallery-notice-copy { flex: 1; min-width: 0; }
+.ap-gallery-notice-copy strong { color: #082d49; font-size: clamp(16px, 1.5vw, 20px); }
+.ap-gallery-notice-copy p { margin: 4px 0 0; color: #315774; }
+.ap-gallery-notice .ap-gallery-login {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px;
+    border-radius: 11px; background: #082d49; color: #fff; font-weight: 750; white-space: nowrap;
+}
+.ap-gallery-lock { position: relative; flex: 0 0 48px; height: 48px; border-radius: 14px; background: #d3f1f5; color: #007b91; }
+.ap-gallery-lock::before, .ap-gallery-lock::after { content: ''; position: absolute; box-sizing: border-box; border: 2px solid currentColor; left: 50%; transform: translateX(-50%); }
+.ap-gallery-lock::before { width: 11px; height: 11px; top: 12px; border-radius: 9px 9px 0 0; border-bottom: 0; }
+.ap-gallery-lock::after { width: 17px; height: 14px; top: 21px; border-radius: 4px; }
+
+@media (min-width: 801px) {
+    .ap-columns:has(.ap-gallery-scroll) { align-items: stretch; }
+    .ap-columns:has(.ap-gallery-scroll) > .ap-sidebar { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; contain: size; }
+    .ap-sidebar > .ap-services { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+}
+
+@media (max-width: 560px) {
+    .ap-gallery-scroll .ap-gallery-notice { flex-wrap: wrap; gap: 8px 12px; padding: 12px; }
+    .ap-gallery-notice .ap-gallery-login { margin-inline-start: 60px; }
+}
