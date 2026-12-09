@@ -46,9 +46,10 @@ function citano_artist_load($id){
  if(!empty($row['public_url'])&&preg_match('#^https://citano\.ir/@[a-z][a-z0-9_-]{2,31}$#D',$row['public_url']))$GLOBALS['citano_artist_urls'][$id]=add_query_arg('profile_kind','stylist',$row['public_url']);
  $tab=citano_sd_request('artist_tab');if(!in_array($tab,['portfolio','models','education'],true))$tab='portfolio';
  $page=max(1,min(10000,absint(citano_sd_request('artist_page'))));
- $content=$tab==='education'?['count'=>0,'results'=>[]]:citano_artist_list('/stylists/'.$id.'/'.$tab.'/', ['limit'=>12,'offset'=>($page-1)*12]);
+ $content_access=function_exists('citano_pp_content_access')?citano_pp_content_access($row):'unavailable';
+ $content=$content_access!=='allowed'||$tab==='education'?['count'=>0,'results'=>[]]:citano_artist_list('/stylists/'.$id.'/'.$tab.'/', ['limit'=>12,'offset'=>($page-1)*12]);
  $portfolio_count=$tab==='portfolio'&&!is_wp_error($content)?(int)$content['count']:null;
- if($tab!=='portfolio'){$summary=citano_artist_list('/stylists/'.$id.'/portfolio/',['limit'=>1,'offset'=>0]);if(!is_wp_error($summary))$portfolio_count=(int)$summary['count'];}
+ if($content_access==='allowed'&&$tab!=='portfolio'){$summary=citano_artist_list('/stylists/'.$id.'/portfolio/',['limit'=>1,'offset'=>0]);if(!is_wp_error($summary))$portfolio_count=(int)$summary['count'];}
  // Anonymous workplace discovery is city-scoped by the server. Never label this as all workplaces.
  $salons=empty($row['country'])||empty($row['city'])?new WP_Error('artist_location','محدودهٔ فعالیت ثبت نشده است.'):citano_artist_list('/stylists/'.$id.'/salons/',['country'=>$row['country'],'city'=>$row['city']]);
  $selected=null;$requested=citano_sd_request('artist_salon');
@@ -59,7 +60,7 @@ function citano_artist_load($id){
   $grouped=citano_artist_categorize($offerings['results'],$selected['id']);
   $group_error=is_wp_error($grouped);$service_groups=$group_error?['خدمات'=>['icon'=>'scissors','items'=>$offerings['results']]]:$grouped;
  }
- return compact('row','tab','page','content','salons','selected','offerings','portfolio_count','service_groups','group_error');
+ return compact('row','tab','page','content','salons','selected','offerings','portfolio_count','service_groups','group_error','content_access');
 }
 function citano_artist_icon($name){
  $p=['calendar'=>'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2m-8 3h2"/>','user'=>'<circle cx="10" cy="7" r="4"/><path d="M2 21v-3a8 8 0 0 1 14-5m3 1v8m-4-4h8"/>','share'=>'<circle cx="5" cy="12" r="3"/><circle cx="19" cy="4" r="3"/><circle cx="19" cy="20" r="3"/><path d="m8 10 8-4m-8 8 8 4"/>','grid'=>'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'];

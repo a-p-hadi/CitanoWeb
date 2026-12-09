@@ -54,6 +54,39 @@ function citano_pp_booking_location($row){
  return array_filter(array_intersect_key($row,array_flip(['country','province','city'])),fn($v)=>is_string($v)&&trim($v)!=='');
 }
 
+
+function citano_pp_content_audience(array $row): string {
+ $country=strtoupper(trim((string)($row['country_id']??'')));
+ if($country!==''&&$country!=='IR')return 'public';
+ if($country===''&&!in_array(trim((string)($row['country']??'')),['ایران','Iran','IR'],true))return 'unavailable';
+ $audience=$row['website_content_audience']??'';
+ if(in_array($audience,['public','women'],true))return $audience;
+ return match($row['photo_url']??''){
+  'https://api.citano.ir/static/citano-defaults/male-v2.webp'=>'public',
+  'https://api.citano.ir/static/citano-defaults/female-v2.webp'=>'women',
+  default=>'unavailable',
+ };
+}
+function citano_pp_content_access(array $row): string {
+ $audience=citano_pp_content_audience($row);
+ if($audience==='public')return 'allowed';
+ nocache_headers();
+ header('Cache-Control: private, no-store',true);
+ if($audience!=='women')return 'unavailable';
+ $viewer=function_exists('citano_web_content_viewer')?citano_web_content_viewer():'guest';
+ return $viewer==='female'?'allowed':$viewer;
+}
+function citano_pp_content_notice(string $access): void {
+ if($access==='guest'){
+  $url=function_exists('citano_account_url')?citano_account_url():wp_login_url();
+  echo '<div class="ap-empty">برای دیدن این محتوا باید وارد حساب سیتانو شوید. <a href="'.esc_url($url).'">ورود به حساب</a></div>';
+ }elseif($access==='restricted'){
+  echo '<div class="ap-empty">دیدن این محتوا فقط برای خانم‌ها مجاز است.</div>';
+ }else{
+  echo '<div class="ap-empty">امکان بررسی دسترسی به این محتوا موقتاً فراهم نیست.</div>';
+ }
+}
+
 function citano_pp_artist_load($id){
  if(!preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/D',$id))return new WP_Error('artist_id','آرایشگر پیدا نشد.',['status'=>404]);
  $row=citano_pp_artist_api('/stylists/'.$id.'/');if(is_wp_error($row))return $row;
@@ -74,10 +107,11 @@ function citano_pp_artist_load($id){
   $group_error=is_wp_error($grouped);$service_groups=$group_error?['خدمات'=>['icon'=>'scissors','items'=>$offerings['results']]]:$grouped;
  }
  // Booking-critical reads precede optional portfolio/model reads.
- $content=$tab==='education'?['count'=>0,'results'=>[]]:citano_pp_artist_list('/stylists/'.$id.'/'.$tab.'/', ['limit'=>12,'offset'=>($page-1)*12]);
+ $content_access=function_exists('citano_pp_content_access')?citano_pp_content_access($row):'unavailable';
+ $content=$content_access!=='allowed'||$tab==='education'?['count'=>0,'results'=>[]]:citano_pp_artist_list('/stylists/'.$id.'/'.$tab.'/', ['limit'=>12,'offset'=>($page-1)*12]);
  $portfolio_count=$tab==='portfolio'&&!is_wp_error($content)?(int)$content['count']:null;
- if($tab!=='portfolio'){$summary=citano_pp_artist_list('/stylists/'.$id.'/portfolio/',['limit'=>1,'offset'=>0]);if(!is_wp_error($summary))$portfolio_count=(int)$summary['count'];}
- return compact('row','tab','page','content','salons','selected','offerings','portfolio_count','service_groups','group_error','selection_error');
+ if($content_access==='allowed'&&$tab!=='portfolio'){$summary=citano_pp_artist_list('/stylists/'.$id.'/portfolio/',['limit'=>1,'offset'=>0]);if(!is_wp_error($summary))$portfolio_count=(int)$summary['count'];}
+ return compact('row','tab','page','content','salons','selected','offerings','portfolio_count','service_groups','group_error','selection_error','content_access');
 }
 function citano_pp_artist_icon($name){
  $p=['calendar'=>'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2m-8 3h2"/>','user'=>'<circle cx="10" cy="7" r="4"/><path d="M2 21v-3a8 8 0 0 1 14-5m3 1v8m-4-4h8"/>','share'=>'<circle cx="5" cy="12" r="3"/><circle cx="19" cy="4" r="3"/><circle cx="19" cy="20" r="3"/><path d="m8 10 8-4m-8 8 8 4"/>','grid'=>'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'];

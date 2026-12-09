@@ -102,5 +102,34 @@ function citano_web_session_locked($key,$operation) {
     return [200,$payload];
 }
 
+
+function citano_web_content_viewer(): string {
+    global $wpdb;
+    static $result;
+    if (isset($result)) return $result;
+    $id = $_COOKIE[CITANO_WEB_SESSION_COOKIE] ?? '';
+    if (!is_string($id) || !preg_match('/^[a-f0-9]{64}$/D', $id)) return $result = 'guest';
+    $key = 'citano_web_' . hash('sha256', $id);
+    $lock = substr($key, 0, 64);
+    if ((string) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 4)', $lock)) !== '1') return $result = 'unavailable';
+    try {
+        [$status, $session] = citano_web_session_locked($key, 'access');
+    } finally {
+        $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock));
+    }
+    if ($status === 401) return $result = 'guest';
+    if ($status !== 200 || empty($session['access_token'])) return $result = 'unavailable';
+    $personal = (string) ($session['me']['personal_account_id'] ?? '');
+    if ($personal === '') return $result = 'restricted';
+    [$status, $accounts] = citano_web_api('accounts/', 'GET', null, $session['access_token']);
+    if ($status !== 200) return $result = 'unavailable';
+    foreach ($accounts['results'] ?? [] as $account) {
+        if ((string) ($account['id'] ?? '') === $personal) {
+            return $result = (($account['gender'] ?? '') === 'female' ? 'female' : 'restricted');
+        }
+    }
+    return $result = 'restricted';
+}
+
 add_action('wp_ajax_citano_web_session','citano_web_session');
 add_action('wp_ajax_nopriv_citano_web_session','citano_web_session');

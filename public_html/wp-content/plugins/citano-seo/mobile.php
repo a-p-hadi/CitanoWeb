@@ -11,6 +11,13 @@ add_action('template_redirect',function(){
  if(($_GET['ctseo_image']??'')!=='1')return;
  $path=ctseo_public_image_path(wp_unslash($_GET['image_path']??''));$width=(int)($_GET['image_width']??0);
  if(!$path||!in_array($width,[160,480,960],true)){status_header(400);exit;}
+ $private=false;
+ if(preg_match('~^/api/v1/stylists/([a-f0-9-]{36})/(portfolio|models)/~',$path,$match)){
+  nocache_headers();header('Cache-Control: private, no-store',true);
+  $profile=function_exists('citano_pp_artist_api')?citano_pp_artist_api('/stylists/'.$match[1].'/'):null;
+  if(!is_array($profile)||($profile['id']??'')!==$match[1]||citano_pp_content_access($profile)!=='allowed'){status_header(403);exit;}
+  $private=citano_pp_content_audience($profile)!=='public';
+ }
  $key='ctseo_img_v1_'.hash('sha256',$path.'|'.$width);$cached=get_transient($key);$bytes='';$mime='image/webp';
  if(is_array($cached)){$bytes=base64_decode($cached['body'],true);$mime=$cached['mime'];}
  if(!$bytes){
@@ -31,7 +38,7 @@ add_action('template_redirect',function(){
   }
   if(strlen($bytes)<600000)set_transient($key,['body'=>base64_encode($bytes),'mime'=>$mime],30);
  }
- $etag='"'.hash('sha256',$bytes).'"';header('Content-Type: '.$mime);header('X-Content-Type-Options: nosniff');header('Cache-Control: public, max-age=30');header('ETag: '.$etag);
+ $etag='"'.hash('sha256',$bytes).'"';header('Content-Type: '.$mime);header('X-Content-Type-Options: nosniff');header($private?'Cache-Control: private, no-store':'Cache-Control: public, max-age=30');header('ETag: '.$etag);
  if(($_SERVER['HTTP_IF_NONE_MATCH']??'')===$etag){status_header(304);exit;}
  header('Content-Length: '.strlen($bytes));echo $bytes;exit;
 },-50);
