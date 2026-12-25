@@ -76,3 +76,5 @@
 /* Match the shared header frame on salon profiles. */
 body.citano-shared-layout.citano-salon-design .sp-shell{width:min(1210px,calc(100% - 48px));max-width:none}
 @media(max-width:640px){body.citano-shared-layout.citano-salon-design .sp-shell{width:calc(100% - 28px)}}
+
+.sp-book-artist:disabled{border:0;opacity:.55;cursor:not-allowed}

@@ -90,7 +90,11 @@ function citano_recovered_salon_api($path, $query = []) {
         return new WP_Error('salon_path', 'Invalid salon endpoint.');
     }
     $url = add_query_arg($query, 'https://api.citano.ir/api/v1' . $path);
-    $response = wp_safe_remote_get($url, ['timeout' => 6, 'redirection' => 0, 'limit_response_size' => 4194304]);
+    $args = ['timeout' => 6, 'redirection' => 0, 'limit_response_size' => 4194304];
+    if (str_ends_with($path, '/stylists/')) {
+        $args['headers'] = ['Accept' => 'application/json', 'X-Client-App' => 'citano', 'X-Client-Platform' => 'web', 'X-Client-Build' => (string) max(1, (int) get_option('citano_directory_web_build', 2))];
+    }
+    $response = wp_safe_remote_get($url, $args);
     if (is_wp_error($response)) {
         return new WP_Error('salon_unavailable', 'ارتباط با سیتانو برقرار نشد.', ['status' => 503]);
     }

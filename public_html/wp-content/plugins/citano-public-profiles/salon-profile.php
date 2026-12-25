@@ -3,6 +3,7 @@ defined('ABSPATH')||exit;require_once __DIR__.'/inc/salon-page.php';
 $id=(string)get_query_var('citano_salon_profile');$row=citano_pp_artist_api('/salons/'.$id.'/');$failed=is_wp_error($row);
 $booking_blocked=!$failed&&function_exists('citano_pp_booking_blocked')&&citano_pp_booking_blocked($row,true);
 $tabs=['services'=>'خدمات','artists'=>'هنروران','reviews'=>'نظرات','certificates'=>'گواهینامه‌ها'];$tab=sanitize_key(is_string($_GET['salon_tab']??null)?$_GET['salon_tab']:'services');if(!isset($tabs[$tab]))$tab='services';
+if($tab==='artists'){nocache_headers();header('Cache-Control: private, no-store',true);}
 $title=$failed?'سالن در دسترس نیست':sanitize_text_field($row['name']??'');$canonical=$GLOBALS['citano_address_context']['canonical']??home_url('/');
 if (!$failed && citano_pp_public_handle() === '') {
  $public_url = ($row['public_url'] ?? '') ?: citano_pp_directory_salon_url($id);
@@ -18,7 +19,7 @@ if(!$failed){
  if($tab==='services'){$content=citano_sp_rows($id,'services');if(!is_wp_error($content))$groups=citano_sp_groups($content);}
  else{$content=citano_sp_tab_rows($id,$tab,$row);}
 }
-$base=defined('CITANO_PP_FILE')?plugins_url('assets/',CITANO_PP_FILE):get_template_directory_uri().'/assets/';wp_enqueue_style('citano-salon-profile',$base.'salon-profile.css',['citano'],'1.4.7');wp_enqueue_script('citano-salon-profile',$base.'salon-profile.js',[],'1.3.5',true);
+$base=defined('CITANO_PP_FILE')?plugins_url('assets/',CITANO_PP_FILE):get_template_directory_uri().'/assets/';wp_enqueue_style('citano-salon-profile',$base.'salon-profile.css',['citano'],'1.4.8');wp_enqueue_script('citano-salon-profile',$base.'salon-profile.js',[],'1.3.5',true);
 citano_pp_artist_prepare_virtual_query();status_header($failed?(int)($row->get_error_data()['status']??503):200);nocache_headers();add_filter('document_title_parts',function($parts)use($title){$parts['title']=$title.' | سیتانو';return $parts;},99);remove_action('wp_head','rel_canonical');add_action('wp_head',function()use($canonical,$failed){echo '<link rel="canonical" href="'.esc_url($canonical).'">';if($failed)echo '<meta name="robots" content="noindex,follow">';});
 ?><!doctype html><html <?php language_attributes(); ?>><head><meta charset="<?php bloginfo('charset'); ?>"><meta name="viewport" content="width=device-width,initial-scale=1"><?php if(function_exists('citano_pp_gallery_style'))citano_pp_gallery_style();wp_head(); ?></head><body <?php body_class('citano-artist-design citano-salon-design citano-directory-design'); ?> dir="rtl"><?php wp_body_open();block_template_part('header'); ?>
 <main class="sp-shell cv2-shell" id="main" data-sp-salon="<?php echo esc_attr($id); ?>"><div class="sp-overview"><nav class="sp-breadcrumb" aria-label="مسیر صفحه"><a href="<?php echo esc_url(home_url('/')); ?>">خانه</a> ‹ <a href="<?php echo esc_url(citano_directory_url_live()); ?>">آرایشگاه‌ها</a> ‹ <?php echo esc_html($title); ?></nav>
