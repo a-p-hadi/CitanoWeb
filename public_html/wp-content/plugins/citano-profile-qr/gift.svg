@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 164">
+ <defs>
+  <linearGradient id="mint" x2=".8" y2="1"><stop stop-color="#a0f4cd"/><stop offset=".5" stop-color="#59c49e"/><stop offset="1" stop-color="#269275"/></linearGradient>
+  <linearGradient id="side" x2="1" y2=".2"><stop stop-color="#19735d"/><stop offset="1" stop-color="#48af8c"/></linearGradient>
+  <linearGradient id="gold" x2="1" y2=".2"><stop stop-color="#d48724"/><stop offset=".22" stop-color="#ffdc82"/><stop offset=".6" stop-color="#ffcd60"/><stop offset="1" stop-color="#bb6d17"/></linearGradient>
+  <linearGradient id="bow" x2=".4" y2="1"><stop stop-color="#fff3ab"/><stop offset=".55" stop-color="#f8c154"/><stop offset="1" stop-color="#be7417"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-opacity=".28"/></filter>
+ </defs>
+ <ellipse cx="118" cy="144" rx="117" ry="19" fill="#dcf5f0"/>
+ <path d="M10 52l19 2M19 23l19 14M44 5l6 17" stroke="#f6b94d" stroke-linecap="round" stroke-width="6"/>
+ <g transform="rotate(-10 120 90)" stroke-linejoin="round" filter="url(#shadow)">
+  <path fill="url(#mint)" d="M51 78l91 19v60l-84-19q-7-2-7-9Z"/>
+  <path fill="url(#side)" d="M142 97l59-23v56q0 5-6 7l-53 20Z"/>
+  <path fill="url(#gold)" d="M80 89l23 5v54l-23-5zm84 0 16-6v60l-16 6Z"/>
+  <g filter="url(#shadow)">
+   <path fill="#82e2b9" d="M45 62l65-17 95 14-64 25Z"/>
+   <path fill="url(#mint)" d="M45 62l96 19v30L50 92q-5-1-5-6Z"/>
+   <path fill="url(#side)" d="M141 81l64-22v25q0 4-5 6l-59 21Z"/>
+   <path fill="url(#gold)" d="M75 68l24 5v29l-24-5zm90 5 18-7v30l-18 7Z"/>
+   <path fill="#ffda79" d="M75 68l61-19 25 3-62 21zm90 5L72 55l20-5 91 16Z"/>
+  </g>
+  <g fill="url(#bow)" stroke="#ffdb80" stroke-width="1.5">
+   <path d="M122 56Q69 62 68 41Q87-6 122 56Z"/>
+   <path d="M124 54Q135-8 168 17Q201 42 124 54Z"/>
+   <path fill="#995512" d="M117 54Q66 57 69 40Q73 25 117 54Zm14-3Q164 4 172 27Q181 43 131 51Z"/>
+   <rect x="111" y="42" width="25" height="19" rx="8"/>
+  </g>
+ </g>
+</svg>

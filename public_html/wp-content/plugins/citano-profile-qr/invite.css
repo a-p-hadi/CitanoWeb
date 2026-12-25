@@ -1,0 +1,34 @@
+html:has(#citano-invite[open]){overflow:hidden}
+#citano-invite::backdrop{background:rgba(7,22,50,.65)}
+#citano-invite{
+    box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(690px,94vw);
+    max-width:none;max-height:94dvh;overflow:auto;overscroll-behavior:contain;
+    padding:clamp(24px,4.7vh,49px) clamp(16px,3vw,39px);border:0;border-radius:clamp(22px,3vw,34px);
+    box-shadow:0 12px 40px #00142744;background:white;color:#07152c;text-align:center;
+    font:inherit;font-size:clamp(15px,2.1vw,22px);line-height:1.65;overflow-wrap:anywhere
+}
+#citano-invite .invite-close{position:absolute;left:4%;top:3%;display:grid;place-items:center;width:44px;height:44px;color:#04383f}
+#citano-invite img{display:block;width:auto;height:clamp(90px,16vh,164px);margin:auto}
+#citano-invite h1,#citano-invite h2,#citano-invite p{font:inherit;margin:0;color:inherit}
+#citano-invite h1{font-size:clamp(28px,4vw,44px);font-weight:900;margin:6px 0 2.2vh}
+#citano-invite p{color:#405460;text-wrap:balance}
+#citano-invite .invite-reward{background:#e2f7f2;color:#07152c;font-weight:800;font-size:clamp(18px,2.6vw,29px);border-radius:22px;padding:12px;margin:0 1%}
+#citano-invite .invite-ticket{display:flex;align-items:center;margin:clamp(16px,2.8vh,30px) 4%;padding:14px 0;color:#004847;
+    background:linear-gradient(90deg,#dff8f2,#e3f9f4);border:2px solid #42dabe;border-radius:22px;
+    mask:radial-gradient(circle at left,transparent 11px,black 12px) left/51% 100% no-repeat,radial-gradient(circle at right,transparent 11px,black 12px) right/51% 100% no-repeat}
+#citano-invite .invite-ticket strong{width:43%;font-size:clamp(24px,4vw,58px);line-height:1.3;font-weight:900}
+#citano-invite .invite-ticket span{width:57%;font-size:clamp(16px,2.1vw,25px);font-weight:700;border-right:1px solid #53d9be}
+#citano-invite h2{font-size:clamp(20px,2.5vw,30px);font-weight:900;margin-bottom:6px}
+#citano-invite button,#citano-invite input{box-sizing:border-box;width:100%;border-radius:18px;padding:12px;font:inherit;text-align:center}
+#citano-invite button{background:#00756e;color:white;font-size:clamp(22px,3vw,34px);font-weight:900;border:0;margin-top:clamp(22px,4vh,42px);cursor:pointer}
+#citano-invite button:hover{background:#005e59}
+#citano-invite button:disabled{opacity:.65;cursor:wait}
+#citano-invite :is(a,button,input):focus-visible{outline:3px solid #00c8d0;outline-offset:3px}
+#citano-invite h1:focus{outline:none}
+#citano-invite input{border:1px solid #61cec4}
+#citano-invite [role=status]{margin:12px 0;color:#006c67;font-size:16px}
+@media(max-width:540px){
+    #citano-invite .invite-ticket{margin-inline:0}
+    #citano-invite .invite-close{top:8px;left:8px}
+    #citano-invite img{height:105px}
+}

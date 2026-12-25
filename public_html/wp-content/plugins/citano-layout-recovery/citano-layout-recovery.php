@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano Layout Recovery
  * Description: Restores the previously published directory and home stylesheets.
- * Version: 1.0.22
+ * Version: 1.1.0
  */
 defined('ABSPATH') || exit;
 
@@ -197,7 +197,7 @@ add_action('wp_enqueue_scripts', static function () {
     if (get_query_var('citano_artist') && defined('CITANO_PP_FILE')) {
         wp_dequeue_style('citano-artist');
         wp_dequeue_script('citano-artist');
-        wp_enqueue_style('citano-restored-artist', plugins_url('assets/artist.css', CITANO_PP_FILE), ['citano'], '1.13.0');
+        wp_enqueue_style('citano-restored-artist', plugins_url('assets/artist.css', CITANO_PP_FILE), ['citano'], '1.14.0');
         wp_enqueue_script('citano-restored-artist', plugins_url('assets/artist.js', CITANO_PP_FILE), [], '1.13.0', true);
     }
 }, 1000);

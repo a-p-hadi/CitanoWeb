@@ -24,7 +24,7 @@ add_action('template_redirect',function(){if(!citano_pp_artist_request()&&citano
 add_filter('template_include',function($file){if(citano_pp_artist_request())return CITANO_PP_DIR.'artist-profile.php';return $file;},1200);
 add_filter('render_block',function($html){if(citano_pp_artist_request()&&str_contains($html,'id="primary-menu"')){$html=str_replace('class="cv2-current" href="/"','href="/"',$html);$url=esc_url(citano_directory_url_live());$html=str_replace('<a href="'.$url.'">','<a class="cv2-current" aria-current="page" href="'.$url.'">',$html);}return $html;},100);
 add_action('wp_enqueue_scripts',function(){if(citano_pp_artist_request()){
- wp_enqueue_style('citano-public-profiles',plugins_url('assets/artist.css',CITANO_PP_FILE), ['citano'],'1.12.0');
+ wp_enqueue_style('citano-public-profiles',plugins_url('assets/artist.css',CITANO_PP_FILE), ['citano'],'1.14.0');
  wp_enqueue_script('citano-public-profiles',plugins_url('assets/artist.js',CITANO_PP_FILE),[],'1.12.0',true);
 }},40);
 function citano_pp_artist_api($path,$args=[]){
