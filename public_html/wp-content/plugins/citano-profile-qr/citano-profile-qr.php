@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano Profile QR
  * Description: Share salon and stylist profiles with a QR that opens Citano or the download page.
- * Version: 1.7.1
+ * Version: 1.7.2
  */
 defined('ABSPATH') || exit;
 
@@ -112,7 +112,7 @@ add_action('wp_enqueue_scripts', function () {
     if (!is_string($id) || !preg_match('~^'.CITANO_QR_UUID.'$~D',$id)) return;
     $base = plugin_dir_url(__FILE__);
     wp_enqueue_script('citano-qr-library', $base.'qrcode.js', [], '1.4.4', true);
-    wp_enqueue_script('citano-profile-qr', $base.'profile-qr.js', ['citano-qr-library'], '1.2.0', true);
+    wp_enqueue_script('citano-profile-qr', $base.'profile-qr.js', ['citano-qr-library'], '1.2.1', true);
     wp_enqueue_style('citano-profile-qr', $base.'profile-qr.css', [], '1.2.0');
     wp_add_inline_script('citano-profile-qr', 'window.citanoProfileQr = '.wp_json_encode('https://citano.ir/go/barber/'.$kind.'/'.$id).';', 'before');
 });

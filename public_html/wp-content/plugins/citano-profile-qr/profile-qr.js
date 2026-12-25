@@ -6,7 +6,7 @@
     const trigger = document.createElement('button');
     trigger.type = 'button';
     trigger.className = 'citano-qr-trigger';
-    trigger.textContent = 'کد QR';
+    trigger.textContent = 'QR';
     const isSalon = tools.matches('.sp-quiet');
     if (!isSalon) tools.append(trigger);
 
