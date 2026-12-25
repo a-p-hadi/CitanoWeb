@@ -36,7 +36,7 @@ if ($status === 200) {
     $profile = dirname(dirname($route[1]));
     if ($profile === '/barber') $profile = '/artists/'.$row['stylist_id'].'/';
     add_action('wp_enqueue_scripts', static function () {
-        wp_enqueue_style('citano-invite', plugins_url('invite.css', __FILE__), [], '1.7.0');
+        wp_enqueue_style('citano-invite', plugins_url('invite.css', __FILE__), [], '1.7.1');
         wp_enqueue_script('citano-invite', plugins_url('invite.js', __FILE__), [], '1.7.0', true);
     });
     add_action('wp_footer', static function () use ($row, $title, $number, $profile) {

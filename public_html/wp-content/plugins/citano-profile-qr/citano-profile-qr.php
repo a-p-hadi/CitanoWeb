@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano Profile QR
  * Description: Share salon and stylist profiles with a QR that opens Citano or the download page.
- * Version: 1.7.0
+ * Version: 1.7.1
  */
 defined('ABSPATH') || exit;
 
