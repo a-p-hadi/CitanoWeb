@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: Citano OTP Countdown
-Version: 1.4.3
+Version: 1.4.4
 */
 defined('ABSPATH') || exit;
 add_action('wp_footer', static function () {
@@ -17,8 +17,8 @@ add_filter('script_loader_src', static function ($src, $handle) {
     if ($handle === 'citano-account' && wp_scripts()->registered[$handle]->ver === '1.1.50') {
         return plugins_url('account-resume.js', __FILE__) . '?ver=1.4.2';
     }
-    if ($handle === 'citano-account-menu' && wp_scripts()->registered[$handle]->ver === '1.1.40') {
-        return plugins_url('account-menu.js', __FILE__) . '?ver=1.4.2';
+    if ($handle === 'citano-account-menu' && in_array(wp_scripts()->registered[$handle]->ver, ['1.1.40','1.4.0'], true)) {
+        return plugins_url('account-menu.js', __FILE__) . '?ver=1.4.4';
     }
     return $src;
 }, 20, 2);

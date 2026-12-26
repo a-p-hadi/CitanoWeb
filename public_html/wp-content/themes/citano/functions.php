@@ -1,6 +1,54 @@
 <?php
 /** Citano theme. */
 defined('ABSPATH') || exit;
+// The host handles unknown URLs before WordPress when plain permalinks are enabled.
+add_filter('request', static function ($vars) {
+    if (($_GET['citano_missing'] ?? '') !== '1') return $vars;
+    add_filter('redirect_canonical', '__return_false');
+    return ['error' => '404'];
+});
+
+add_filter('template_include', static function ($template) {
+    if (wp_is_json_request() || is_feed() || is_embed() || is_trackback() || is_robots()) return $template;
+
+    // Plain permalinks can resolve an unmatched rewritten URL to the front page.
+    global $wp, $wp_query, $_wp_current_template_id;
+    if (!get_option('permalink_structure') && is_front_page()
+        && basename($template) === 'template-canvas.php'
+        && str_ends_with((string) $_wp_current_template_id, '//front-page')
+        && empty($wp->query_vars)
+        && !in_array(untrailingslashit((string) wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)), [
+            untrailingslashit((string) wp_parse_url(home_url('/'), PHP_URL_PATH)),
+            wp_parse_url(home_url('/index.php'), PHP_URL_PATH),
+        ], true)) {
+        $relative = trim((string) wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
+        $base = trim((string) wp_parse_url(home_url('/'), PHP_URL_PATH), '/');
+        if ($base !== '' && str_starts_with($relative, $base.'/')) {
+            $relative = substr($relative, strlen($base) + 1);
+        }
+        $page = get_page_by_path($relative, OBJECT, ['page']);
+        if ($page && $page->post_status === 'publish' && wp_safe_redirect(get_permalink($page))) {
+            exit;
+        }
+        $wp_query->set_404();
+    }
+    if (!is_404() || !in_array(basename($template), ['template-canvas.php','404.php'], true)) return $template;
+    status_header(404);
+    nocache_headers();
+    add_filter('render_block_core/html', static function ($html) {
+        if (!str_contains($html, 'id="primary-menu"')) return $html;
+        $menu = new WP_HTML_Tag_Processor($html);
+        while ($menu->next_tag()) {
+            $menu->remove_class('cv2-current');
+            $menu->remove_attribute('aria-current');
+        }
+        return $menu->get_updated_html();
+    }, PHP_INT_MAX);
+    wp_enqueue_style('citano-missing', get_theme_file_uri('assets/missing.css'), ['citano'], '1.14.2');
+    wp_enqueue_script('citano-missing', get_theme_file_uri('assets/missing.js'), [], '1.14.0', true);
+    return get_theme_file_path('404.php');
+}, 9000);
+
 function citano_setup() {
     add_theme_support('title-tag');
     add_theme_support('block-templates');
@@ -15,6 +63,7 @@ function citano_setup() {
 add_action('after_setup_theme','citano_setup');
 function citano_assets() {
     wp_enqueue_style('citano',get_stylesheet_uri(),array(),'1.12.0');
+    wp_enqueue_style('citano-header-sizing',get_theme_file_uri('assets/header-sizing.css'),['citano'],'1.14.1');
     wp_enqueue_script('citano',get_template_directory_uri().'/assets/site.js',array(),'1.12.0',true);
 }
 add_action('wp_enqueue_scripts','citano_assets');

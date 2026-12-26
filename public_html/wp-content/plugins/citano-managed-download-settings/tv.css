@@ -1,0 +1,61 @@
+.ctv-download{
+    width:var(--citano-interior-width,min(1210px,94%));margin:32px auto 24px;
+    display:grid;grid-template-columns:42fr 56fr;gap:2%;align-items:center;
+    color:#080f35;text-align:center;isolation:isolate;position:relative;
+}
+.ctv-download::before{content:"";position:absolute;inset:-30px 0 -20px;z-index:-1;background:radial-gradient(ellipse at 68% 85%,#a7fff5,transparent 58%),linear-gradient(115deg,#dbfff9,#fff);box-shadow:0 0 70px 20px #cffff9}
+.ctv-download :is(h1,h2,h3,p){color:inherit;margin:0;line-height:1.55}
+.ctv-download :is(h1,h2,h3){font-weight:900}
+.ctv-download .tv-icon{display:block;margin:0 auto 8px;width:clamp(86px,9vw,120px);height:auto;border-radius:22%;box-shadow:0 5px 16px #02385925}
+.ctv-download h1{font-size:clamp(40px,4.6vw,65px);line-height:1.35}
+.ctv-download .tv-english{display:flex;align-items:center;justify-content:center;gap:16px;font:600 clamp(17px,1.9vw,24px)/1.8 Arial;letter-spacing:.35em}
+.ctv-download .tv-english::before,.ctv-download .tv-english::after{content:"";width:14%;height:3px;background:#00ded7}
+.ctv-download .tv-brand p{font-size:clamp(16px,1.55vw,21px);font-weight:650;margin:6px auto}
+.ctv-download .tv-device{display:block;width:128%;max-width:none;height:auto;margin:0 -14% -4%;position:relative;z-index:-1;pointer-events:none}
+.ctv-download .tv-options{position:relative}
+.ctv-download .tv-options{background:#fffe;border:1px solid #acebf5;box-shadow:0 7px 23px #00a4c326;border-radius:20px;padding:14px;min-width:0}
+.ctv-download h2{font-size:clamp(28px,3vw,42px)}
+.ctv-download .tv-options>p{font-size:clamp(16px,1.55vw,21px);color:#445a7e;font-weight:600;margin:3px 0 20px}
+.ctv-download .tv-platform{--tone:#d9f3ff;border-radius:14px;background:var(--tone);overflow:hidden;margin-top:12px}
+.ctv-download .tv-android{--tone:#dcfbef}
+.ctv-download .tv-web{--tone:#cef9f8}
+.ctv-download h3,.ctv-download .tv-row{display:flex;align-items:center;gap:14px;font-size:clamp(16px,1.6vw,22px);min-height:60px}
+.ctv-download h3{justify-content:center;padding:4px 8px;box-sizing:border-box}
+.ctv-download .tv-row{background:white;border:1px solid #c9e8fb;padding:6px 3%;min-height:64px;box-sizing:border-box}
+.ctv-download h3+.tv-row,.ctv-download h3+details summary{border-radius:13px 13px 0 0}
+.ctv-download .tv-row:last-child,.ctv-download details:last-child:not([open]) summary{border-radius:0 0 13px 13px}
+.ctv-download .tv-web .tv-row{border-radius:13px}
+.ctv-download i{border-radius:50%;width:48px;height:48px;display:grid;place-items:center;flex:none;background:var(--tone);color:#063c5a;font-style:normal}
+.ctv-download h3 i{background:#03a8b020}
+.ctv-download svg,.ctv-download i img{width:75%;height:75%;object-fit:contain}
+.ctv-download svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ctv-download .tv-android i{color:#089b40}
+.ctv-download .tv-android h3 svg{fill:currentColor;stroke:none}
+.ctv-download .tv-web i{color:#0078fa}
+.ctv-download .tv-web h3 i{color:#006575}
+.ctv-download .dashicons{font-size:36px;width:36px;height:36px}
+.ctv-download b{font-weight:850;line-height:1.45}
+.ctv-download small{display:block;font-weight:500;font-size:.74em;color:#3c5470}
+.ctv-download .tv-action{margin-inline-start:auto;width:33%;box-sizing:border-box;border:2px solid #003866;border-radius:10px;padding:5px 2px;color:#091334;text-decoration:none;font-size:clamp(15px,1.35vw,19px);font-weight:800;line-height:1.65}
+.ctv-download .tv-web a,.ctv-download a.tv-action:hover,.ctv-download summary:hover .tv-action,.ctv-download details[open] .tv-action{background:#00334f;color:white}
+.ctv-download .tv-soon{border-color:#d0dee8;color:#526781;background:#f6fafc}
+.ctv-download summary{cursor:pointer;list-style:none}
+.ctv-download summary::-webkit-details-marker{display:none}
+.ctv-download details p{text-align:right;padding:14px 5%;font-size:16px;line-height:2}
+.ctv-download .tv-store-logo{width:82px;height:36px;object-fit:contain;flex:none}
+@media(max-width:860px){
+    .ctv-download{grid-template-columns:100%;gap:16px;margin-block:24px}
+    .ctv-download .tv-device{width:100%;max-width:480px;margin:auto}
+    .ctv-download .tv-icon{width:72px}
+    .ctv-download .tv-options{padding:10px}
+}
+@media(max-width:540px){
+    .ctv-download h2{font-size:25px}
+    .ctv-download .tv-brand p,.ctv-download .tv-options>p{font-size:14px}
+    .ctv-download .tv-row{gap:6px;padding:7px;min-height:56px;font-size:14px}
+    .ctv-download .tv-action{font-size:13px;width:36%;line-height:1.5;padding:7px 1px}
+    .ctv-download i{width:34px;height:34px}
+    .ctv-download .dashicons{font-size:26px;width:26px;height:26px}
+    .ctv-download .tv-store-logo{width:50px;height:26px}
+    .ctv-download h3{min-height:48px;gap:7px;font-size:15px}
+}

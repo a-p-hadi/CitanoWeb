@@ -1,0 +1,91 @@
+.wp-site-blocks:has(.dl-product-citano) {
+    display:flow-root;
+    background:radial-gradient(ellipse at 42% 70%,#67fff6,transparent 65%),linear-gradient(115deg,#ccfff3,#fff 73%,#d1fcff);
+}
+.wp-site-blocks:has(.dl-product-citano) .dl-page,
+.wp-site-blocks:has(.dl-product-citano) .cv2-page:has(.cv2-header) {background:transparent!important}
+.dl-page .dl-product-citano {
+    color:#060d2a;
+    padding-block:28px 0;
+    gap:2%;
+    grid-template-columns:minmax(0,39fr) minmax(0,61fr);
+}
+.dl-product-citano .dl-intro {padding-top:18px;justify-content:space-between}
+.dl-product-citano .dl-intro .dl-app-icon {width:clamp(86px,9vw,120px);height:auto;aspect-ratio:1;margin-bottom:12px!important;border-radius:22%}
+.dl-product-citano .dl-intro .dl-app-icon img,
+.dl-product-citano .dl-intro .dl-phone img {position:static;width:100%;height:100%;object-fit:cover;display:block}
+.dl-product-citano .dl-intro .dl-phone {position:relative;inset:auto;width:100%;aspect-ratio:1.28;mask:none;-webkit-mask:none;flex:none;margin:0!important;z-index:0}
+.dl-product-citano .dl-intro h2 {font-size:clamp(20px,2.52vw,35px)}
+.dl-product-citano .dl-intro .dl-english {margin:2px 0 12px!important;font-weight:600}
+.dl-product-citano .dl-intro .dl-description {font-size:clamp(16px,1.52vw,21px);line-height:1.8;text-wrap:balance;font-weight:600}
+.dl-product-citano .dl-intro .dl-audience {margin:0!important;background:#cfffe7;font-weight:650}
+.dl-product-citano .dl-audience:before {content:"\f307";font:20px dashicons;vertical-align:middle}
+.dl-product-citano .dl-panel {border:1px solid #61e6f4;box-shadow:0 10px 32px #00dcda55;margin-bottom:14px!important;padding:14px}
+.dl-product-citano .dl-panel h1 {font-size:clamp(32px,3.55vw,47px)}
+.dl-product-citano .dl-panel .dl-lead {font-size:clamp(16px,1.6vw,22px);color:#254974;font-weight:600}
+.dl-product-citano .dl-panel .dl-platform {background:none;padding:0}
+.dl-product-citano .dl-panel .dl-ios {margin-top:16px!important}
+.dl-product-citano .dl-platform .dl-platform-title {
+    background:linear-gradient(15deg,#ddfff3,#a1fbd7);display:flex;justify-content:center;align-items:center;
+    font-size:clamp(25px,2.8vw,36px);gap:14px;border-radius:13px;min-height:62px;direction:rtl
+}
+.dl-product-citano .dl-ios .dl-platform-title {background:linear-gradient(15deg,#defbff,#a6efff)}
+.dl-product-citano .dl-platform .dl-platform-title:before {margin:0;order:1}
+.dl-product-citano .dl-platform-description,
+.dl-product-citano .dl-method:not(.dl-web,.dl-apk) .dl-method-copy p {display:none}
+.dl-product-citano .dl-platform .dl-method {min-height:64px;padding:5px 16px;gap:14px;border-color:#a1e2ff}
+.dl-product-citano .dl-method:before {flex:0 0 52px;width:52px;height:52px;background-size:36px}
+.dl-product-citano .dl-method.dl-bazaar:before {background-image:url(../citano-myket/bazaar-icon.png)}
+.dl-product-citano .dl-method.dl-myket:before {background-image:url(../citano-myket/myket-icon.png);background-size:45px}
+.dl-product-citano .dl-method.dl-sibche:before {background-image:url(../citano-myket/sibche-icon.png)}
+.dl-product-citano .dl-method.dl-sibapp:before {background-size:44px}
+.dl-product-citano .dl-method.dl-web:before,.dl-product-citano .dl-method.dl-apk:before {content:"\f319";background:#def7ff;color:#0069ff;font:38px/52px dashicons;text-align:center}
+.dl-product-citano .dl-method.dl-apk:before {content:"\f316";background:#dbffe8;color:#00a314}
+.dl-product-citano .dl-platform .dl-method h3 {font-size:clamp(17px,1.65vw,22px);font-weight:900}
+.dl-product-citano .dl-platform .dl-method .dl-unavailable {
+    display:grid;place-items:center;box-sizing:border-box;width:30%;min-width:145px;min-height:44px;line-height:1.5;
+    padding:4px;border:2px solid #003865;border-radius:10px;font-size:clamp(15px,1.5vw,20px);font-weight:800;background:white;color:#071633
+}
+.dl-product-citano .dl-platform :is(.dl-apk,.dl-web) a.dl-unavailable,
+.dl-product-citano .dl-platform .dl-method a.dl-unavailable:is(:hover,:focus-visible) {background:linear-gradient(145deg,#023654,#00132b);border-color:#00d3cf;color:white}
+.dl-product-citano .dl-platform .dl-method p.dl-unavailable {background:#788b9f;color:white;border-color:transparent}
+.dl-product-citano .dl-ios {--apple:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23002542'%3E%3Cpath d='M15 5c0-3 3-4 3-4 0 3-2 4-3 4ZM13 7c-4-3-9 0-9 5 0 4 3 10 6 10 2 0 2-1 4-1s2 1 4 1c2-1 4-4 4-6-5-2-5-6-1-8-2-3-5-2-8-1Z'/%3E%3C/svg%3E")}
+.dl-product-citano .dl-ios .dl-platform-title:before {background-image:var(--apple);background-color:#a1e4ff}
+.dl-product-citano .dl-method.dl-sibche:has(>p.dl-unavailable):before {
+    background:#eee var(--apple) center/66% no-repeat;filter:grayscale(1);opacity:.72
+}
+.dl-product-citano .dl-platform .dl-method p.dl-unavailable {font-weight:600;font-size:clamp(14px,1.35vw,18px)}
+.dl-product-citano .dl-method.dl-apk:before {
+    content:"";background:#dcffe9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23009810' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M16 3v16m-7-7 7 7 7-7M4 20v7h24v-7'/%3E%3C/svg%3E") center/60% no-repeat
+}
+.dl-product-citano .dl-method.dl-web:before {
+    content:"";background:#def7ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23006bff' stroke-width='2.5'%3E%3Ccircle cx='16' cy='16' r='14'/%3E%3Cellipse cx='16' cy='16' rx='6' ry='14'/%3E%3Cpath d='M3 11h26M3 21h26'/%3E%3C/svg%3E") center/73% no-repeat
+}
+@media(min-width:851px) {
+    .dl-page .dl-product-citano {gap:0;grid-template-columns:39fr 61fr}
+    .dl-product-citano .dl-intro {padding-top:22px}
+    .dl-product-citano .dl-intro .dl-phone {aspect-ratio:1.32}
+    .dl-product-citano .dl-intro .dl-phone img {height:110%;object-position:center top}
+    .dl-product-citano .dl-panel {box-shadow:0 12px 32px #00d9d966;z-index:1}
+    .dl-product-citano .dl-platform .dl-method {padding-block:4px;min-height:66px}
+    .dl-product-citano .dl-platform .dl-method:before {flex-basis:56px;width:56px;height:56px}
+    .dl-product-citano .dl-platform .dl-method .dl-unavailable {min-height:46px;box-shadow:0 2px 6px #002b5020}
+}
+@media(max-width:850px) {
+    .dl-page .dl-product-citano {display:flex;flex-direction:column;gap:0;padding-top:16px}
+    .dl-product-citano .dl-intro {padding:0}
+    .dl-product-citano .dl-intro .dl-phone {max-width:330px;aspect-ratio:1.55}
+    .dl-product-citano .dl-intro .dl-app-icon {width:72px;margin-bottom:6px!important}
+    .dl-product-citano .dl-intro .dl-english {font-size:16px;margin-bottom:6px!important}
+    .dl-product-citano .dl-intro .dl-audience {font-size:14px}
+    .dl-product-citano .dl-panel {padding:9px}
+}
+@media(max-width:540px) {
+    .dl-product-citano .dl-platform .dl-method p.dl-unavailable {font-size:12px}
+    .dl-product-citano .dl-platform .dl-method {padding:6px;gap:6px}
+    .dl-product-citano .dl-platform .dl-method .dl-unavailable {min-width:0;width:39%;font-size:clamp(12px,3.55vw,15px);padding-inline:1px}
+    .dl-product-citano .dl-platform .dl-method h3 {font-size:15px}
+    .dl-product-citano .dl-platform .dl-method-copy p {font-size:12px}
+    .dl-product-citano .dl-platform .dl-method:before {width:34px;height:34px;flex-basis:34px;background-size:29px;font-size:26px;line-height:34px}
+    .dl-product-citano .dl-panel .dl-lead {font-size:14px}
+}

@@ -1,5 +1,6 @@
 (() => {
-    const accountUrl = new URL('/index.php?citano_account=1', location.origin);
+    const accountUrl = new URL('/login', location.origin);
+    const isAccount = url => /^\/login\/?$/.test(url.pathname) || url.searchParams.has('citano_account');
     const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('citano-account') : null;
     async function call(operation, fields = {}) {
         const response = await fetch('/wp-admin/admin-ajax.php?action=citano_web_session', {
@@ -26,7 +27,7 @@
         const url = new URL(accountUrl);
         if (view) url.searchParams.set('account_view',view);
         const current = new URL(location.href);
-        if (!current.searchParams.has('citano_account')) {
+        if (!isAccount(current) && current.href !== location.origin + '/') {
             url.searchParams.set('return_to',current.pathname+current.search+current.hash);
         } else if (current.searchParams.has('return_to')) {
             const previous = new URL(returnTo());
@@ -39,7 +40,7 @@
         if (value && value.startsWith('/') && !value.startsWith('//')) {
             const url = new URL(value,location.origin);
             if (url.origin === location.origin &&
-                !url.searchParams.has('citano_account') &&
+                !isAccount(url) &&
                 !/^\/wp-(admin|login)(\/|\.php|$)/.test(url.pathname)) return url.href;
         }
         return location.origin+'/';
@@ -97,7 +98,7 @@
             try {
                 await call('logout');
                 changed();
-                if (new URL(location.href).searchParams.has('citano_account')) location.assign(returnTo());
+                if (isAccount(new URL(location.href))) location.assign(returnTo());
             } catch (error) {
                 status.textContent = error.message;
                 logout.disabled = false;

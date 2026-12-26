@@ -1,0 +1,71 @@
+body .cv2-header {
+    --account-height: 46px;
+    --account-width: 164px;
+    --nav-size: 15px;
+}
+body.citano-shared-layout .cv2-header {
+    --account-height: 38px;
+    --account-width: 150px;
+    --nav-size: 14px;
+}
+@media (min-width:769px) {
+    body .cv2-header #primary-menu,
+    body .cv2-header #primary-menu > :is(a,button,details),
+    body .cv2-header #primary-menu > details > summary {
+        font-size:var(--nav-size)!important;
+        white-space:nowrap;
+    }
+    body .cv2-header .cv2-actions .cv2-btn :is([data-citano-login],.citano-user-menu > summary) {
+        box-sizing:border-box;
+        height:var(--account-height)!important;
+        min-height:var(--account-height)!important;
+        width:var(--account-width)!important;
+        min-width:0!important;
+        padding:0 10px!important;
+        font-size:13px!important;
+        line-height:1.5;
+        white-space:nowrap;
+        overflow:hidden;
+        gap:6px;
+    }
+    body .cv2-header .cv2-actions .citano-user-menu > summary {
+        display:block;
+        text-align:center;
+        text-overflow:ellipsis;
+        line-height:calc(var(--account-height) - 2px);
+    }
+    body .cv2-header .cv2-actions .citano-user-menu > summary::before,
+    body .cv2-header .cv2-actions .citano-user-menu > summary::after {
+        display:inline-block;
+        vertical-align:middle;
+        margin-inline:4px;
+    }
+}
+@media (min-width:769px) and (max-width:1100px) {
+    body.home .cv2-header.cv2-shell {
+        width:calc(100% - 32px)!important;
+        min-width:0!important;
+        margin-inline:auto!important;
+    }
+    body .cv2-header #primary-menu {min-width:0!important;flex:0 1 auto!important;align-items:center!important}
+    body .cv2-header #primary-menu > :is(a,details,button) {margin-block:0!important}
+    body .cv2-header.cv2-shell .cv2-header-inner {
+        display:flex!important;
+        justify-content:space-between;
+        gap:10px!important;
+        padding-inline:12px!important;
+    }
+    body .cv2-header #primary-menu {gap:clamp(10px,1.8vw,20px)!important;width:auto!important;flex-wrap:nowrap}
+    body .cv2-header .cv2-header-inner .cv2-actions {margin:0!important;flex:none}
+    body .cv2-header .cv2-header-inner .cv2-logo {max-width:150px}
+}
+@media (max-width:768px) {
+    .cm-menu #primary-menu > :is(a,button,details summary) {font-size:16px!important}
+    .cm-menu .citano-account-mobile,.cm-menu .citano-user-mobile summary {
+        box-sizing:border-box;
+        min-height:46px!important;
+        height:46px;
+        padding-block:0!important;
+        line-height:1.5;
+    }
+}

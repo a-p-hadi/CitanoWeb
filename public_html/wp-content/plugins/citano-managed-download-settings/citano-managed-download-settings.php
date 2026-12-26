@@ -2,11 +2,12 @@
 /**
  * Plugin Name: Citano Managed Download Settings
  * Description: Removes manual APK inputs for the CI/CD-managed Citano and CitanoBarber releases.
- * Version: 1.1.0
+ * Version: 1.3.2
  * Requires PHP: 7.4
  * Author: Citano
  */
 defined('ABSPATH') || exit;
+require_once __DIR__.'/tv.php';
 
 function citano_managed_download_settings_page() {
     if (!current_user_can('manage_options') || !function_exists('citano_download_products')) return;
@@ -33,6 +34,7 @@ function citano_managed_download_settings_page() {
         do_action('citano_download_settings_product_fields', $key);
         echo '</table>';
     }
+    citano_tv_link_fields();
     submit_button('ذخیره لینک‌ها');
     echo '</form></div>';
 }
@@ -100,8 +102,27 @@ add_filter('render_block_core/group', function ($html, $block) {
     return '<div class="wp-block-group dl-method dl-sibapp"><div class="wp-block-group dl-method-copy"><h3 class="wp-block-heading">سیب‌اپ</h3><p>دریافت از فروشگاه iOS</p></div>'.$action.'</div>'.$html;
 }, 80, 2);
 
+add_filter('render_block_core/image', static function ($html, $block) {
+    if (citano_sibapp_download_product() !== 'citano') return $html;
+    $classes = preg_split('/\s+/', $block['attrs']['className'] ?? '');
+    foreach (['dl-phone-citano'=>'phone.png', 'dl-app-icon'=>'customer-icon.png'] as $class=>$file) {
+        if (!in_array($class, $classes, true)) continue;
+        $image = new WP_HTML_Tag_Processor($html);
+        if ($image->next_tag('IMG')) {
+            $image->set_attribute('src', plugins_url($file, __FILE__));
+            $image->remove_attribute('srcset');
+            $image->remove_attribute('sizes');
+            return $image->get_updated_html();
+        }
+    }
+    return $html;
+}, 20, 2);
+
 add_action('wp_enqueue_scripts', function () {
     if (!citano_sibapp_download_product()) return;
+    if (citano_sibapp_download_product() === 'citano') {
+        wp_enqueue_style('citano-customer-download', plugins_url('customer.css', __FILE__), ['citano','dashicons'], '1.3.2');
+    }
 
     $icon = esc_url(plugins_url('sibapp-icon.png', __FILE__));
     wp_add_inline_style('citano', '.dl-sibapp:before{background-color:#e5f5ff;background-image:url("'.$icon.'")}');

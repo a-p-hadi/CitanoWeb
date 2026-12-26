@@ -1,0 +1,40 @@
+body.citano-missing {background:white;color:#031942}
+.missing-screen {min-height:100vh;box-sizing:border-box;text-align:center;padding:1px 0 10vh;background:white url(wave-desktop.png) bottom center/100% 50vh no-repeat}
+.missing-screen .cv2-page {background:none;min-height:0}
+body.citano-missing.missing-tv .missing-screen .cv2-header.cv2-shell {margin:auto;padding:0;background:none!important;border:none;box-shadow:none;position:static}
+body.citano-missing.missing-tv .missing-screen .cv2-header .cv2-header-inner {display:flex!important;justify-content:center!important}
+body.citano-missing.missing-tv .missing-screen .cv2-header #primary-menu {display:none!important}
+body.citano-missing.missing-tv .missing-screen .cv2-header .cv2-logo .cv3-brand {width:100%!important}
+.missing-tv .missing-screen .cv2-header-inner > :not(.cv2-logo) {display:none!important}
+body.citano-missing.missing-tv .missing-screen .cv2-header .cv2-logo {width:132px;margin:auto}
+.missing-main {width:var(--citano-interior-width,92%);margin:auto}
+.missing-art {display:block;width:min(85%,100vh);height:auto;margin:0 auto}
+.missing-main h1 {font-size:min(6.7vh,6vw);font-weight:950;line-height:1.35;color:#02163e;margin:0}
+.missing-main p {color:#516780;font-size:min(2.85vh,2.4vw);font-weight:600;line-height:1.7;margin:1vh 0 4vh}
+.missing-main nav {display:flex;flex-flow:row-reverse wrap;justify-content:center;gap:3.5vh 2%;direction:rtl}
+.missing-main nav a {display:flex;align-items:center;justify-content:center;gap:.6em;box-sizing:border-box;width:31%;border:2px solid;border-radius:.72em;min-height:clamp(48px,7.6vh,86px);font-size:min(2.65vh,2.2vw);font-weight:900;color:#061a42;background:white;text-decoration:none}
+.missing-main nav svg {width:1.45em;height:1.45em}
+.missing-main nav .missing-home {background:#002e50;color:white;border-color:#002e50;width:44%;margin-inline:28%;font-size:min(3.2vh,2.6vw)}
+.missing-main nav a:hover {box-shadow:0 0 0 3px #08cfc8}
+.missing-main nav a:focus {outline:5px solid #00ded3;outline-offset:4px}
+@media(max-width:700px) {
+    .missing-screen {background-image:url(wave-mobile.png);background-size:100% 22vh;padding-bottom:15vh}
+    .missing-art {width:100%;margin:2vh auto}
+    .missing-main h1 {font-size:8.1vw}
+    .missing-main p {font-size:4.1vw;margin:1.7vh auto 3vh;max-width:95%}
+    .missing-main nav {flex-direction:column;gap:2.2vh}
+    .missing-main nav a,.missing-main nav .missing-home {width:100%;margin:0;font-size:clamp(17px,4.7vw,24px);min-height:clamp(48px,12.6vw,72px)}
+}
+@media(min-width:701px) {
+    .missing-tv .missing-screen .cv2-header .cv2-logo {display:flex;justify-content:center;transform:scale(1.6)}
+    .missing-tv .missing-screen {padding-top:5vh}
+    .missing-tv .missing-screen {background-image:url(wave-tv.png);background-size:100% 55vh}
+    .missing-tv .missing-art {width:min(50%,63vh)}
+    .missing-tv .missing-main h1 {font-size:min(9vh,6vw)}
+    .missing-tv .missing-main p {font-size:min(4vh,2.45vw,34px);margin-bottom:8vh}
+    .missing-tv .missing-main nav {flex-flow:row nowrap;gap:1.6%}
+    .missing-tv .missing-main nav a {width:auto;flex:1;margin:0;font-size:min(1.75vw,2.9vh,24px);min-height:9vh}
+    .missing-tv .missing-main nav .missing-home {flex:1.25}
+    .missing-tv .missing-support {order:3}
+    .missing-tv .missing-doctors {order:2}
+}
