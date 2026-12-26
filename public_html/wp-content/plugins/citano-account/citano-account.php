@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano Account
  * Description: Shared Citano app sign-in and personal profile for the public website.
- * Version: 1.1.50
+ * Version: 1.3.0
  */
 defined('ABSPATH') || exit;
 require_once __DIR__.'/session.php';

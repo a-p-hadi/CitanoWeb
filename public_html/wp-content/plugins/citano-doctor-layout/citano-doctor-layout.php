@@ -2,10 +2,37 @@
 /**
  * Plugin Name: Citano Doctor Profile Layout
  * Description: Responsive layout for the public Citano doctor profiles.
- * Version: 1.0.77
+ * Version: 1.1.0
  */
 
 defined('ABSPATH') || exit;
+
+function citano_medical_menu_visible(): bool {
+    return (bool) get_option('citano_medical_menu_visible', false);
+}
+
+add_action('admin_init', static function () {
+    register_setting('general', 'citano_medical_menu_visible', [
+        'type' => 'boolean',
+        'default' => false,
+        'sanitize_callback' => 'rest_sanitize_boolean',
+    ]);
+    add_settings_field('citano_medical_menu_visible', 'منوی پزشکی سیتانو', static function () {
+        ?>
+        <input type="hidden" name="citano_medical_menu_visible" value="0">
+        <label><input type="checkbox" name="citano_medical_menu_visible" value="1" <?php checked(citano_medical_menu_visible()); ?>>
+            نمایش منوی پزشکی و همهٔ زیرمنوهای آن در هدر سایت
+        </label>
+        <p class="description">با برداشتن تیک، منو در موبایل و دسکتاپ مخفی می‌شود. نشانی مستقیم صفحات پزشکی همچنان در دسترس است.</p>
+        <?php
+    }, 'general');
+});
+
+// Remove the original theme button before the browser paints the shared navigation.
+add_filter('render_block', static function ($html) {
+    if (!str_contains($html, 'data-citano-info') || citano_medical_menu_visible()) return $html;
+    return preg_replace('~<button\b[^>]*\bdata-citano-info=["\']doctors["\'][^>]*>.*?</button>~is', '', $html) ?? $html;
+}, 100);
 
 add_action('init', static function () {
     add_rewrite_rule('^dr/?$', 'index.php?citano_doctor_directory=1', 'top');
@@ -185,7 +212,9 @@ add_action('wp_ajax_nopriv_citano_public_account_label', 'citano_public_account_
 
 add_action('wp_enqueue_scripts', static function () {
     wp_enqueue_style('citano-medical-menu', plugins_url('medical-menu.css', __FILE__), [], '1.0.74');
-    wp_enqueue_script('citano-medical-menu', plugins_url('medical-menu.js', __FILE__), [], '1.0.61', true);
+    if (citano_medical_menu_visible()) {
+        wp_enqueue_script('citano-medical-menu', plugins_url('medical-menu.js', __FILE__), [], '1.0.61', true);
+    }
     if (get_query_var('citano_doctor_directory')) {
         wp_enqueue_style('ctseo-directory-design', plugins_url('citano-seo/directory-design.css'), [], '1.10.0');
         wp_enqueue_style('citano-haircut', plugins_url('citano-city-layout/haircut.css'), [], '1.2.19');

@@ -62,6 +62,7 @@
     }
     const messages = {
         invalid_code:'کد واردشده درست نیست.',
+        unsupported_mobile_country:'ارسال کد پیامکی برای این کشور فعال نیست.',
         invalid_challenge:'کد منقضی شده است. دوباره کد بگیرید.',
         otp_attempts_exceeded:'تعداد تلاش‌ها به حد مجاز رسیده است.',
         invalid_credentials:'نام کاربری یا رمز عبور درست نیست.',
@@ -72,7 +73,7 @@
         phone_already_used:'این شماره موبایل قبلاً ثبت شده است.',
         medical_number_required:'شماره نظام پزشکی را وارد کنید.'
     };
-    async function request(path, {method = 'GET', data, secure = false, binary = false} = {}, retry = true) {
+    async function request(path, {method = 'GET', data, secure = false, binary = false, signal} = {}, retry = true) {
         if (secure && method !== 'GET' && retry) {
             const session = await web.call('access');
             if (!session.access_token || session.me.personal_account_id !== personalId) throw new Error('نشست پایان یافته است. دوباره وارد شوید.');
@@ -85,7 +86,7 @@
         let response;
         try {
             response = await fetch(api + path, {
-                method, headers:requestHeaders, credentials:'omit', cache:'no-store',
+                method, headers:requestHeaders, credentials:'omit', cache:'no-store', signal,
                 redirect:'error', body:data instanceof FormData ? data : data ? JSON.stringify(data) : undefined
             });
         } catch {
@@ -132,6 +133,84 @@
             run(event.submitter, () => operation(new FormData(form)), target);
         });
     }
+    const qrButton = find('[data-show-qr]');
+    const qrImage = find('[data-qr-image]');
+    const qrTime = find('[data-qr-time]');
+    const qrNote = find('[data-qr-note]');
+    let pairing;
+    function stopPairing(message = '') {
+        pairing?.abort();
+        pairing = null;
+        qrImage.replaceChildren();
+        qrTime.textContent = '۰۰:۰۰';
+        qrNote.textContent = message;
+        qrButton.disabled = false;
+    }
+    async function startPairing() {
+        stopPairing('در حال ساخت کد…');
+        qrButton.disabled = true;
+        pairing = new AbortController();
+        const {signal} = pairing;
+        const active = () => !signal.aborted && !find('[data-login]').hidden;
+        const started = Date.now();
+        const timeout = setTimeout(() => stopPairing('دریافت کد طول کشید. دوباره تلاش کنید.'),15000);
+        signal.addEventListener('abort', () => clearTimeout(timeout), {once:true});
+        try {
+            const start = await request('auth/web/start/', {method:'POST',data:{},signal});
+            clearTimeout(timeout);
+            if (!active()) return;
+            if (!/^https:\/\/(?:api|login)\.citano\.ir\/pair\/web\/#[-_A-Za-z0-9]{32}$/.test(start.qr_payload) ||
+                !/^[-_A-Za-z0-9]{43}$/.test(start.poll) || !Number.isInteger(start.expires_in) || start.expires_in < 1) {
+                throw new Error('کد ورود معتبر نیست.');
+            }
+            const qr = window.qrcode(0,'H');
+            qr.addData(start.qr_payload);
+            qr.make();
+            const image = document.createElement('canvas');
+            image.setAttribute('role','img');
+            image.setAttribute('aria-label','کد ورود سیتانو');
+            const size = qr.getModuleCount();
+            image.width = image.height = (size + 8) * 8;
+            const ctx = image.getContext('2d');
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(0,0,image.width,image.height);
+            ctx.fillStyle = '#052c48';
+            for(let y=0;y<size;y++) for(let x=0;x<size;x++) {
+                if(qr.isDark(y,x)) ctx.fillRect((x+4)*8,(y+4)*8,8,8);
+            }
+            qrImage.replaceChildren(image);
+            qrNote.textContent = '';
+            qrButton.disabled = false;
+            const end = started + start.expires_in * 1000;
+            const tick = () => {
+                const left = Math.ceil((end-Date.now())/1000);
+                if (left <= 0) return stopPairing('کد منقضی شد. کد جدید بگیرید.');
+                const clock = [Math.floor(left/60),left%60].map(n=>String(n).padStart(2,'0')).join(':');
+                qrTime.textContent = clock.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+            };
+            const timer = setInterval(tick, 500);
+            signal.addEventListener('abort', () => clearInterval(timer), {once:true});
+            tick();
+            while (active()) {
+                await new Promise(resolve => setTimeout(resolve,3000));
+                if (!active()) return;
+                if (busy || document.hidden || Date.now() >= end) continue;
+                const result = await request('auth/web/poll/', {method:'POST',data:{poll:start.poll},signal});
+                if (!active()) return;
+                if (result.pending) continue;
+                while (active() && busy) await new Promise(resolve => setTimeout(resolve,150));
+                if (!active() || Date.now() >= end) return;
+                return run(qrButton, () => startLogin(result));
+            }
+        } catch (error) {
+            if (active()) stopPairing(error.message || 'کد در دسترس نیست.');
+        }
+    }
+    qrButton.addEventListener('click', () => { if (!busy) startPairing(); });
+    window.addEventListener('pagehide', () => stopPairing());
+    window.addEventListener('pageshow', event => {
+        if (event.persisted && !find('[data-login]').hidden) startPairing();
+    });
     function setMode(next) {
         mode = next;
         otp.hidden = mode !== 'otp' || Boolean(challenge);
@@ -152,34 +231,90 @@
         setMode('otp');
         otp.elements.phone.focus();
     });
+    let pendingKey;
     bind(otp, async data => {
-        const phone = digits(String(data.get('phone'))).replace(/[\s()-]/g,'').replace(/^(?:\+98|0098|0)/,'');
-        if (!/^9\d{9}$/.test(phone)) throw new Error('شماره موبایل ایران را وارد کنید.');
-        const result = await request('auth/otp/request/', {method:'POST', data:{phone:'+98'+phone,country_code:'IR'}});
-        if (result.delivery !== 'sms_accepted' || !result.challenge_id) throw new Error('ارسال پیامک تأیید نشد.');
-        challenge = result.challenge_id;
-        find('[data-phone-label]').textContent = 'کد ارسال‌شده به شمارهٔ ' + '۰۹•••••' + phone.slice(-4) + ' را وارد کنید.';
+        const country = otp.elements.phone_country;
+        const region = country?.value || 'IR';
+        const prefix = '+' + (country?.selectedOptions[0]?.dataset.callingCode || '98');
+        const raw = String(data.get('phone')).replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - 1776))
+            .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 1632)).replace(/[\s()-]/g, '');
+        const phone = raw.startsWith('+') ? raw : raw.startsWith('00') ? '+' + raw.slice(2) : prefix + raw.replace(/^0/, '');
+        if (!phone.startsWith(prefix) || !/^\+[1-9]\d{6,14}$/.test(phone) || (region === 'IR' && !/^\+989\d{9}$/.test(phone))) {
+            throw new Error('شماره موبایل معتبر برای کشور انتخاب‌شده وارد کنید.');
+        }
+        const key = 'citano.login.pending.' + (region === 'IR' ? phone.slice(3) : region + '.' + phone);
+        let saved;
+        try {
+            for (const item of Object.keys(localStorage)) {
+                if (!item.startsWith('citano.login.pending.')) continue;
+                const entry = JSON.parse(localStorage.getItem(item));
+                if (!entry || !(entry.until > Date.now())) localStorage.removeItem(item);
+                else if (item === key && typeof entry.id === 'string') saved = entry;
+            }
+        } catch {}
+        const resumed = Boolean(saved);
+        if (!saved) {
+            const result = await request('auth/otp/request/', {method:'POST', data:{phone,country_code:region}});
+            if (result.delivery !== 'sms_accepted' || !result.challenge_id) throw new Error('ارسال پیامک تأیید نشد.');
+            saved = {id:result.challenge_id, until:Date.now() + 120000};
+            try { localStorage.setItem(key, JSON.stringify(saved)); } catch {}
+        }
+        challenge = saved.id;
+        pendingKey = key;
+        verify.dataset.resendAt = String(saved.until);
+        find('[data-phone-label]').textContent = 'کد ارسال‌شده به شمارهٔ ' + '•••••' + phone.slice(-4) + ' را وارد کنید.';
         setMode('otp');
-        announce('کد ورود ارسال شد.');
+        announce(resumed ? 'کدی را که پیش‌تر برای شما پیامک شد وارد کنید.' : 'کد ورود ارسال شد.');
         verify.elements.code.focus();
     });
     bind(verify, async data => {
         const code = digits(String(data.get('code')));
         if (!/^\d{6}$/.test(code) || !challenge) throw new Error('کد شش رقمی را وارد کنید.');
-        const result = await request('auth/otp/verify/', {method:'POST', data:{challenge_id:challenge,code}});
-        challenge = null;
-        verify.reset();
-        setMode('otp');
-        await startLogin(result);
-    });
-    bind(password, async data => {
+        function clearPending() {
+            try {
+                if (JSON.parse(localStorage.getItem(pendingKey))?.id === challenge) localStorage.removeItem(pendingKey);
+            } catch {}
+        }
         let result;
         try {
-            result = await request('auth/password/login/', {method:'POST', data:{
+            result = await request('auth/otp/verify/', {method:'POST', data:{challenge_id:challenge,code}});
+        } catch (error) {
+            if (error.message === messages.invalid_challenge || error.message === messages.otp_attempts_exceeded) {
+                clearPending();
+                delete verify.dataset.resendAt;
+                challenge = null;
+                verify.reset();
+                setMode('otp');
+            }
+            throw error;
+        }
+        clearPending();
+        challenge = null;
+        verify.reset();
+        web.showWait?.();
+        let navigating = false;
+        try {
+            navigating = await startLogin(result);
+        } finally {
+
+            if (!navigating) {
+                setMode('otp');
+                web.hideWait?.();
+            }
+        }
+    });
+    bind(password, async data => {
+        web.showWait?.();
+        let navigating = false;
+        try {
+            const result = await request('auth/password/login/', {method:'POST', data:{
                 identifier:String(data.get('identifier')).trim(), password:data.get('password'),country_code:'IR'
             }});
-        } finally { password.elements.password.value = ''; }
-        await startLogin(result);
+            navigating = await startLogin(result);
+        } finally {
+            password.elements.password.value = '';
+            if (!navigating) web.hideWait?.();
+        }
     });
     function options(select, rows, label, selected = '') {
         select.replaceChildren(new Option(label, ''));
@@ -393,10 +528,11 @@
     }
     async function startLogin(result) {
         if (!result.refresh_token) throw new Error('نشست ورود دریافت نشد.');
+        stopPairing();
         const session = await web.call('start',{refresh_token:result.refresh_token});
         if (!session.access_token) throw new Error('نشست وب ایجاد نشد.');
         web.changed();
-        await openProfile(session);
+        return openProfile(session);
     }
     async function openProfile(result) {
         tokens = result;
@@ -407,7 +543,7 @@
         accountPath = 'accounts/'+personalId+'/';
         if (me.profile_complete && !view) {
             location.replace(web.returnTo());
-            return;
+            return true;
         }
         if (view === 'family-add' && me.profile_complete) {
             const [locations,owner]=await Promise.all([
@@ -1368,10 +1504,16 @@
         return url.href;
     }
     find('[data-logout]').addEventListener('click', event => run(event.currentTarget,async () => {
-        await web.call('logout');
-        tokens = null;
-        web.changed();
-        location.assign(web.returnTo());
+        web.showWait?.();
+        try {
+            await web.call('logout');
+            tokens = null;
+            web.changed();
+            location.assign(web.returnTo());
+        } catch (error) {
+            web.hideWait?.();
+            throw error;
+        }
     }));
     async function checkOwner() {
         if (!personalId) return;
@@ -1388,6 +1530,7 @@
         else {
             find('[data-login]').hidden = false;
             announce('');
+            startPairing();
         }
     });
     otp.querySelector('button[type=submit]').disabled = false;

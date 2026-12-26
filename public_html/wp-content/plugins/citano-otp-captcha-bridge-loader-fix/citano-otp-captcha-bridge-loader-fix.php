@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano OTP CAPTCHA Bridge Loader Fix
  * Description: Serves the corrected explicit Turnstile loader for the existing Citano OTP CAPTCHA bridge.
- * Version: 1.0.1
+ * Version: 1.0.2
  */
 
 defined('ABSPATH') || exit;
@@ -20,7 +20,7 @@ add_action('plugins_loaded', static function () {
     status_header(200);
     nocache_headers();
     header('Content-Type: application/javascript; charset=UTF-8');
-    header('Content-Security-Policy: frame-ancestors https://app.citano.ir');
+    header('Content-Security-Policy: frame-ancestors https://app.citano.ir https://barber.citano.ir');
     header('X-Content-Type-Options: nosniff');
     if ($request_method === 'GET') {
         readfile($script);

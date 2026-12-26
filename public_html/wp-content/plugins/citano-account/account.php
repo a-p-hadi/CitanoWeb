@@ -12,8 +12,10 @@ add_filter('pre_get_document_title', fn() => 'حساب سیتانو');
 add_action('wp_head', fn() => print '<meta name="robots" content="noindex,follow">');
 wp_enqueue_style('citano-account-map', citano_account_asset('leaflet.css'), [], '1.9.4');
 wp_enqueue_style('citano-account', citano_account_asset('account.css'), ['citano','citano-account-map','dashicons'], '1.1.48');
+wp_enqueue_style('citano-signin', citano_account_asset('signin.css'), ['citano-account'], '1.3.0');
 wp_enqueue_script('citano-account-map', citano_account_asset('leaflet.js'), [], '1.9.4', true);
-wp_enqueue_script('citano-account', citano_account_asset('account.js'), ['citano-account-menu','citano-account-map'], '1.1.50', true);
+wp_enqueue_script('citano-account-qr', citano_account_asset('qrcode.js'), [], '1.4.4', true);
+wp_enqueue_script('citano-account', citano_account_asset('account.js'), ['citano-account-menu','citano-account-map','citano-account-qr'], '1.3.0', true);
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?> dir="rtl">
@@ -21,15 +23,17 @@ wp_enqueue_script('citano-account', citano_account_asset('account.js'), ['citano
 <body <?php body_class('citano-directory-design citano-account-page'); ?>>
 <?php wp_body_open(); block_template_part('header'); ?>
 <main id="main" class="cauth-shell" data-citano-account>
-  <section class="cauth-card" data-login hidden>
+  <section class="cauth-card cauth-signin" data-login hidden>
+   <div class="cauth-methods">
     <h1>ورود یا عضویت در سیتانو</h1>
     <div class="cauth-switch" aria-label="روش ورود">
-      <button type="button" data-mode="otp" aria-pressed="true">ورود پیامکی</button>
-      <button type="button" data-mode="password" aria-pressed="false">نام کاربری و رمز عبور</button>
+      <button type="button" data-mode="otp" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="1" width="15" height="22" rx="3"/><path d="M11 4h2M12 20h.1"/></svg>ورود پیامکی</button>
+      <button type="button" data-mode="password" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 13a7 7 0 1 1 3 2L8 21H3v-4l6-6"/><circle cx="16" cy="8" r="1.5"/></svg>نام کاربری و رمز عبور</button>
     </div>
     <form method="post" data-otp>
-      <label class="cauth-phone"><span dir="ltr">+98</span><input aria-label="شماره موبایل" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel-national" placeholder="912 xxx xxxx" required maxlength="24"></label>
-      <button class="cauth-primary" type="submit" disabled>دریافت کد ورود</button>
+      <label for="citano-login-mobile">شماره موبایل</label>
+      <label class="cauth-phone"><span dir="ltr">+98</span><input id="citano-login-mobile" aria-label="شماره موبایل" name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel-national" placeholder="۹۱۲ ۳۴۵ ۶۷۸۹" required maxlength="24"></label>
+      <button class="cauth-primary" type="submit" disabled>دریافت کد تأیید</button>
     </form>
     <form method="post" data-verify hidden>
       <p data-phone-label></p>
@@ -42,8 +46,19 @@ wp_enqueue_script('citano-account', citano_account_asset('account.js'), ['citano
       <label>رمز عبور<input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
       <button class="cauth-primary" type="submit">ورود</button>
     </form>
-    <p>اگر حساب ندارید، پس از تأیید شماره می‌توانید عضو شوید.</p>
-    <p class="cauth-legal"><button type="button" data-legal="terms">قوانین استفاده از سیتانو</button> و <button type="button" data-legal="privacy">حریم خصوصی</button></p>
+    <p class="cauth-legal">با ادامه، <button type="button" data-legal="terms">قوانین سیتانو</button> و <button type="button" data-legal="privacy">حریم خصوصی</button> را می‌پذیرید.</p>
+   </div>
+   <aside class="cauth-pair" data-qr aria-labelledby="cauth-pair-heading">
+    <h2 id="cauth-pair-heading"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8V5q0-3 3-3h3m8 0h3q3 0 3 3v3m0 8v3q0 3-3 3h-3m-8 0H5q-3 0-3-3v-3"/></svg>ورود سریع با QR</h2>
+    <div data-qr-image></div>
+    <div class="cauth-pair-actions">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <time dir="ltr" data-qr-time aria-label="زمان باقی‌مانده">--:--</time>
+      <button type="button" data-show-qr><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 4v6h-6M2 20v-6h6M3 9a10 10 0 0 1 19 1M2 14a10 10 0 0 0 19 1"/></svg>کد جدید</button>
+    </div>
+    <p data-qr-note role="status"></p>
+    <p>کد را با دوربین گوشی اسکن کنید<br>و ورود را در اپلیکیشن سیتانو تأیید کنید.</p>
+   </aside>
   </section>
   <nav class="cauth-profile-sidebar" data-profile-sidebar aria-label="بخش‌های پروفایل" hidden>
     <h2><span class="dashicons dashicons-admin-users" aria-hidden="true"></span> پروفایل من</h2>

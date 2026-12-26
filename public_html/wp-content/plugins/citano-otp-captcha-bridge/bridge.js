@@ -8,7 +8,7 @@
   if (!config || typeof config.nonce !== 'string') return;
 
   const isEmbedded = window.parent !== window;
-  if (isEmbedded && config.parentOrigin !== 'https://app.citano.ir') return;
+  if (isEmbedded && !['https://app.citano.ir', 'https://barber.citano.ir'].includes(config.parentOrigin)) return;
   if (!isEmbedded && !window.CitanoCaptcha) return;
 
   let finished = false;

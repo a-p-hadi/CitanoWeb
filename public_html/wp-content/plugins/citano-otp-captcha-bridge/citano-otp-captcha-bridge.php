@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Citano OTP CAPTCHA Bridge
- * Version: 1.0.1
+ * Version: 1.0.2
  */
 defined('ABSPATH') || exit;
 add_action('init', static function () {
@@ -31,7 +31,7 @@ add_action('init', static function () {
     status_header(200);
     nocache_headers();
     header_remove('X-Frame-Options');
-    header("Content-Security-Policy: frame-ancestors https://app.citano.ir");
+    header("Content-Security-Policy: frame-ancestors https://app.citano.ir https://barber.citano.ir");
     header('X-Content-Type-Options: nosniff');
     header('Content-Type: ' . $type);
     if ($method === 'GET') {
