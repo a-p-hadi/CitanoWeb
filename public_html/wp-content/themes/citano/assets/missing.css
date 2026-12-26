@@ -1,4 +1,30 @@
 body.citano-missing {background:white;color:#031942}
+@font-face {font-family:CitanoError;src:url(vazirmatn.woff2) format('woff2');font-weight:100 900;font-display:swap}
+body.error-static {margin:0;font-family:CitanoError,Tahoma,sans-serif}
+.error-static .missing-screen {padding-top:3vh;display:flex;flex-direction:column;justify-content:center}
+.error-static .missing-main {margin:0 auto}
+.error-static header img {width:min(43vw,30vh);height:auto;vertical-align:middle}
+.error-static .missing-main {max-width:1450px}
+.error-static .missing-art {width:min(90%,82vh)}
+.missing-main:not(.error-404) h1 {font-size:clamp(23px,4.6vmin,70px);text-wrap:balance}
+.missing-main:not(.error-404) p {font-size:clamp(16px,2.4vmin,42px);max-width:48em;text-wrap:balance;margin:1vh auto 3vh}
+.missing-main:not(.error-404) nav {flex-flow:row wrap;gap:1em}
+.missing-main:not(.error-404) nav :is(a,button) {
+    display:flex;align-items:center;justify-content:center;gap:.6em;
+    width:auto;flex:none;margin:0;padding:.65em 1.3em;min-height:48px;
+    box-sizing:border-box;font-family:inherit;font-weight:800;font-size:clamp(16px,2.2vmin,36px);
+    border:2px solid #002e50;border-radius:.72em;background:white;color:#002e50;cursor:pointer
+}
+.missing-main:not(.error-404) nav :is(a,button):first-child {background:#002e50;color:white}
+.missing-main nav button[hidden] {display:none!important}
+.missing-main nav button:disabled {opacity:.68;cursor:wait}
+.missing-main nav button:focus-visible {outline:5px solid #00ded3;outline-offset:4px}
+.missing-main nav button:enabled:hover {box-shadow:0 0 0 3px #08cfc8}
+@media(max-width:700px) {
+    .missing-main:not(.error-404) nav {flex-direction:column;gap:14px}
+    .missing-main:not(.error-404) nav :is(a,button) {width:100%}
+    .error-static .missing-main .missing-art {margin:3vh auto}
+}
 .missing-screen {min-height:100vh;box-sizing:border-box;text-align:center;padding:1px 0 10vh;background:white url(wave-desktop.png) bottom center/100% 50vh no-repeat}
 .missing-screen .cv2-page {background:none;min-height:0}
 body.citano-missing.missing-tv .missing-screen .cv2-header.cv2-shell {margin:auto;padding:0;background:none!important;border:none;box-shadow:none;position:static}
@@ -33,7 +59,10 @@ body.citano-missing.missing-tv .missing-screen .cv2-header .cv2-logo {width:132p
     .missing-tv .missing-main h1 {font-size:min(9vh,6vw)}
     .missing-tv .missing-main p {font-size:min(4vh,2.45vw,34px);margin-bottom:8vh}
     .missing-tv .missing-main nav {flex-flow:row nowrap;gap:1.6%}
-    .missing-tv .missing-main nav a {width:auto;flex:1;margin:0;font-size:min(1.75vw,2.9vh,24px);min-height:9vh}
+    .missing-tv .missing-main nav :is(a,button) {width:auto;flex:1;margin:0;font-size:min(1.75vw,2.9vh,28px);min-height:9vh}
+    .missing-tv .missing-main:not(.error-404) nav :is(a,button) {flex:1;padding-inline:.45em;font-size:min(1.85vw,3vh,36px)}
+    .missing-tv .missing-main:not(.error-404) h1 {font-size:min(6vh,4.2vw)}
+    .missing-tv .missing-main:not(.error-404) p {font-size:min(3vh,2.2vw)}
     .missing-tv .missing-main nav .missing-home {flex:1.25}
     .missing-tv .missing-support {order:3}
     .missing-tv .missing-doctors {order:2}

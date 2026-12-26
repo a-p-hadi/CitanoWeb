@@ -1,6 +1,28 @@
 <?php
 /** Citano theme. */
 defined('ABSPATH') || exit;
+require_once __DIR__.'/inc/error-pages.php';
+require_once __DIR__.'/inc/error-admin.php';
+
+// For explicit public HTML failures, avoid booting templates again during wp_die().
+add_filter('wp_die_handler', static function ($fallback) {
+    if (is_admin() || wp_doing_ajax() || wp_doing_cron() || wp_is_json_request()
+        || (defined('REST_REQUEST') && REST_REQUEST) || (defined('WP_CLI') && WP_CLI)
+        || !str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'text/html')) return $fallback;
+    return static function ($message, $title, $args) use ($fallback) {
+        $code = (int) ($args['response'] ?? 0);
+        $file = __DIR__.'/errors/'.$code.'.html';
+        if (headers_sent() || empty($args['exit'] ?? true) || !isset(citano_error_catalog()[$code])
+            || !is_readable($file) || !empty($args['link_url']) || !empty($args['back_link'])) {
+            return call_user_func($fallback, $message, $title, $args);
+        }
+        status_header($code);
+        nocache_headers();
+        header('Content-Type: text/html; charset=UTF-8');
+        readfile($file);
+        exit;
+    };
+});
 // The host handles unknown URLs before WordPress when plain permalinks are enabled.
 add_filter('request', static function ($vars) {
     if (($_GET['citano_missing'] ?? '') !== '1') return $vars;
@@ -32,8 +54,17 @@ add_filter('template_include', static function ($template) {
         }
         $wp_query->set_404();
     }
-    if (!is_404() || !in_array(basename($template), ['template-canvas.php','404.php'], true)) return $template;
-    status_header(404);
+    $code = (int) http_response_code();
+    if ($code < 400 && is_404()) $code = 404;
+    if (!isset(citano_error_catalog()[$code]) || !in_array(basename($template), ['template-canvas.php','404.php'], true)) return $template;
+    return citano_error_template($code);
+}, 9000);
+
+function citano_error_template(int $code): string {
+    status_header($code);
+    add_filter('pre_get_document_title', static fn() => citano_error_number($code).' | '.citano_error_catalog()[$code][0].' | سیتانو', 999);
+    add_filter('wp_robots', 'wp_robots_no_robots');
+    remove_action('wp_head', 'rel_canonical');
     nocache_headers();
     add_filter('render_block_core/html', static function ($html) {
         if (!str_contains($html, 'id="primary-menu"')) return $html;
@@ -44,10 +75,10 @@ add_filter('template_include', static function ($template) {
         }
         return $menu->get_updated_html();
     }, PHP_INT_MAX);
-    wp_enqueue_style('citano-missing', get_theme_file_uri('assets/missing.css'), ['citano'], '1.14.2');
-    wp_enqueue_script('citano-missing', get_theme_file_uri('assets/missing.js'), [], '1.14.0', true);
+    wp_enqueue_style('citano-missing', get_theme_file_uri('assets/missing.css'), ['citano'], '1.15.0');
+    wp_enqueue_script('citano-missing', get_theme_file_uri('assets/missing.js'), [], '1.15.0', true);
     return get_theme_file_path('404.php');
-}, 9000);
+}
 
 function citano_setup() {
     add_theme_support('title-tag');
@@ -175,6 +206,41 @@ function citano_install_about_page() {
 }
 add_action('admin_init', 'citano_install_about_page');
 add_action('after_switch_theme', 'citano_install_about_page');
+function citano_info_routes(): array {
+    static $routes;
+    if (isset($routes)) return $routes;
+    $routes = [];
+    foreach (['about','contact'] as $slug) {
+        $id = (int) get_option('citano_'.$slug.'_page_setup_v1');
+        $page = $id ? get_post($id) : get_page_by_path($slug, OBJECT, ['page']);
+        if ($page && $page->post_type === 'page' && $page->post_status === 'publish') {
+            $routes[$page->ID] = '/'.$slug;
+        }
+    }
+    return $routes;
+}
+add_filter('page_link', static function ($url, $id) {
+    $path = citano_info_routes()[$id] ?? null;
+    return $path ? home_url($path) : $url;
+}, 20, 2);
+add_filter('request', static function ($vars) {
+    if (is_admin()) return $vars;
+    $path = untrailingslashit((string)wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH));
+    if (!in_array($path, ['/about','/contact'], true)) return $vars;
+    $id = array_search($path, citano_info_routes(), true);
+    return $id ? ['page_id'=>$id] : $vars;
+});
+add_action('template_redirect', static function () {
+    if (!is_page() || is_preview() || is_feed() || is_embed() || !in_array($_SERVER['REQUEST_METHOD'], ['GET','HEAD'], true)) return;
+    $path = citano_info_routes()[get_queried_object_id()] ?? null;
+    if (!$path) return;
+    remove_action('template_redirect', 'redirect_canonical');
+    $request = wp_parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    if ($request === $path && !isset($_GET['page_id']) && !isset($_GET['pagename'])) return;
+    $args = wp_unslash($_GET);
+    unset($args['page_id'], $args['pagename'], $args['p']);
+    if (wp_safe_redirect(add_query_arg(urlencode_deep($args), home_url($path)), 301)) exit;
+}, 1);
 function citano_is_about_page() {
  $about_id = (int)get_option('citano_about_page_setup_v1');
  return is_page('about') || ($about_id > 0 && is_page($about_id));
@@ -278,9 +344,25 @@ function citano_install_download_pages(){
  }
 }
 add_action('admin_init','citano_install_download_pages',22);add_action('after_switch_theme','citano_install_download_pages');
+add_action('admin_init', static function () {
+    register_setting('general', 'citano_med_download_visible', [
+        'type'=>'boolean', 'default'=>false, 'sanitize_callback'=>'rest_sanitize_boolean',
+    ]);
+    add_settings_field('citano_med_download_visible', 'منوی دانلود سیتانو', static function () {
+        echo '<input type="hidden" name="citano_med_download_visible" value="0">';
+        echo '<label><input type="checkbox" name="citano_med_download_visible" value="1" '.
+            checked(get_option('citano_med_download_visible', false), true, false).'> نمایش پزشکان در منوی دانلود</label>';
+    }, 'general');
+});
+
 // Upgrade old stored header blocks as well as the theme's file-based header.
 add_filter('render_block',function($content,$block){
  $map=['citano'=>'citano','barbers'=>'barber','medics'=>'med'];
+ if(str_contains($content, 'cv8-submenu') && !get_option('citano_med_download_visible', false)){
+  $content=preg_replace_callback('~<div class="cv8-submenu"[^>]*>.*?</div>~s', static function($menu){
+   return preg_replace('~<button\b[^>]*data-citano-info="medics"[^>]*>.*?</button>|<a\b[^>]*href="[^"]*/download/citanomed/?"[^>]*>.*?</a>~s','',$menu[0]);
+  },$content);
+ }
  foreach($map as $old=>$key){
   if(!str_contains($content,'data-citano-info="'.$old.'"'))continue;
   $post=get_page_by_path('download-'.$key,OBJECT,'page');if(!$post||$post->post_status!=='publish')continue;

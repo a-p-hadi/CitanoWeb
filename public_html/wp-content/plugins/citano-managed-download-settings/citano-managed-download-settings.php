@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano Managed Download Settings
  * Description: Removes manual APK inputs for the CI/CD-managed Citano and CitanoBarber releases.
- * Version: 1.3.2
+ * Version: 1.4.0
  * Requires PHP: 7.4
  * Author: Citano
  */
@@ -103,9 +103,14 @@ add_filter('render_block_core/group', function ($html, $block) {
 }, 80, 2);
 
 add_filter('render_block_core/image', static function ($html, $block) {
-    if (citano_sibapp_download_product() !== 'citano') return $html;
+    $product = citano_sibapp_download_product();
+    if (!in_array($product, ['citano', 'barber'], true)) return $html;
     $classes = preg_split('/\s+/', $block['attrs']['className'] ?? '');
-    foreach (['dl-phone-citano'=>'phone.png', 'dl-app-icon'=>'customer-icon.png'] as $class=>$file) {
+    $assets = [
+        'dl-phone-'.$product => $product === 'barber' ? 'barber-phone.png' : 'phone.png',
+        'dl-app-icon' => $product === 'barber' ? 'barber-icon.png' : 'customer-icon.png',
+    ];
+    foreach ($assets as $class=>$file) {
         if (!in_array($class, $classes, true)) continue;
         $image = new WP_HTML_Tag_Processor($html);
         if ($image->next_tag('IMG')) {
@@ -120,8 +125,8 @@ add_filter('render_block_core/image', static function ($html, $block) {
 
 add_action('wp_enqueue_scripts', function () {
     if (!citano_sibapp_download_product()) return;
-    if (citano_sibapp_download_product() === 'citano') {
-        wp_enqueue_style('citano-customer-download', plugins_url('customer.css', __FILE__), ['citano','dashicons'], '1.3.2');
+    if (in_array(citano_sibapp_download_product(), ['citano', 'barber'], true)) {
+        wp_enqueue_style('citano-customer-download', plugins_url('customer.css', __FILE__), ['citano','dashicons'], '1.4.0');
     }
 
     $icon = esc_url(plugins_url('sibapp-icon.png', __FILE__));

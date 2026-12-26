@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano Profile QR
  * Description: Share salon and stylist profiles with a QR that opens Citano or the download page.
- * Version: 1.8.1
+ * Version: 1.10.0
  */
 defined('ABSPATH') || exit;
 
@@ -22,6 +22,7 @@ function citano_qr_rewrites() {
         '<IfModule mod_rewrite.c>',
         'RewriteEngine On',
         'RewriteRule ^login/?$ index.php [L]',
+        'RewriteRule ^(about|contact)/?$ index.php [L]',
         'RewriteRule ^barber/([a-z][a-z0-9_-]{2,31}/)?campaign/[A-Za-z0-9_-]{11}/?$ index.php [L]',
         'RewriteRule ^go/barber/(salon|stylist)/'.CITANO_QR_UUID.'/?$ index.php [L]',
         'RewriteRule ^go/invite/'.CITANO_QR_UUID.'/?$ index.php [L]',
@@ -30,6 +31,11 @@ function citano_qr_rewrites() {
         '</IfModule>',
         'ErrorDocument 404 /index.php?citano_missing=1',
     ];
+    foreach ([403,410,429,500,502,503,504] as $status) {
+        $path = '/wp-content/themes/citano/errors/'.$status.'.html';
+        if (!is_readable(ABSPATH.ltrim($path, '/'))) return false;
+        $rules[] = 'ErrorDocument '.$status.' '.$path;
+    }
     return insert_with_markers(get_home_path().'.htaccess','Citano profile QR',$rules);
 }
 register_activation_hook(__FILE__, 'citano_qr_rewrites');
@@ -63,8 +69,8 @@ add_action('template_redirect', function () {
 }, 1);
 
 add_action('init', function () {
-    if (get_option('citano_qr_rewrite_version') !== '1.8.1' && citano_qr_rewrites()) {
-        update_option('citano_qr_rewrite_version', '1.8.1');
+    if (get_option('citano_qr_rewrite_version') !== '1.10.0' && citano_qr_rewrites()) {
+        update_option('citano_qr_rewrite_version', '1.10.0');
     }
     $path = wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
     if (preg_match('~^/go/invite/('.CITANO_QR_UUID.')/?$~D', $path ?? '', $invite)) {
