@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano Managed Download Settings
  * Description: Removes manual APK inputs for the CI/CD-managed Citano and CitanoBarber releases.
- * Version: 1.4.0
+ * Version: 1.4.1
  * Requires PHP: 7.4
  * Author: Citano
  */

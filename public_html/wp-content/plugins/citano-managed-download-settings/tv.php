@@ -68,6 +68,6 @@ add_action('template_redirect', static function () {
     add_filter('pre_get_document_title', static fn()=>'دانلود سیتانو تی‌وی | سیتانو', 100);
     add_filter('template_include', static fn()=>__DIR__.'/tv-page.php', 4000);
     add_action('wp_enqueue_scripts', static function () {
-        wp_enqueue_style('citano-tv-download',plugins_url('tv.css',__FILE__),['citano','dashicons'],'1.2.2');
+        wp_enqueue_style('citano-tv-download',plugins_url('tv.css',__FILE__),['citano','dashicons'],'1.4.1');
     });
 }, 0);

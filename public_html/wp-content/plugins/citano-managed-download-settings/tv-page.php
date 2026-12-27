@@ -43,12 +43,11 @@ $asset = static fn($name)=>esc_url(plugins_url($name, __FILE__));
     </section>
     <section class="tv-platform tv-stores">
         <h3 dir="ltr"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg></i><bdi>تلویزیون‌های ال‌جی و سامسونگ</bdi></h3>
-        <?php foreach (['lg'=>['LG Content Store','LG','Home را روی کنترل بزنید و Apps یا LG Content Store را باز کنید.'], 'samsung'=>['Samsung Apps','SAMSUNG','Home را روی کنترل بزنید. در بخش Apps، جست‌وجو را انتخاب کنید.']] as $type=>[$store,$brand,$guide]): ?>
         <details>
-          <summary class="tv-row"><img class="tv-store-logo" src="<?= $asset($type.'.svg') ?>" alt=""><b dir="ltr"><?= $store ?></b><span class="tv-action">راهنمای نصب</span></summary>
-          <p><?= $guide ?> عبارت <bdi>Citano TV</bdi> را جست‌وجو کنید. اگر برنامه برای مدل و منطقهٔ تلویزیون شما در دسترس بود، «نصب» را بزنید.</p>
+          <summary class="tv-row"><img class="tv-store-logo" src="<?= $asset('lg.svg') ?>" alt=""><b dir="ltr">LG Content Store</b><span class="tv-action">راهنمای نصب</span></summary>
+          <p>Home را روی کنترل بزنید و Apps یا LG Content Store را باز کنید. عبارت <bdi>Citano TV</bdi> را جست‌وجو کنید. اگر برنامه برای مدل و منطقهٔ تلویزیون شما در دسترس بود، «نصب» را بزنید.</p>
         </details>
-        <?php endforeach ?>
+        <div class="tv-row"><img class="tv-store-logo" src="<?= $asset('samsung.svg') ?>" alt=""><b dir="ltr">Samsung Apps</b><span class="tv-action tv-soon">به‌زودی</span></div>
     </section>
     <section class="tv-platform tv-web">
         <h3 dir="ltr"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20M4 6h16M4 18h16"/></svg></i><bdi>نسخهٔ وب</bdi></h3>

@@ -34,7 +34,7 @@
 .ctv-download .tv-web i{color:#0078fa}
 .ctv-download .tv-web h3 i{color:#006575}
 .ctv-download .dashicons{font-size:36px;width:36px;height:36px}
-.ctv-download b{font-weight:850;line-height:1.45}
+.ctv-download .tv-row b{font-weight:850;line-height:1.45;text-align:right}
 .ctv-download small{display:block;font-weight:500;font-size:.74em;color:#3c5470}
 .ctv-download .tv-action{margin-inline-start:auto;width:33%;box-sizing:border-box;border:2px solid #003866;border-radius:10px;padding:5px 2px;color:#091334;text-decoration:none;font-size:clamp(15px,1.35vw,19px);font-weight:800;line-height:1.65}
 .ctv-download .tv-web a,.ctv-download a.tv-action:hover,.ctv-download summary:hover .tv-action,.ctv-download details[open] .tv-action{background:#00334f;color:white}

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano SEO Routes
  * Description: Canonical public routes and server-owned professional sitemap.
- * Version: 1.11.19
+ * Version: 1.12.0
  */
 defined('ABSPATH') || exit;
 function ctseo_feed() {

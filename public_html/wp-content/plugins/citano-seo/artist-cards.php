@@ -29,6 +29,17 @@ function ctseo_artist_card_workplace($row){
  return $cache[$id]=$fallback;
 }
 function ctseo_directory_card($person,$sample=false){
+ if(!empty($person['secondary'])){ ?>
+  <article class="sd-card sd-directory-listing">
+   <div class="sd-card-media"><div class="sd-no-photo">سیتانو</div></div>
+   <div class="sd-card-content">
+    <h2><?php echo esc_html($person['title']); ?></h2>
+    <div class="sd-card-details"><p class="sd-location"><?php echo citano_sd_icon('pin'),esc_html(implode('، ',array_filter([$person['city'],$person['area']]))); ?></p></div>
+    <p><?php echo esc_html($person['address']); ?></p>
+    <p class="sd-slot">رزرو آنلاین فعال نیست</p>
+   </div>
+  </article>
+ <?php return; }
  if(($person['kind']??'')!=='artist'){citano_sd_card($person,$sample);return;}
  $row=$GLOBALS['ctseo_artist_card_rows'][$person['id']]??[];
  $workplace=ctseo_artist_card_workplace($row);
