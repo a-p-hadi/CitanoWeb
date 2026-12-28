@@ -5,6 +5,11 @@ $booking_blocked=!$failed&&function_exists('citano_pp_booking_blocked')&&citano_
 $tabs=['services'=>'خدمات','artists'=>'هنروران','reviews'=>'نظرات','certificates'=>'گواهینامه‌ها'];$tab=sanitize_key(is_string($_GET['salon_tab']??null)?$_GET['salon_tab']:'services');if(!isset($tabs[$tab]))$tab='services';
 if($tab==='artists'){nocache_headers();header('Cache-Control: private, no-store',true);}
 $title=$failed?'سالن در دسترس نیست':sanitize_text_field($row['name']??'');$canonical=$GLOBALS['citano_address_context']['canonical']??home_url('/');
+if (!$failed && ($row['source']??'')==='secondary') {
+ $canonical=add_query_arg('citano_salon',$id,home_url('/barber/'));
+ $GLOBALS['citano_address_context']['canonical']=$canonical;
+ $booking_blocked=true;
+}
 if (!$failed && citano_public_handle() === '') {
  $public_url = $row['public_url'] ?? '';
  if (is_string($public_url) && preg_match('#^https://citano\.ir/barber/[a-z][a-z0-9_-]{2,31}$#D', $public_url)) {

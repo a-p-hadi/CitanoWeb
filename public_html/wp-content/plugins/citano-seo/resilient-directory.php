@@ -31,6 +31,7 @@ function ctseo_resilient_directory(){
  $items=[];foreach($rows as $row){$id=$row['id']??'';if(!is_string($id)||!preg_match('/^[a-f0-9-]{36}$/',$id))continue;
   $names=[];$rating='';$reviews=0;
   $secondary=$paged&&($row['source']??'')==='secondary';
+  if($secondary)$GLOBALS['ctseo_directory_urls'][$id]=$row['public_url']??'';
   if($paged&&!$secondary){
    $names=array_map('sanitize_text_field',$row['service_names']??[]);
    $rating=$row['review_summary']['average_rating']??'';

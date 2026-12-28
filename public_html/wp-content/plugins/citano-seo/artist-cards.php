@@ -29,14 +29,17 @@ function ctseo_artist_card_workplace($row){
  return $cache[$id]=$fallback;
 }
 function ctseo_directory_card($person,$sample=false){
- if(!empty($person['secondary'])){ ?>
+ if(!empty($person['secondary'])){
+  $url=ctseo_directory_url($GLOBALS['ctseo_directory_urls'][$person['id']]??'')
+       ?:add_query_arg('citano_salon',$person['id'],home_url('/barber/')); ?>
   <article class="sd-card sd-directory-listing">
    <div class="sd-card-media"><div class="sd-no-photo">سیتانو</div></div>
    <div class="sd-card-content">
-    <h2><?php echo esc_html($person['title']); ?></h2>
+    <h2><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($person['title']); ?></a></h2>
     <div class="sd-card-details"><p class="sd-location"><?php echo citano_sd_icon('pin'),esc_html(implode('، ',array_filter([$person['city'],$person['area']]))); ?></p></div>
     <p><?php echo esc_html($person['address']); ?></p>
     <p class="sd-slot">رزرو آنلاین فعال نیست</p>
+    <a class="sd-card-action" href="<?php echo esc_url($url); ?>">مشاهده آرایشگاه</a>
    </div>
   </article>
  <?php return; }
@@ -44,7 +47,7 @@ function ctseo_directory_card($person,$sample=false){
  $row=$GLOBALS['ctseo_artist_card_rows'][$person['id']]??[];
  $workplace=ctseo_artist_card_workplace($row);
  $portrait=citano_api_image($row['photo_url']??'');
- $url=citano_artist_url($person['id']);
+ $url=ctseo_directory_url($row['public_url']??'')?:citano_artist_url($person['id']);
  $booking_blocked=function_exists('citano_pp_booking_blocked')&&citano_pp_booking_blocked($row,false);
  ?>
  <article class="sd-card ctdir-artist-card"><div class="sd-card-media ctdir-artist-banner">

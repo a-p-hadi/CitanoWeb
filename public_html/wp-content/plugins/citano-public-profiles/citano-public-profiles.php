@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano Public Profiles
  * Description: نشانی اختصاصی آرایشگران و پزشکان سیتانو، پروفایل عمومی متصل به سرور و دسته‌بندی خدمات.
- * Version: 1.5.0
+ * Version: 1.5.1
  * Requires PHP: 8.0
  * Author: Citano
  */
