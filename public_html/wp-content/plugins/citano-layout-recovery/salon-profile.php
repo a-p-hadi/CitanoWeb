@@ -1,12 +1,14 @@
 <?php
 defined('ABSPATH')||exit;require_once __DIR__.'/inc/salon-page.php';
-$id=(string)get_query_var('citano_salon_profile');$row=citano_recovered_salon_api('/salons/'.$id.'/');$failed=is_wp_error($row);
+$id=(string)get_query_var('citano_salon_profile');$row=$GLOBALS['ctseo_directory_entries']['salon'][$id]??citano_recovered_salon_api('/salons/'.$id.'/');$failed=is_wp_error($row);
 $booking_blocked=!$failed&&function_exists('citano_pp_booking_blocked')&&citano_pp_booking_blocked($row,true);
 $tabs=['services'=>'خدمات','artists'=>'هنروران','reviews'=>'نظرات','certificates'=>'گواهینامه‌ها'];$tab=sanitize_key(is_string($_GET['salon_tab']??null)?$_GET['salon_tab']:'services');if(!isset($tabs[$tab]))$tab='services';
 if($tab==='artists'){nocache_headers();header('Cache-Control: private, no-store',true);}
 $title=$failed?'سالن در دسترس نیست':sanitize_text_field($row['name']??'');$canonical=$GLOBALS['citano_address_context']['canonical']??home_url('/');
-if (!$failed && ($row['source']??'')==='secondary') {
- $canonical=add_query_arg('citano_salon',$id,home_url('/barber/'));
+$directory_profile=!$failed && ($row['source']??'')==='secondary';
+if ($directory_profile) {
+ $canonical=(function_exists('ctseo_directory_url')?ctseo_directory_url($row['public_url']??''):'')?:add_query_arg('citano_salon',$id,home_url('/barber/'));
+ $row['description']='';
  $GLOBALS['citano_address_context']['canonical']=$canonical;
  $booking_blocked=true;
 }
@@ -19,7 +21,20 @@ if (!$failed && citano_public_handle() === '') {
  }
 }
 $download=get_page_by_path('download-citano',OBJECT,'page');$app=$download?get_permalink($download):home_url('/');$amenities=$hours=$content=[];$groups=[];
-if(!$failed){
+if($directory_profile){
+ if($tab==='artists'&&!empty($row['has_directory_team'])){
+  $content=citano_sp_tab_rows($id,$tab,$row);
+  if(!is_wp_error($content)&&function_exists('ctseo_directory_url')){
+   foreach($content as $member){
+    $link=ctseo_directory_url($member['public_url']??'');
+    if($link){
+     $GLOBALS['citano_artist_urls'][$member['id']]=$link;
+     $GLOBALS['citano_pp_artist_urls'][$member['id']]=$link;
+    }
+   }
+  }
+ }
+}elseif(!$failed){
  $amenities=citano_sp_rows($id,'amenities');$hours=citano_sp_rows($id,'opening-hours');
  if($tab==='services'){$content=citano_sp_rows($id,'services');if(!is_wp_error($content))$groups=citano_sp_groups($content);}
  else{$content=citano_sp_tab_rows($id,$tab,$row);}
@@ -36,7 +51,7 @@ $phones=$row['contact_phones']??[];if(!$phones&&!empty($row['public_phone']))$ph
 <span class="sp-salon-logo"><?php if ($logo) { ?><img src="<?php echo esc_url($logo); ?>" alt="" width="72" height="72"><?php } else { echo citano_artist_icon('scissors'); } ?></span>
 <h1><?php echo esc_html($title); ?></h1></div><div class="sp-meta"><span><?php echo citano_artist_icon('pin');echo esc_html(implode('، ',array_filter([$row['city']??'',$row['district']??'']))); ?></span><?php $gender=['male'=>'ویژه آقایان','female'=>'ویژه بانوان','all'=>'بانوان و آقایان','unisex'=>'بانوان و آقایان'][$row['service_gender']??'']??'';if($gender){?><span class="sp-badge"><?php echo citano_artist_icon('user');echo esc_html($gender); ?></span><?php }?></div>
 <div class="sp-meta"><span><b class="sp-star">★</b> <?php echo isset($summary['average_rating'])?esc_html(citano_sd_number($summary['average_rating'],1).' ('.citano_sd_number($summary['count']??0).' نظر)'):'هنوز امتیازی ثبت نشده'; ?></span><?php if(!empty($row['chair_count'])){?><span><?php echo citano_sp_icon('chair');echo esc_html(citano_sd_number($row['chair_count']).' صندلی کاری'); ?></span><?php }?></div>
-<?php if(!empty($row['is_demo']))echo '<p class="sp-badge">اطلاعات نمایشی</p>'; ?><p class="sp-description"><?php echo nl2br(esc_html($row['description']??'')); ?></p><div class="sp-actions"><?php if($booking_blocked): ?><button type="button" class="sp-button citano-booking-disabled" disabled aria-disabled="true" title="رزرو این پروفایل برای حساب شما مجاز نیست">رزرو نوبت</button><?php else: ?><a class="sp-button" href="<?php echo esc_url(citano_sp_url(['salon_tab'=>'artists'])); ?>#sp-content"><?php echo citano_artist_icon('calendar'); ?>رزرو نوبت</a><?php endif; ?><?php if($phones){?><a class="sp-button sp-outline" href="#sp-contact"><?php echo citano_sp_icon('phone'); ?>تماس با سالن</a><?php }?></div><div class="sp-actions sp-quiet"><button type="button" data-sp-share data-url="<?php echo esc_url($canonical); ?>"><?php echo citano_artist_icon('share'); ?>اشتراک‌گذاری</button><a href="<?php echo esc_url($app); ?>"><?php echo citano_artist_icon('heart'); ?>دنبال کردن در سیتانو</a></div></div>
+<?php if(!empty($row['is_demo']))echo '<p class="sp-badge">اطلاعات نمایشی</p>'; ?><p class="sp-description"><?php echo nl2br(esc_html($row['description']??'')); ?></p><div class="sp-actions"><?php if($booking_blocked): ?><button type="button" class="sp-button citano-booking-disabled" disabled aria-disabled="true" title="<?= $directory_profile?'رزرو آنلاین در حال حاضر فعال نیست':'رزرو این پروفایل برای حساب شما مجاز نیست' ?>">رزرو نوبت</button><?php else: ?><a class="sp-button" href="<?php echo esc_url(citano_sp_url(['salon_tab'=>'artists'])); ?>#sp-content"><?php echo citano_artist_icon('calendar'); ?>رزرو نوبت</a><?php endif; ?><?php if($phones){?><a class="sp-button sp-outline" href="#sp-contact"><?php echo citano_sp_icon('phone'); ?>تماس با سالن</a><?php }?></div><div class="sp-actions sp-quiet"><button type="button" data-sp-share data-url="<?php echo esc_url($canonical); ?>"><?php echo citano_artist_icon('share'); ?>اشتراک‌گذاری</button><a href="<?php echo esc_url($app); ?>"><?php echo citano_artist_icon('heart'); ?>دنبال کردن در سیتانو</a></div></div>
 <div class="sp-gallery"><?php if($images){?><button class="sp-main-photo" type="button" data-sp-zoom><img id="sp-main-image" src="<?php echo esc_url($images[0]['url']); ?>" alt="<?php echo esc_attr($images[0]['caption']); ?>" fetchpriority="high"></button><div class="sp-thumbnails"><button type="button" data-sp-prev aria-label="تصویر قبلی">‹</button><div><?php foreach($images as $i=>$image){?><button type="button" data-sp-image="<?php echo esc_url($image['url']); ?>" data-caption="<?php echo esc_attr($image['caption']); ?>" aria-label="<?php echo esc_attr('نمایش تصویر '.($i+1)); ?>" aria-pressed="<?php echo $i===0?'true':'false'; ?>"><img src="<?php echo esc_url($image['url']); ?>" alt="" loading="lazy"></button><?php }?></div><button type="button" data-sp-next aria-label="تصویر بعدی">›</button></div><p class="sp-image-count" aria-live="polite"><span data-sp-index>۱</span> از <?php echo esc_html(citano_sd_number(count($images))); ?></p><?php }else{?><div class="sp-no-photo">تصویری برای سالن ثبت نشده است</div><?php }?></div></section>
 </div><div class="sp-details-card"><?php if(is_wp_error($amenities)){?><p class="sp-notice">امکانات سالن دریافت نشد.</p><?php }elseif($amenities){?><section class="sp-amenities" aria-labelledby="sp-amenities-title">
  <h2 id="sp-amenities-title">امکانات سالن</h2>

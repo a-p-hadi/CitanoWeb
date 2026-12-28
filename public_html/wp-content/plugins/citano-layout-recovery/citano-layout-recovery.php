@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano Layout Recovery
  * Description: Restores the previously published directory and home stylesheets.
- * Version: 1.1.1
+ * Version: 1.1.2
  */
 defined('ABSPATH') || exit;
 
