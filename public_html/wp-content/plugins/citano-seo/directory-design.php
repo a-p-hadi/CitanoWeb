@@ -2,9 +2,9 @@
 defined('ABSPATH')||exit;
 add_action('wp_enqueue_scripts',function(){
  if(!ctseo_directory())return;
- wp_enqueue_style('ctseo-directory-design',plugins_url('directory-design.css',__FILE__),['citano','citano-reference-typography'],'1.11.10');
+ wp_enqueue_style('ctseo-directory-design',plugins_url('directory-design.css',__FILE__),['citano','citano-reference-typography'],'1.15.0');
  wp_deregister_script('citano-directory');
- wp_enqueue_script('citano-directory',plugins_url('directory-design.js',__FILE__),[],'1.11.10',true);
+ wp_enqueue_script('citano-directory',plugins_url('directory-design.js',__FILE__),[],'1.15.0',true);
 },2200);
 add_action('template_redirect',function(){
  if(!ctseo_directory()||is_admin()||is_feed())return;

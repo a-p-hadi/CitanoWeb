@@ -32,7 +32,18 @@
  form.querySelector('.sd-anywhere').addEventListener('click',()=>{status.textContent='فعلاً برای نمایش نتایج، یک شهر انتخاب کنید.';});
  form.addEventListener('submit',e=>{if(pending){e.preventDefault();status.textContent='لطفاً تا دریافت فهرست مناطق صبر کنید.';openPanel(true);return;}if(!country.value||!province.value||!city.value){e.preventDefault();openPanel(true);status.textContent='برای نمایش نتایج، کشور، استان و شهر را انتخاب کنید.';const target=!country.value?country:!province.value?province:city;if(!target.disabled)target.focus();return;}syncLocation();});
  openPanel(false);
- const submitToolbar=()=>{if(pending||!city.value){openPanel(true);status.textContent='برای نمایش نتایج، یک شهر انتخاب کنید.';return;}form.requestSubmit();};
+ const submitToolbar=event=>{
+  const url=new URL(form.action,location.href);
+  const current=new URL(location.href);
+  for(const key of ['location_filters','location_country','location_province','location_city','salon_city','salon_q','salon_name','salon_service']){
+   if(current.searchParams.has(key))url.searchParams.set(key,current.searchParams.get(key));
+  }
+  if(event.target.name==='salon_kind')url.searchParams.delete('salon_service');
+  url.searchParams.delete('paged');
+  url.searchParams.set('salon_kind',form.querySelector('[name="salon_kind"]:checked').value);
+  url.searchParams.set('salon_sort',form.querySelector('#sd-order').value);
+  location.assign(url);
+ };
  form.querySelector('#sd-order').addEventListener('change',submitToolbar);form.querySelectorAll('[name="salon_kind"]').forEach(input=>input.addEventListener('change',submitToolbar));
  let favorites=[];try{const value=JSON.parse(localStorage.getItem('citano-favorite-salons')||'[]');if(Array.isArray(value))favorites=value.filter(v=>typeof v==='string');}catch{}
  root.querySelectorAll('.sd-favorite').forEach(button=>{const id=button.dataset.salonId;const sync=()=>{const saved=favorites.includes(id);button.setAttribute('aria-pressed',String(saved));button.setAttribute('aria-label',(saved?'حذف از علاقه‌مندی‌ها: ':'ذخیره در علاقه‌مندی‌ها: ')+button.closest('article').querySelector('h2').textContent);};sync();button.addEventListener('click',()=>{favorites=favorites.includes(id)?favorites.filter(v=>v!==id):[...favorites,id];try{localStorage.setItem('citano-favorite-salons',JSON.stringify(favorites));}catch{}sync();});});

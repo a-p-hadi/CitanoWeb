@@ -29,7 +29,7 @@ function ctseo_artist_card_workplace($row){
  return $cache[$id]=$fallback;
 }
 function ctseo_directory_card($person,$sample=false){
- if(!empty($person['secondary'])){
+ if(!empty($person['secondary'])&&$person['kind']==='salon'){
   $url=ctseo_directory_url($GLOBALS['ctseo_directory_urls'][$person['id']]??'')
        ?:add_query_arg('citano_salon',$person['id'],home_url('/barber/')); ?>
   <article class="sd-card sd-directory-listing">
@@ -37,7 +37,7 @@ function ctseo_directory_card($person,$sample=false){
    <div class="sd-card-content">
     <h2><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($person['title']); ?></a></h2>
     <div class="sd-card-details"><p class="sd-location"><?php echo citano_sd_icon('pin'),esc_html(implode('، ',array_filter([$person['city'],$person['area']]))); ?></p></div>
-    <p><?php echo esc_html($person['address']); ?></p>
+
     <p class="sd-slot">رزرو آنلاین فعال نیست</p>
     <a class="sd-card-action" href="<?php echo esc_url($url); ?>">مشاهده آرایشگاه</a>
    </div>
@@ -45,10 +45,10 @@ function ctseo_directory_card($person,$sample=false){
  <?php return; }
  if(($person['kind']??'')!=='artist'){citano_sd_card($person,$sample);return;}
  $row=$GLOBALS['ctseo_artist_card_rows'][$person['id']]??[];
- $workplace=ctseo_artist_card_workplace($row);
+ $workplace=!empty($person['secondary'])?['name'=>'','image'=>'','id'=>'']:ctseo_artist_card_workplace($row);
  $portrait=citano_api_image($row['photo_url']??'');
  $url=ctseo_directory_url($row['public_url']??'')?:citano_artist_url($person['id']);
- $booking_blocked=function_exists('citano_pp_booking_blocked')&&citano_pp_booking_blocked($row,false);
+ $booking_blocked=empty($person['secondary'])&&function_exists('citano_pp_booking_blocked')&&citano_pp_booking_blocked($row,false);
  ?>
  <article class="sd-card ctdir-artist-card"><div class="sd-card-media ctdir-artist-banner">
  <?php if($workplace['image']){?><img class="ctdir-workplace-photo" src="<?php echo esc_url($workplace['image']); ?>" alt="<?php echo esc_attr('فضای '.$workplace['name'].'؛ محل فعالیت '.$person['title']); ?>" loading="lazy"><?php }else{?><div class="ctdir-workplace-placeholder" aria-hidden="true"></div><?php }?>

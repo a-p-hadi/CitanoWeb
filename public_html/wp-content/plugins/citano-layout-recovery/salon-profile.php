@@ -1,6 +1,8 @@
 <?php
 defined('ABSPATH')||exit;require_once __DIR__.'/inc/salon-page.php';
 $id=(string)get_query_var('citano_salon_profile');$row=$GLOBALS['ctseo_directory_entries']['salon'][$id]??citano_recovered_salon_api('/salons/'.$id.'/');$failed=is_wp_error($row);
+nocache_headers();
+$profile_contacts=!$failed&&function_exists('citano_pp_contacts')?citano_pp_contacts($row,'salons'):[];
 $booking_blocked=!$failed&&function_exists('citano_pp_booking_blocked')&&citano_pp_booking_blocked($row,true);
 $tabs=['services'=>'خدمات','artists'=>'هنروران','reviews'=>'نظرات','certificates'=>'گواهینامه‌ها'];$tab=sanitize_key(is_string($_GET['salon_tab']??null)?$_GET['salon_tab']:'services');if(!isset($tabs[$tab]))$tab='services';
 if($tab==='artists'){nocache_headers();header('Cache-Control: private, no-store',true);}
@@ -45,7 +47,7 @@ if (function_exists('citano_artist_prepare_virtual_query')) { citano_artist_prep
 <main class="sp-shell cv2-shell" id="main" data-sp-salon="<?php echo esc_attr($id); ?>"><div class="sp-overview"><nav class="sp-breadcrumb" aria-label="مسیر صفحه"><a href="<?php echo esc_url(home_url('/')); ?>">خانه</a> ‹ <a href="<?php echo esc_url(citano_directory_url_live()); ?>">آرایشگاه‌ها</a> ‹ <?php echo esc_html($title); ?></nav>
 <?php if($failed){?><section class="sp-empty"><h1><?php echo esc_html($title); ?></h1><p><?php echo esc_html($row->get_error_message()); ?></p><a href="<?php echo esc_url($canonical); ?>">تلاش دوباره</a></section><?php }else{
 $images=[];foreach(($row['gallery_images']??$row['cover_images']??[]) as $image){$src=citano_api_image($image['image_url']??'');if($src)$images[]=['url'=>$src,'caption'=>sanitize_text_field($image['caption']??$title)];}if(!$images){$src=citano_api_image($row['cover_url']??$row['photo_url']??'');if($src)$images[]=['url'=>$src,'caption'=>$title];}
-$phones=$row['contact_phones']??[];if(!$phones&&!empty($row['public_phone']))$phones=[['number'=>$row['public_phone']]];$summary=$row['review_summary']??[];
+$phones=$profile_contacts;$summary=$row['review_summary']??[];
 ?><section class="sp-hero"><div class="sp-intro"><div class="sp-salon-heading">
 <?php $logo = citano_api_image($row['logo_url'] ?? ''); ?>
 <span class="sp-salon-logo"><?php if ($logo) { ?><img src="<?php echo esc_url($logo); ?>" alt="" width="72" height="72"><?php } else { echo citano_artist_icon('scissors'); } ?></span>
@@ -97,7 +99,7 @@ $directions = ob_get_clean();
     <?php if ($mobile) { ?>
      <svg class="sd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
     <?php } else { echo citano_sp_icon('phone'); } ?>
-    <a href="<?php echo esc_attr('tel:'.$dial); ?>"><?php echo esc_html(trim(($phone['label']??'').' '.$phone['number'])); ?></a>
+    <?php citano_pp_phone_link($phone); ?>
    </p>
   <?php } ?>
   <details class="sp-weekly">

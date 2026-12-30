@@ -30,7 +30,7 @@ function ctseo_build_profile_seo($kind,$row,$url){
  if($kind==='salon'){
   $street=ctseo_profile_text($row['address']??'');if($street)$address['streetAddress']=$street;
   if(count($address)>1)$entity['address']=$address;
-  $phone=ctseo_profile_text($row['public_phone']??'');if(!$phone)$phone=ctseo_profile_text($row['contact_phones'][0]['number']??'');if($phone)$entity['telephone']=$phone;
+  // Contact details are private and must not enter structured data.
  }else{
   $entity['jobTitle']='آرایشگر';
   if($place)$entity['workLocation']=['@type'=>'Place','name'=>$place];

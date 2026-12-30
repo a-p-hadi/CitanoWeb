@@ -4,7 +4,7 @@ function ctseo_resilient_directory(){
  $GLOBALS["ctseo_directory_partial"]=false;
  $kind=citano_sd_request('salon_kind')==='artist'?'artist':'salon';$country=get_option('citano_directory_country','ایران');$city=citano_sd_request('salon_city')?:get_option('citano_directory_city','اصفهان');$rows=[];$services=[];$selection=['country'=>$country,'city'=>$city];$selected_city=citano_sd_request('location_city');$selected_province=citano_sd_request('location_province');$selected_country=citano_sd_request('location_country')?:'IR';if(citano_sd_request('location_filters')==='1'&&(!$selected_city||!preg_match('/^[a-f0-9-]{36}$/',$selected_city)||!preg_match('/^[a-f0-9-]{36}$/',$selected_province)||!preg_match('/^[A-Z]{2}$/',$selected_country)))return new WP_Error('city_required','برای نمایش نتایج، کشور، استان و شهر موردنظر را انتخاب کنید.');if($selected_city&&preg_match('/^[a-f0-9-]{36}$/',$selected_city)&&preg_match('/^[a-f0-9-]{36}$/',$selected_province)&&preg_match('/^[A-Z]{2}$/',$selected_country))$selection=['country_id'=>$selected_country,'province_id'=>$selected_province,'city_id'=>$selected_city];
  $paged=false;
- if($kind==='salon'){
+ // Both directory tabs use the same server-side pagination.
   $page=max(1,absint(citano_sd_request('paged')));
   $args=$selection+['location_order'=>'ranked','directory_view'=>'website','limit'=>12,'salon_sort'=>citano_sd_sort()];
   foreach(['salon_q','salon_name','salon_service'] as $key){
@@ -12,7 +12,7 @@ function ctseo_resilient_directory(){
    if($value!=='')$args[$key]=rawurlencode($value);
   }
   for($attempt=0;$attempt<2;$attempt++){
-   $data=citano_api_json('/salons/',$args+['offset'=>($page-1)*12]);
+   $data=citano_api_json($kind==='artist'?'/stylists/':'/salons/',$args+['offset'=>($page-1)*12]);
    if(is_wp_error($data)&&$data->get_error_code()==='server_http_400')break;
    if(is_wp_error($data))return $data;
    if(($data['directory_view']??'')!=='website')break; // Older API, keep the city-only loader.
@@ -23,7 +23,6 @@ function ctseo_resilient_directory(){
    if($page<=$last)break;
    $page=$last;
   }
- }
  if(!$paged)for($offset=0;$offset<2000;$offset+=100){$data=citano_api_json('/'.($kind==='artist'?'stylists':'salons').'/', array_merge($selection,['limit'=>100,'offset'=>$offset]));if(is_wp_error($data))return $data;
   if(!isset($data['results'],$data['count'])||!is_array($data['results']))return new WP_Error('invalid_list','پاسخ فهرست سرور معتبر نیست.');
   $rows=array_merge($rows,$data['results']);if(count($rows)>=$data['count'])break;if(!$data['results'])return new WP_Error('incomplete_list','دریافت فهرست کامل نشد.');
@@ -32,7 +31,7 @@ function ctseo_resilient_directory(){
   $names=[];$rating='';$reviews=0;
   $secondary=$paged&&($row['source']??'')==='secondary';
   if($secondary)$GLOBALS['ctseo_directory_urls'][$id]=$row['public_url']??'';
-  if($paged&&!$secondary){
+  if($paged&&!$secondary&&$kind==='salon'){
    $names=array_map('sanitize_text_field',$row['service_names']??[]);
    $rating=$row['review_summary']['average_rating']??'';
    $reviews=(int)($row['review_summary']['count']??0);
