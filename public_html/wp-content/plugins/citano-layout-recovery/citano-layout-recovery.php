@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano Layout Recovery
  * Description: Restores the previously published directory and home stylesheets.
- * Version: 1.2.0
+ * Version: 1.2.1
  */
 defined('ABSPATH') || exit;
 
@@ -12,7 +12,7 @@ add_filter('style_loader_src', static function ($src, $handle) {
         'ctseo-home-lower' => 'home-lower.css',
     ];
     if (isset($assets[$handle])) {
-        return add_query_arg('ver', '1.0.0', plugins_url($assets[$handle], __FILE__));
+        return add_query_arg('ver', $handle==='ctseo-directory-design'?'1.2.1':'1.0.0', plugins_url($assets[$handle], __FILE__));
     }
     return $src;
 }, 20, 2);
@@ -22,7 +22,7 @@ add_action('wp_enqueue_scripts', static function () {
         wp_enqueue_style('ctseo-home-lower', plugins_url('home-lower.css', __FILE__), ['citano'], '1.0.0');
     }
     if (!wp_style_is('ctseo-directory-design', 'enqueued') && preg_match('~^/barber/?$~', wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? '')) {
-        wp_enqueue_style('ctseo-directory-design', plugins_url('directory-design.css', __FILE__), ['citano'], '1.0.0');
+        wp_enqueue_style('ctseo-directory-design', plugins_url('directory-design.css', __FILE__), ['citano'], '1.2.1');
     }
 }, 999);
 

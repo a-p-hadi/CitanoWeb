@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Citano Public Profiles
  * Description: نشانی اختصاصی آرایشگران و پزشکان سیتانو، پروفایل عمومی متصل به سرور و دسته‌بندی خدمات.
- * Version: 1.6.0
+ * Version: 1.6.1
  * Requires PHP: 8.0
  * Author: Citano
  */
@@ -10,6 +10,15 @@ defined('ABSPATH')||exit;
 require_once __DIR__ . '/inc/content-access.php';
 require_once __DIR__ . '/inc/contact-access.php';
 define('CITANO_PP_FILE',__FILE__);define('CITANO_PP_DIR',plugin_dir_path(__FILE__));
+function citano_pp_portrait($row) {
+    $photo = citano_api_image($row['photo_url'] ?? '');
+    if ($photo && !str_contains($photo, '/static/citano-defaults/')) return $photo;
+    $gender = $row['website_booking_gender'] ?? '';
+    $default = $photo ?: ($row['default_avatar_url'] ?? '');
+    if (preg_match('~/citano-defaults/(female|male)-v2\.webp$~', $default, $matches)) $gender = $matches[1];
+    if (!in_array($gender, ['female','male'], true)) $gender = 'neutral';
+    return plugins_url('assets/'.$gender.'.webp', __FILE__);
+}
 function citano_pp_boot(){
  if(function_exists('citano_public_handle'))return;
  if(!function_exists('citano_api_origin')||!function_exists('citano_sd_request')){

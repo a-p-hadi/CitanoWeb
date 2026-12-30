@@ -29,13 +29,14 @@ function ctseo_artist_card_workplace($row){
  return $cache[$id]=$fallback;
 }
 function ctseo_directory_card($person,$sample=false){
+ if($person['kind']==='salon'&&empty($person['image']))$person['image']='https://api.citano.ir/static/citano-defaults/salon-v2.webp';
  if(!empty($person['secondary'])&&$person['kind']==='salon'){
   $url=ctseo_directory_url($GLOBALS['ctseo_directory_urls'][$person['id']]??'')
        ?:add_query_arg('citano_salon',$person['id'],home_url('/barber/')); ?>
   <article class="sd-card sd-directory-listing">
-   <div class="sd-card-media"><div class="sd-no-photo">سیتانو</div></div>
+   <div class="sd-card-media"><img src="<?php echo esc_url($person['image']); ?>" alt="" loading="lazy"></div>
    <div class="sd-card-content">
-    <h2><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($person['title']); ?></a></h2>
+    <h2><a title="<?php echo esc_attr($person['title']); ?>" href="<?php echo esc_url($url); ?>"><?php echo esc_html($person['title']); ?></a></h2>
     <div class="sd-card-details"><p class="sd-location"><?php echo citano_sd_icon('pin'),esc_html(implode('، ',array_filter([$person['city'],$person['area']]))); ?></p></div>
 
     <p class="sd-slot">رزرو آنلاین فعال نیست</p>
@@ -46,7 +47,7 @@ function ctseo_directory_card($person,$sample=false){
  if(($person['kind']??'')!=='artist'){citano_sd_card($person,$sample);return;}
  $row=$GLOBALS['ctseo_artist_card_rows'][$person['id']]??[];
  $workplace=!empty($person['secondary'])?['name'=>'','image'=>'','id'=>'']:ctseo_artist_card_workplace($row);
- $portrait=citano_api_image($row['photo_url']??'');
+ $portrait=function_exists('citano_pp_portrait')?citano_pp_portrait($row):citano_api_image($row['photo_url']??'');
  $url=ctseo_directory_url($row['public_url']??'')?:citano_artist_url($person['id']);
  $booking_blocked=empty($person['secondary'])&&function_exists('citano_pp_booking_blocked')&&citano_pp_booking_blocked($row,false);
  ?>
@@ -54,7 +55,7 @@ function ctseo_directory_card($person,$sample=false){
  <?php if($workplace['image']){?><img class="ctdir-workplace-photo" src="<?php echo esc_url($workplace['image']); ?>" alt="<?php echo esc_attr('فضای '.$workplace['name'].'؛ محل فعالیت '.$person['title']); ?>" loading="lazy"><?php }else{?><div class="ctdir-workplace-placeholder" aria-hidden="true"></div><?php }?>
  <div class="ctdir-artist-avatar"><?php if($portrait){?><img class="ctdir-artist-portrait" src="<?php echo esc_url($portrait); ?>" alt="<?php echo esc_attr('عکس '.$person['title']); ?>" width="160" height="160" loading="lazy"><?php }else{?><svg role="img" aria-label="عکس پروفایل ثبت نشده" viewBox="0 0 64 64"><circle cx="32" cy="23" r="12"/><path d="M10 58c0-15 9-23 22-23s22 8 22 23"/></svg><?php }?></div>
  <button type="button" class="sd-favorite" data-salon-id="<?php echo esc_attr($person['id']); ?>" aria-label="<?php echo esc_attr('ذخیره در علاقه‌مندی‌ها: '.$person['title']); ?>" aria-pressed="false"><?php echo citano_sd_icon('heart'); ?></button>
- </div><div class="sd-card-content"><h2><a href="<?php echo esc_url($url); ?>"><?php echo esc_html($person['title']); ?></a></h2>
+ </div><div class="sd-card-content"><h2><a title="<?php echo esc_attr($person['title']); ?>" href="<?php echo esc_url($url); ?>"><?php echo esc_html($person['title']); ?></a></h2>
  <?php if(!empty($person['is_demo'])){?><small class="sd-server-demo">نمونهٔ ثبت‌شده در سرور</small><?php }?>
  <div class="sd-card-details"><p class="sd-location"><?php echo citano_sd_icon('pin');echo esc_html(implode('، ',array_filter([$person['city'],$person['area']]))); ?></p></div>
  <?php if($workplace['name']){?><p class="ctdir-artist-workplace"><?php echo esc_html($workplace['name']); ?></p><?php }?>

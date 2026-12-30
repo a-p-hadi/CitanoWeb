@@ -152,3 +152,11 @@ body.citano-directory-design .ctdir-artist-avatar img.ctdir-artist-portrait{disp
 body.citano-directory-design .ctdir-artist-avatar svg{display:block;width:100%;height:100%;fill:#69b9c5}
 body.citano-directory-design .sd-directory-v2 .ctdir-artist-card .ctdir-artist-workplace{font-size:11px;color:#47667a;line-height:1.7;margin:0 0 7px!important;overflow-wrap:anywhere}
 @media(max-width:640px){body.citano-directory-design .sd-directory-v2 .ctdir-artist-card .sd-card-media{aspect-ratio:1.7;min-height:94px}body.citano-directory-design .ctdir-artist-avatar{width:60px;height:60px;right:9px;bottom:9px}body.citano-directory-design .sd-directory-v2 .ctdir-artist-card .ctdir-artist-workplace{font-size:10px}}
+
+
+body.citano-directory-design .sd-directory-v2 .sd-card-content,
+body.citano-directory-design .sd-directory-v2 .sd-card h2{min-width:0;max-width:100%}
+body.citano-directory-design .sd-directory-v2 .sd-card h2 a{
+ display:block;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+body.citano-directory-design .sd-directory-v2 .sd-card .sd-location{white-space:nowrap;overflow:hidden;min-width:0}

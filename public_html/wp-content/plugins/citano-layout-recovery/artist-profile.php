@@ -19,7 +19,7 @@ if (function_exists('citano_artist_prepare_virtual_query')) { citano_artist_prep
 <main class="ap-page" id="main"><div class="ap-shell">
 <nav class="ap-breadcrumb" aria-label="مسیر صفحه"><a href="<?php echo esc_url(home_url('/')); ?>">خانه</a><span>/</span><a href="<?php echo esc_url(citano_directory_url_live(['salon_kind'=>'artist'])); ?>">هنرمندان</a><span>/</span><span><?php echo esc_html($title); ?></span></nav>
 <?php if($failed){?><section class="ap-error ap-card"><h1><?php echo $status===404?'آرایشگر پیدا نشد':'ارتباط با سرور سیتانو'; ?></h1><p><?php echo esc_html($data->get_error_message()); ?></p><a class="ap-button" href="<?php echo esc_url(citano_artist_url($id)); ?>">تلاش دوباره</a></section><?php }else{
-$download_page=get_page_by_path('download-citano',OBJECT,'page');$app=$download_page&&$download_page->post_status==='publish'?get_permalink($download_page):home_url('/');$photo=citano_api_image($row['photo_url']??'');$portfolio_count=$data['portfolio_count'];
+$download_page=get_page_by_path('download-citano',OBJECT,'page');$app=$download_page&&$download_page->post_status==='publish'?get_permalink($download_page):home_url('/');$photo=function_exists('citano_pp_portrait')?citano_pp_portrait($row):citano_api_image($row['photo_url']??'');$portfolio_count=$data['portfolio_count'];
 $retry=citano_artist_url($id,array_filter(['artist_tab'=>$data['tab'],'artist_page'=>$data['page'],'artist_salon'=>preg_match('/^[a-f0-9-]{36}$/D',citano_sd_request('artist_salon'))?citano_sd_request('artist_salon'):'']));
 $app_profile=home_url('/go/barber/stylist/'.$id);
 
